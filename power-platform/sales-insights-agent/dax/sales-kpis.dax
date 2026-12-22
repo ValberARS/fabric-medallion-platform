@@ -1,0 +1,29 @@
+// Tool "Get sales KPIs" (agent flow sbi_GetSalesKpis). The flow replaces the placeholders; nothing else from the user reaches DAX.
+// {{YEAR}}            integer, 0 = all years (validated as a number by the flow)
+// {{COUNTRY}}         ship-to country, "" = all (double quotes doubled by the flow)
+// {{CATEGORY}}        product category, "" = all
+// {{TERRITORY_GROUP}} sales territory group (North America, Europe, Pacific), "" = all
+// Previous-year figures are like for like: the same months of the previous year (model measure Net Sales PY).
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "Net Sales", [Net Sales],
+        "Net Sales PY", [Net Sales PY],
+        "Net Sales Change %", [Net Sales Δ% PY],
+        "Orders", [Orders],
+        "Orders PY", [Orders PY],
+        "Average Order Value", [Average Order Value],
+        "Margin %", [% Margin],
+        "Active Customers", [Customers],
+        "Customer Base", [Customer Base],
+        "Positivation %", [% Positivation],
+        "New Customers", [New Customers],
+        "Online Sales %", [% Online Sales],
+        "First Sale", CALCULATE ( MIN ( 'Date'[Date] ), Sales ),
+        "Last Sale", CALCULATE ( MAX ( 'Date'[Date] ), Sales )
+    ),
+    FILTER ( ALL ( 'Date'[Year] ), {{YEAR}} = 0 || 'Date'[Year] = {{YEAR}} ),
+    FILTER ( ALL ( Geography[Country] ), "{{COUNTRY}}" = "" || Geography[Country] = "{{COUNTRY}}" ),
+    FILTER ( ALL ( Product[Category] ), "{{CATEGORY}}" = "" || Product[Category] = "{{CATEGORY}}" ),
+    FILTER ( ALL ( Territory[Territory Group] ), "{{TERRITORY_GROUP}}" = "" || Territory[Territory Group] = "{{TERRITORY_GROUP}}" )
+)

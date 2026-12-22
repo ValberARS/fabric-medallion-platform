@@ -1,0 +1,5 @@
+﻿connectionReferences:
+  - connectionReferenceLogicalName: sbi_PowerBISalesInsights
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_powerbi
+  - connectionReferenceLogicalName: sbi_salesInsights.shared_office365.1f980ad6f53f43d9b72bf9d834082887
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_office365

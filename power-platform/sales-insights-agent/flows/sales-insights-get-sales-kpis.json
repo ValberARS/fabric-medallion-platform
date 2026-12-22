@@ -1,0 +1,167 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    },
+    "$authentication": {
+      "defaultValue": {},
+      "type": "SecureObject"
+    }
+  },
+  "triggers": {
+    "manual": {
+      "type": "Request",
+      "kind": "Skills",
+      "description": "Returns the sales KPIs of the Commercial Sales Power BI model for a year and optional country, category and territory group: net sales, previous year (same months), change %, orders, average order value, margin %, active customers, customer base,",
+      "inputs": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "year": {
+              "title": "Year",
+              "description": "Order year (2011 to 2014; 2014 has January to June only). Use 0 for all years.",
+              "type": "number",
+              "x-ms-content-hint": "NUMBER",
+              "x-ms-dynamically-added": true
+            },
+            "country": {
+              "title": "Country",
+              "description": "Ship-to country to filter on, e.g. United States, Germany. Leave empty for all countries.",
+              "type": "string",
+              "x-ms-content-hint": "TEXT",
+              "x-ms-dynamically-added": true
+            },
+            "category": {
+              "title": "Category",
+              "description": "Product category: Bikes, Components, Clothing or Accessories. Leave empty for all.",
+              "type": "string",
+              "x-ms-content-hint": "TEXT",
+              "x-ms-dynamically-added": true
+            },
+            "territory_group": {
+              "title": "Territory group",
+              "description": "Sales territory group: North America, Europe or Pacific. Leave empty for all.",
+              "type": "string",
+              "x-ms-content-hint": "TEXT",
+              "x-ms-dynamically-added": true
+            }
+          },
+          "required": []
+        }
+      }
+    }
+  },
+  "actions": {
+    "DAX_template": {
+      "type": "InitializeVariable",
+      "runAfter": {},
+      "inputs": {
+        "variables": [
+          {
+            "name": "DAX template",
+            "type": "string",
+            "value": "EVALUATE\nCALCULATETABLE (\n    ROW (\n        \"Net Sales\", [Net Sales],\n        \"Net Sales PY\", [Net Sales PY],\n        \"Net Sales Change %\", [Net Sales Δ% PY],\n        \"Orders\", [Orders],\n        \"Orders PY\", [Orders PY],\n        \"Average Order Value\", [Average Order Value],\n        \"Margin %\", [% Margin],\n        \"Active Customers\", [Customers],\n        \"Customer Base\", [Customer Base],\n        \"Positivation %\", [% Positivation],\n        \"New Customers\", [New Customers],\n        \"Online Sales %\", [% Online Sales],\n        \"First Sale\", CALCULATE ( MIN ( 'Date'[Date] ), Sales ),\n        \"Last Sale\", CALCULATE ( MAX ( 'Date'[Date] ), Sales )\n    ),\n    FILTER ( ALL ( 'Date'[Year] ), {{YEAR}} = 0 || 'Date'[Year] = {{YEAR}} ),\n    FILTER ( ALL ( Geography[Country] ), \"{{COUNTRY}}\" = \"\" || Geography[Country] = \"{{COUNTRY}}\" ),\n    FILTER ( ALL ( Product[Category] ), \"{{CATEGORY}}\" = \"\" || Product[Category] = \"{{CATEGORY}}\" ),\n    FILTER ( ALL ( Territory[Territory Group] ), \"{{TERRITORY_GROUP}}\" = \"\" || Territory[Territory Group] = \"{{TERRITORY_GROUP}}\" )\n)"
+          }
+        ]
+      }
+    },
+    "Render_DAX": {
+      "type": "Compose",
+      "runAfter": {
+        "DAX_template": [
+          "Succeeded"
+        ]
+      },
+      "inputs": "@replace(replace(replace(replace(variables('DAX template'), '{{YEAR}}', string(int(coalesce(triggerBody()?['year'], 0)))), '{{COUNTRY}}', replace(take(trim(coalesce(triggerBody()?['country'], '')), 100), '\"', '\"\"')), '{{CATEGORY}}', replace(take(trim(coalesce(triggerBody()?['category'], '')), 100), '\"', '\"\"')), '{{TERRITORY_GROUP}}', replace(take(trim(coalesce(triggerBody()?['territory_group'], '')), 100), '\"', '\"\"'))"
+    },
+    "Run_query": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Render_DAX": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_powerbi",
+          "operationId": "ExecuteDatasetQuery",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi"
+        },
+        "parameters": {
+          "groupid": "00000000-0000-0000-0000-000000000013",
+          "datasetid": "00000000-0000-0000-0000-000000000004",
+          "specification": {
+            "query": "@{outputs('Render_DAX')}"
+          }
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    },
+    "Respond_to_the_agent": {
+      "type": "Response",
+      "kind": "Skills",
+      "runAfter": {
+        "Run_query": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "statusCode": 200,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "title": "Rows",
+              "type": "string",
+              "x-ms-dynamically-added": true
+            },
+            "query": {
+              "title": "Query",
+              "type": "string",
+              "x-ms-dynamically-added": true
+            }
+          }
+        },
+        "body": {
+          "rows": "@{string(coalesce(body('Run_query')?['firstTableRows'], body('Run_query')?['results']?[0]?['tables']?[0]?['rows'], body('Run_query')))}",
+          "query": "@{outputs('Render_DAX')}"
+        }
+      }
+    },
+    "Respond_with_error": {
+      "type": "Response",
+      "kind": "Skills",
+      "runAfter": {
+        "Run_query": [
+          "Failed",
+          "TimedOut"
+        ]
+      },
+      "inputs": {
+        "statusCode": 200,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "title": "Rows",
+              "type": "string",
+              "x-ms-dynamically-added": true
+            },
+            "query": {
+              "title": "Query",
+              "type": "string",
+              "x-ms-dynamically-added": true
+            }
+          }
+        },
+        "body": {
+          "rows": "ERROR: the Power BI query failed. Tell the user the numbers are unavailable right now; do not estimate.",
+          "query": "@{outputs('Render_DAX')}"
+        }
+      }
+    }
+  }
+}

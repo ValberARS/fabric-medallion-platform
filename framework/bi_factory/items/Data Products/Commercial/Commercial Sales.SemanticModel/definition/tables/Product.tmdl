@@ -1,0 +1,72 @@
+/// Product with its category hierarchy and price list. -1 = unknown.
+table 'Product'
+
+	column 'product_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column 'Product Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column 'Product'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column 'Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+	column 'Subcategory'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_subcategory_name
+
+	column 'Product Line'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_line_name
+
+	column 'Class'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: class_name
+
+	column 'Style'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: style_name
+
+	column 'Color'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: color_name
+
+	column 'Size'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: size_code
+
+	column 'List Price'
+		dataType: decimal
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: list_price_amount
+
+	column 'Is Sellable'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_sellable
+
+	partition 'Product' = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: commercial
+			expressionSource: 'DirectLake - lh_gold'

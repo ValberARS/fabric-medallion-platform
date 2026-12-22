@@ -1,0 +1,42 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Price-volume-mix bridge (waterfall) from previous-year to current net sales",
+  "transform": [
+    { "calculate": "isValid(datum.Value) ? datum.Value : 0", "as": "Amount" },
+    { "calculate": "datum.Kind === 'total' ? 0 : datum.Amount", "as": "Change" },
+    { "calculate": "datum.Order === 1 ? datum.Amount : 0", "as": "StartOnly" },
+    { "joinaggregate": [{ "op": "sum", "field": "StartOnly", "as": "Start" }] },
+    { "window": [{ "op": "sum", "field": "Change", "as": "Running" }], "sort": [{ "field": "Order" }], "frame": [null, 0] },
+    { "calculate": "datum.Kind === 'total' ? datum.Amount : datum.Start + datum.Running", "as": "BarEnd" },
+    { "calculate": "datum.Kind === 'total' ? 0 : datum.BarEnd - datum.Change", "as": "BarStart" },
+    { "calculate": "datum.Kind === 'total' ? 'Total' : datum.Change >= 0 ? 'Increase' : 'Decrease'", "as": "Effect" },
+    { "calculate": "max(datum.BarStart, datum.BarEnd)", "as": "LabelAt" }
+  ],
+  "encoding": {
+    "x": { "field": "Step", "type": "ordinal", "title": null, "sort": { "field": "Order", "op": "min", "order": "ascending" }, "axis": { "labelAngle": -30, "labelLimit": 140 } }
+  },
+  "layer": [
+    {
+      "mark": { "type": "bar", "cornerRadius": 3 },
+      "encoding": {
+        "y": { "field": "BarStart", "type": "quantitative", "title": "Net sales", "axis": { "format": "$~s" } },
+        "y2": { "field": "BarEnd" },
+        "color": {
+          "field": "Effect", "type": "nominal", "title": null,
+          "scale": { "domain": ["Total", "Increase", "Decrease"], "range": ["#1f4e79", "#2e7d32", "#c62828"] }
+        },
+        "tooltip": [
+          { "field": "Step", "type": "nominal" },
+          { "field": "Amount", "type": "quantitative", "title": "Value", "format": "$,.0f" }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "text", "dy": -8, "fontWeight": 600, "limit": 0 },
+      "encoding": {
+        "y": { "field": "LabelAt", "type": "quantitative" },
+        "text": { "field": "Amount", "type": "quantitative", "format": "$.3~s" }
+      }
+    }
+  ]
+}

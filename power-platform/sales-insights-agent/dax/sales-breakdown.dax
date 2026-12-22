@@ -1,0 +1,33 @@
+// Tool "Get sales breakdown" (agent flow sbi_GetSalesBreakdown): net sales by one dimension, ranked, with the change to the previous year.
+// {{DIMENSION}}       column reference chosen by the flow from a fixed list (never user text):
+//                     Country, Territory Group, Category, Subcategory, Product, Sales Person, Customer, Month
+// {{TOP}}             integer 1-50
+// Output columns are named apart from the measures ("Net Sales (USD)") so later references read the column, not the measure.
+// {{YEAR}}, {{COUNTRY}}, {{CATEGORY}}, {{TERRITORY_GROUP}}: same filters as Get sales KPIs
+DEFINE
+    VAR _rows =
+        CALCULATETABLE (
+            FILTER (
+                ADDCOLUMNS (
+                    VALUES ( {{DIMENSION}} ),
+                    "Net Sales (USD)", [Net Sales],
+                    "Net Sales PY (USD)", [Net Sales PY],
+                    "Change %", [Net Sales Δ% PY],
+                    "Orders", [Orders],
+                    "Margin %", [% Margin]
+                ),
+                NOT ISBLANK ( [Net Sales (USD)] )
+            ),
+            FILTER ( ALL ( 'Date'[Year] ), {{YEAR}} = 0 || 'Date'[Year] = {{YEAR}} ),
+            FILTER ( ALL ( Geography[Country] ), "{{COUNTRY}}" = "" || Geography[Country] = "{{COUNTRY}}" ),
+            FILTER ( ALL ( Product[Category] ), "{{CATEGORY}}" = "" || Product[Category] = "{{CATEGORY}}" ),
+            FILTER ( ALL ( Territory[Territory Group] ), "{{TERRITORY_GROUP}}" = "" || Territory[Territory Group] = "{{TERRITORY_GROUP}}" )
+        )
+    VAR _total = SUMX ( _rows, [Net Sales (USD)] )
+EVALUATE
+TOPN (
+    {{TOP}},
+    ADDCOLUMNS ( _rows, "Share %", DIVIDE ( [Net Sales (USD)], _total ) ),
+    [Net Sales (USD)], DESC
+)
+ORDER BY [Net Sales (USD)] DESC

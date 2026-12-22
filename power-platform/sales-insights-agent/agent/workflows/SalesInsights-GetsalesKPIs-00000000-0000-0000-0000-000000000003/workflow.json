@@ -1,0 +1,184 @@
+﻿{
+  "properties": {
+    "connectionReferences": {
+      "shared_powerbi": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "sbi_PowerBISalesInsights"
+        },
+        "api": {
+          "name": "shared_powerbi"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "description": "Returns the sales KPIs of the Commercial Sales Power BI model for a year and optional country, category and territory group: net sales, previous year (same months), change %, orders, average order value, margin %, active customers, customer base,",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "title": "Year",
+                  "description": "Order year (2011 to 2014; 2014 has January to June only). Use 0 for all years.",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "country": {
+                  "title": "Country",
+                  "description": "Ship-to country to filter on, e.g. United States, Germany. Leave empty for all countries.",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "category": {
+                  "title": "Category",
+                  "description": "Product category: Bikes, Components, Clothing or Accessories. Leave empty for all.",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "territory_group": {
+                  "title": "Territory group",
+                  "description": "Sales territory group: North America, Europe or Pacific. Leave empty for all.",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "DAX_template": {
+          "type": "InitializeVariable",
+          "runAfter": {},
+          "inputs": {
+            "variables": [
+              {
+                "name": "DAX template",
+                "type": "string",
+                "value": "EVALUATE\nCALCULATETABLE (\n    ROW (\n        \u0022Net Sales\u0022, [Net Sales],\n        \u0022Net Sales PY\u0022, [Net Sales PY],\n        \u0022Net Sales Change %\u0022, [Net Sales \u0394% PY],\n        \u0022Orders\u0022, [Orders],\n        \u0022Orders PY\u0022, [Orders PY],\n        \u0022Average Order Value\u0022, [Average Order Value],\n        \u0022Margin %\u0022, [% Margin],\n        \u0022Active Customers\u0022, [Customers],\n        \u0022Customer Base\u0022, [Customer Base],\n        \u0022Positivation %\u0022, [% Positivation],\n        \u0022New Customers\u0022, [New Customers],\n        \u0022Online Sales %\u0022, [% Online Sales],\n        \u0022First Sale\u0022, CALCULATE ( MIN ( \u0027Date\u0027[Date] ), Sales ),\n        \u0022Last Sale\u0022, CALCULATE ( MAX ( \u0027Date\u0027[Date] ), Sales )\n    ),\n    FILTER ( ALL ( \u0027Date\u0027[Year] ), {{YEAR}} = 0 || \u0027Date\u0027[Year] = {{YEAR}} ),\n    FILTER ( ALL ( Geography[Country] ), \u0022{{COUNTRY}}\u0022 = \u0022\u0022 || Geography[Country] = \u0022{{COUNTRY}}\u0022 ),\n    FILTER ( ALL ( Product[Category] ), \u0022{{CATEGORY}}\u0022 = \u0022\u0022 || Product[Category] = \u0022{{CATEGORY}}\u0022 ),\n    FILTER ( ALL ( Territory[Territory Group] ), \u0022{{TERRITORY_GROUP}}\u0022 = \u0022\u0022 || Territory[Territory Group] = \u0022{{TERRITORY_GROUP}}\u0022 )\n)"
+              }
+            ]
+          }
+        },
+        "Render_DAX": {
+          "type": "Compose",
+          "runAfter": {
+            "DAX_template": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@replace(replace(replace(replace(variables(\u0027DAX template\u0027), \u0027{{YEAR}}\u0027, string(int(coalesce(triggerBody()?[\u0027year\u0027], 0)))), \u0027{{COUNTRY}}\u0027, replace(take(trim(coalesce(triggerBody()?[\u0027country\u0027], \u0027\u0027)), 100), \u0027\u0022\u0027, \u0027\u0022\u0022\u0027)), \u0027{{CATEGORY}}\u0027, replace(take(trim(coalesce(triggerBody()?[\u0027category\u0027], \u0027\u0027)), 100), \u0027\u0022\u0027, \u0027\u0022\u0022\u0027)), \u0027{{TERRITORY_GROUP}}\u0027, replace(take(trim(coalesce(triggerBody()?[\u0027territory_group\u0027], \u0027\u0027)), 100), \u0027\u0022\u0027, \u0027\u0022\u0022\u0027))"
+        },
+        "Run_query": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Render_DAX": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "connectionName": "shared_powerbi",
+              "operationId": "ExecuteDatasetQuery",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi"
+            },
+            "parameters": {
+              "groupid": "00000000-0000-0000-0000-000000000013",
+              "datasetid": "00000000-0000-0000-0000-000000000004",
+              "specification": {
+                "query": "@{outputs(\u0027Render_DAX\u0027)}"
+              }
+            },
+            "authentication": "@parameters(\u0027$authentication\u0027)"
+          }
+        },
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "runAfter": {
+            "Run_query": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "statusCode": 200,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "title": "Rows",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                },
+                "query": {
+                  "title": "Query",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            },
+            "body": {
+              "rows": "@{string(coalesce(body(\u0027Run_query\u0027)?[\u0027firstTableRows\u0027], body(\u0027Run_query\u0027)?[\u0027results\u0027]?[0]?[\u0027tables\u0027]?[0]?[\u0027rows\u0027], body(\u0027Run_query\u0027)))}",
+              "query": "@{outputs(\u0027Render_DAX\u0027)}"
+            }
+          }
+        },
+        "Respond_with_error": {
+          "type": "Response",
+          "kind": "Skills",
+          "runAfter": {
+            "Run_query": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "inputs": {
+            "statusCode": 200,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "title": "Rows",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                },
+                "query": {
+                  "title": "Query",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            },
+            "body": {
+              "rows": "ERROR: the Power BI query failed. Tell the user the numbers are unavailable right now; do not estimate.",
+              "query": "@{outputs(\u0027Render_DAX\u0027)}"
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

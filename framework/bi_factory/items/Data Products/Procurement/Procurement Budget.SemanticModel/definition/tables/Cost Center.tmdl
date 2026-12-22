@@ -1,0 +1,36 @@
+/// Budget-holding unit; the spend category maps purchase orders to it. -1 = unknown.
+table 'Cost Center'
+
+	column 'cost_center_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: cost_center_key
+
+	column 'Cost Center Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cost_center_code
+
+	column 'Cost Center'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cost_center_name
+
+	column 'Spend Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: spend_category
+
+	column 'Owner'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: owner_email
+
+	partition 'Cost Center' = entity
+		mode: directLake
+		source
+			entityName: dim_cost_center
+			schemaName: procurement
+			expressionSource: 'DirectLake - lh_gold'

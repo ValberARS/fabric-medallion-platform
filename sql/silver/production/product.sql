@@ -1,0 +1,32 @@
+-- Silver production.product: one row per product; single-letter codes (nchar, space padded) trimmed and named
+-- key: product_id
+SELECT
+    CAST(ProductID AS BIGINT)                             AS product_id,
+    NULLIF(TRIM(ProductNumber), '')                       AS product_code,
+    NULLIF(TRIM(Name), '')                                AS product_name,
+    CAST(MakeFlag AS BOOLEAN)                             AS is_manufactured,
+    CAST(FinishedGoodsFlag AS BOOLEAN)                    AS is_finished_good,
+    NULLIF(TRIM(Color), '')                               AS color_name,
+    NULLIF(TRIM(Size), '')                                AS size_code,
+    NULLIF(TRIM(SizeUnitMeasureCode), '')                 AS size_unit_code,
+    CAST(Weight AS DECIMAL(18,4))                         AS weight_quantity,
+    NULLIF(TRIM(WeightUnitMeasureCode), '')               AS weight_unit_code,
+    CAST(StandardCost AS DECIMAL(19,4))                   AS standard_cost_amount,
+    CAST(ListPrice AS DECIMAL(19,4))                      AS list_price_amount,
+    CAST(SafetyStockLevel AS INT)                         AS safety_stock_quantity,
+    CAST(ReorderPoint AS INT)                             AS reorder_point_quantity,
+    CAST(DaysToManufacture AS INT)                        AS days_to_manufacture_count,
+    NULLIF(TRIM(ProductLine), '')                         AS product_line_code,
+    CASE TRIM(ProductLine) WHEN 'R' THEN 'Road' WHEN 'M' THEN 'Mountain' WHEN 'T' THEN 'Touring' WHEN 'S' THEN 'Standard' END AS product_line_name,
+    NULLIF(TRIM(Class), '')                               AS class_code,
+    CASE TRIM(Class) WHEN 'H' THEN 'High' WHEN 'M' THEN 'Medium' WHEN 'L' THEN 'Low' END AS class_name,
+    NULLIF(TRIM(Style), '')                               AS style_code,
+    CASE TRIM(Style) WHEN 'W' THEN 'Womens' WHEN 'M' THEN 'Mens' WHEN 'U' THEN 'Universal' END AS style_name,
+    CAST(ProductSubcategoryID AS BIGINT)                  AS product_subcategory_id,
+    CAST(ProductModelID AS BIGINT)                        AS product_model_id,
+    CAST(SellStartDate AS DATE)                           AS sell_start_date,
+    CAST(SellEndDate AS DATE)                             AS sell_end_date,
+    CAST(DiscontinuedDate AS DATE)                        AS discontinued_date,
+    SellEndDate IS NULL AND DiscontinuedDate IS NULL      AS is_sellable,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.product

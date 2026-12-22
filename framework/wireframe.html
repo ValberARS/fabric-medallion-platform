@@ -1,0 +1,222 @@
+<title>Medallion Platform Wireframe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+/* layout: control-room console · sticky tab rail over one scrolling working surface; layers coloured as in a medallion (bronze, silver, gold) */
+:root{--bg:#0f1420;--panel:#171e2e;--panel-2:#1d2539;--hover:#1b2336;--rail:#121827;--head-a:#16213a;--line:#27314a;--ink:#e6ebf5;--mute:#8d99b3;--acc:#5b9cff;--acc-soft:#1d2b4a;
+ --code-bg:#0b0f18;--code-ink:#cfe1ff;--x-bg:#2b6d4f;--x-ink:#bff3da;--chip-ink:#0b0f18;--tag-bg:#3a4560;--tag-ink:#cfd6e6;
+ --src:#8d99b3;--bronze:#cd7f32;--silver:#b8c2d1;--gold:#f2c14e;--sem:#b48cff;--fact:#ff7a59;--dim:#4cc9a4;--ok:#4cc9a4;--bad:#ff5f5f;--app:#36c5f0;--rep:#ff5fa2;
+ --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",Consolas,"Courier New",monospace;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f3f5f9;--panel:#ffffff;--panel-2:#eef1f7;--hover:#f2f5fb;--rail:#e9edf5;--head-a:#dde6f6;--line:#d6dce8;--ink:#17202f;--mute:#56627c;--acc:#2361c9;--acc-soft:#dfe9fb;
+ --code-bg:#f0f3f9;--code-ink:#1d3b6e;--x-bg:#d3f0e2;--x-ink:#17603f;--chip-ink:#0b0f18;--tag-bg:#e2e6ee;--tag-ink:#3f4a60;
+ --src:#9aa5b8;--bronze:#d08a45;--silver:#c3ccd9;--gold:#f0c24f;--sem:#c0a0ff;--fact:#ff8d70;--dim:#5fd0ae;--ok:#17865c;--bad:#c62828;--app:#5fcdf0;--rep:#ff7fb5;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f3f5f9;--panel:#ffffff;--panel-2:#eef1f7;--hover:#f2f5fb;--rail:#e9edf5;--head-a:#dde6f6;--line:#d6dce8;--ink:#17202f;--mute:#56627c;--acc:#2361c9;--acc-soft:#dfe9fb;
+ --code-bg:#f0f3f9;--code-ink:#1d3b6e;--x-bg:#d3f0e2;--x-ink:#17603f;--chip-ink:#0b0f18;--tag-bg:#e2e6ee;--tag-ink:#3f4a60;
+ --src:#9aa5b8;--bronze:#d08a45;--silver:#c3ccd9;--gold:#f0c24f;--sem:#c0a0ff;--fact:#ff8d70;--dim:#5fd0ae;--ok:#17865c;--bad:#c62828;--app:#5fcdf0;--rep:#ff7fb5;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:13px/1.5 var(--sans);background:var(--bg);color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--rail)}
+.gutter{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+header{padding-block:18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--head-a),var(--bg))}
+h1{margin:0;font-size:21px;font-weight:700;text-wrap:balance}h2{font-size:15px;margin:22px 0 8px;text-wrap:balance}h3{font-size:12px;margin:12px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.sub{color:var(--mute);margin-top:4px;max-width:120ch}.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:110px}.kpi b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:11px}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--line);background:var(--rail);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--mute);padding:12px 12px;cursor:pointer;font:500 13px var(--sans);border-bottom:2px solid transparent}
+nav button:hover{color:var(--ink)}nav button:focus-visible,.chips button:focus-visible,summary:focus-visible,th[data-k]:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav button.on{color:var(--ink);border-color:var(--acc)}main{padding-block:18px 40px}section{display:none}section.on{display:block}
+p{max-width:130ch}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--panel-2);color:var(--mute);font-weight:600}
+th[data-k]{cursor:pointer}tr:hover td{background:var(--hover)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font:12px/1.45 var(--mono);color:var(--code-ink);margin:6px 0}
+code{font:12px var(--mono);color:var(--code-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}.grid>*,.two>*{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600;color:var(--chip-ink);margin:0 4px 2px 0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.tag{background:var(--tag-bg)!important;color:var(--tag-ink)!important}
+.bar{height:6px;border-radius:3px;background:var(--acc);min-width:1px}.x{background:var(--x-bg);color:var(--x-ink);text-align:center;font-weight:700}
+.muted{color:var(--mute)}input[type=search]{background:var(--code-bg);border:1px solid var(--line);color:var(--ink);padding:8px 10px;border-radius:8px;width:min(420px,100%);font:13px var(--sans)}
+.chips button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:4px 12px;margin:0 6px 8px 0;cursor:pointer;font:13px var(--sans)}.chips button.on{border-color:var(--acc);background:var(--acc-soft)}
+details summary{cursor:pointer;color:var(--acc)}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:1100px){.two{grid-template-columns:1fr}}
+.rot{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px}.dom{background:var(--acc-soft)!important;font-weight:700;color:var(--acc)}
+.map td:nth-child(2){color:var(--mute)}.arrow{color:var(--acc);padding:0 4px}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.scroll{overflow-x:auto}.span2{grid-column:span 2}
+svg text{font-family:var(--sans)}
+@media(max-width:760px){.span2{grid-column:auto}table{display:block;overflow-x:auto}.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}nav button{padding:10px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<!--BODY-->
+<header><div class="gutter"><h1>Fabric Medallion Portfolio</h1><div class="sub" id="sub"></div><div class="kpis" id="kpis"></div></div></header>
+<nav id="nav" class="gutter"></nav>
+<main class="gutter"><section id="asis"></section><section id="dict"></section><section id="silver"></section><section id="gold"></section><section id="semantic"></section>
+<section id="bus"></section><section id="lc"></section><section id="quality"></section><section id="diagrams"></section><section id="rules"></section>
+</main>
+<script type="module">
+const D=__DATA__;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const n=v=>v==null||v===""?"":Number(v).toLocaleString("en-US"),sum=(a,f)=>a.reduce((s,r)=>s+(+f(r)||0),0),by=(a,f)=>a.reduce((m,r)=>((m[f(r)]??=[]).push(r),m),{});
+const PAL=["#5b9cff","#ff7a59","#4cc9a4","#f2c14e","#b48cff","#ff5fa2","#36c5f0","#9bd65b","#ffa94d","#8ecae6","#e76f51","#a3a3ff"];
+const src=D.source_tables,lc=D.load_control,silver=D.silver,gold=D.gold,sem=D.semantic;
+const SDOMS=[...new Set(src.map(t=>t.domain))].sort(),TDOMS=[...new Set([...silver,...gold].map(o=>o.domain))].sort();
+const col=d=>{const i=[...SDOMS,...TDOMS.filter(x=>!SDOMS.includes(x))].indexOf(d);return d=="shared"?"#e8ecf3":PAL[(i+PAL.length)%PAL.length]};
+const pill=(t,c)=>`<span class="pill" style="background:${c}">${esc(t)}</span>`;
+const LAYC={source:"var(--src)",bronze:"var(--bronze)",silver:"var(--silver)",gold:"var(--gold)",semantic:"var(--sem)"},layer=l=>pill(l,LAYC[l]);
+const TYPEC={fact:"var(--fact)",dim:"var(--dim)",bridge:"#b48cff",agg:"#36c5f0"};
+const tabs={asis:"Sources (AS-IS)",dict:"Dictionary",silver:"Silver",gold:"Gold (star schemas)",semantic:"Semantic layer",bus:"Bus matrix",lc:"metadata.load_control",quality:"Quality",diagrams:"Diagrams",rules:"Medallion rules"};
+$("#nav").innerHTML=Object.entries(tabs).map(([k,v],i)=>`<button data-t="${k}" class="${i?"":"on"}">${v}</button>`).join("");
+$("#nav").onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll("nav button,section").forEach(x=>x.classList.remove("on"));e.target.classList.add("on");$("#"+t).classList.add("on");try{localStorage.setItem("wf-tab",t)}catch{}};
+$("#asis").classList.add("on");
+const facts=gold.filter(g=>g.type=="fact"),dims=gold.filter(g=>g.type=="dim"),measures=sem.flatMap(s=>s.measures.map(m=>({...m,model:s.model})));
+const active=src.filter(t=>t.active);
+$("#sub").textContent=`SQL Server (AdventureWorks2022, ContosoV2) → on-premises gateway → Fabric lakehouses (bronze · silver · gold, schemas on) → Direct Lake semantic models → reports and a Fabric app · generated ${D.generated} from the repo (catalog, load_control, sql/, models.py, quality runs)`;
+const kpi=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+$("#kpis").innerHTML=[kpi(src.length,"source tables"),kpi(active.length,"active in bronze"),kpi(n(sum(active,t=>t.row_count)),"source rows"),kpi(SDOMS.length,"source domains"),
+ kpi(silver.length,"silver entities"),kpi(`${facts.length} / ${dims.length}`,"gold facts / dims"),kpi(sem.length,"semantic models"),kpi(measures.length,"DAX measures"),kpi(lc.length,"load_control rows")].join("");
+
+// ---------- Sources (AS-IS) ----------
+(()=>{const g=by(src,t=>t.domain),max=Math.max(...src.map(t=>t.row_count));
+ const tree=SDOMS.map(d=>{const ts=g[d].sort((a,b)=>b.row_count-a.row_count);return `${d.toUpperCase()}  (${ts.length} tables, ${n(sum(ts,t=>t.row_count))} rows)\n`+
+  ts.map((t,i)=>`${i==ts.length-1?"└──":"├──"} ${(t.schema+"."+t.table).padEnd(42)} ${String(n(t.row_count)).padStart(10)} rows  → ${t.active?t.bronze:"(inactive)"}`).join("\n")}).join("\n\n");
+ $("#asis").innerHTML=`<p class="muted">Two on-premises databases read through one gateway with a read-only login. Every source table is catalogued; technical tables and credential hashes stay inactive. Source domain = source schema (AdventureWorks) or the whole database (Contoso).</p>
+ <h2>Source domains</h2><div class="grid">${SDOMS.map(d=>{const ts=g[d];return `<div class="card" style="border-left:4px solid ${col(d)}"><b>${d}</b> <span class="muted">${ts[0].database}</span>
+  <div class="muted">${ts.length} tables · ${ts.filter(t=>t.active).length} active · ${n(sum(ts,t=>t.row_count))} rows · ${sum(ts,t=>t.column_count)} columns</div>
+  <div style="margin-top:6px">${[...new Set(ts.flatMap(t=>t.silver.map(s=>s.split(".")[1])))].map(x=>pill("→ silver "+x,col(x))).join("")||'<span class="muted">bronze only (not modelled yet)</span>'}</div></div>`}).join("")}</div>
+ <div class="two"><div><h2>Tree · domain → source table → bronze</h2><pre style="max-height:560px">${esc(tree)}</pre></div>
+ <div><h2>Largest tables</h2><table>${[...src].sort((a,b)=>b.row_count-a.row_count).slice(0,14).map(t=>`<tr><td>${esc(t.schema+"."+t.table)}</td><td>${pill(t.domain,col(t.domain))}</td><td style="text-align:right">${n(t.row_count)}</td><td style="width:35%"><div class="bar" style="width:${Math.max(1,Math.sqrt(t.row_count/max)*100)}%"></div></td></tr>`).join("")}</table></div></div>
+ <h2>Inventory (click headers to sort)</h2><div class="scroll"><table id="inv"><thead><tr>${[["source","source table"],["domain","domain"],["row_count","rows"],["column_count","columns"],["pk","primary key"],["bronze","bronze"],["silver","silver"],["active","active"]].map(([k,h])=>`<th data-k="${k}">${h}</th>`).join("")}</tr></thead><tbody></tbody></table></div>`;
+ let key="row_count",asc=false;const draw=()=>{$("#inv tbody").innerHTML=[...src].sort((a,b)=>(String(a[key])>String(b[key])&&typeof a[key]!="number"||a[key]>b[key]?1:-1)*(asc?1:-1)).map(t=>`<tr><td>${esc(t.source)}</td><td>${pill(t.domain,col(t.domain))}</td>
+  <td style="text-align:right">${n(t.row_count)}</td><td>${t.column_count}</td><td class="muted">${esc(t.pk)}</td><td>${esc(t.bronze)}</td><td>${t.silver.map(esc).join("<br>")}</td><td>${t.active?"✔":`<span class="muted" title="${esc(t.notes)}">inactive</span>`}</td></tr>`).join("")};
+ $("#inv thead").onclick=e=>{const k=e.target.dataset.k;if(!k)return;asc=key==k?!asc:false;key=k;draw()};draw()})();
+
+// ---------- Dictionary ----------
+(()=>{$("#dict").innerHTML=`<input type="search" id="q" placeholder="search table, column, domain…"> <span class="muted" id="qc"></span><div id="dl" style="margin-top:12px"></div>`;
+ const draw=()=>{const q=$("#q").value.toLowerCase(),hit=t=>!q||[t.source,t.domain,t.bronze,...t.silver].join(" ").toLowerCase().includes(q)||t.columns.some(c=>c.name.toLowerCase().includes(q));
+  const ts=src.filter(hit);$("#qc").textContent=`${ts.length} tables`;
+  $("#dl").innerHTML=ts.slice(0,60).map(t=>`<details ${q?"open":""} class="card" style="margin-bottom:8px;border-left:4px solid ${col(t.domain)}"><summary><b>${esc(t.source)}</b> ${pill(t.domain,col(t.domain))} <span class="muted">${n(t.row_count)} rows · ${t.column_count} columns</span></summary>
+  <div class="muted" style="margin:6px 0">${layer("bronze")} ${esc(t.bronze||"not loaded")} ${t.silver.length?`<span class="arrow">→</span>${layer("silver")} ${t.silver.map(esc).join(", ")}`:""} ${t.active?"":"· inactive: "+esc(t.notes)}</div>
+  <table><tr><th>column</th><th>type</th><th>length</th><th>nullable</th></tr>${t.columns.map(c=>`<tr><td>${c.pk?"🔑 ":""}${esc(c.name)}</td><td>${esc(c.type)}</td><td class="muted">${esc(c.length)}</td><td>${c.nullable?"yes":""}</td></tr>`).join("")}</table></details>`).join("")+(ts.length>60?`<p class="muted">…refine the search to see more</p>`:"")};
+ $("#q").oninput=draw;draw()})();
+
+// ---------- Silver ----------
+(()=>{const g=by(silver,s=>s.domain);
+ $("#silver").innerHTML=`<p class="muted">One silver entity per business object, same grain as its bronze table, written in Spark SQL from <code>sql/silver/&lt;domain&gt;/</code>. Business domains (commercial, production, retail, shared) replace source schemas; columns are snake_case English, typed, trimmed, with <code>dp_</code> audit columns added by the loader. The <code>-- key:</code> header is the uniqueness gate.</p>`+
+ Object.keys(g).sort().map(d=>`<h2>${pill(d,col(d))} ${g[d].length} entities</h2><div class="grid">${g[d].map(s=>`<div class="card" style="border-left:4px solid var(--silver)"><b>silver.${esc(s.full_name)}</b>
+  <div class="muted">${esc(s.grain)} · key <code>${esc(s.key)}</code> · ${n(s.rows)} rows · ${s.columns.length} columns</div>
+  <div style="margin-top:6px">${s.reads.map(r=>layer(r.split(".")[0])+`<code>${esc(r.split(".").slice(1).join("."))}</code>`).join(" ")}${s.gold.length?`<span class="arrow">→</span>`+s.gold.map(x=>pill(x.split(".")[2],"var(--gold)")).join(""):""}</div>
+  <details><summary>columns and SQL</summary><div class="muted">${s.columns.map(esc).join(", ")}</div><pre style="white-space:pre-wrap">${esc(s.sql)}</pre></details></div>`).join("")}</div>`).join("")})();
+
+// ---------- Gold ----------
+(()=>{const g=by(gold,x=>x.domain),fks=f=>f.columns.filter(c=>c.endsWith("_key")&&c!=f.key);
+ const dimOf=k=>{const base=k.replace(/^(order|due|delivery|ship_to|ship)_/,"").replace(/_key$/,"");return gold.find(d=>d.type=="dim"&&(d.table=="dim_"+base||d.table.replace("dim_","").replace("sales_","")==base.replace("sales_","")))};
+ const star=f=>`${f.domain}.${f.table}\n`+fks(f).map((k,i,a)=>{const d=dimOf(k);return `${i==a.length-1?"└──":"├──"} ${k.padEnd(24)} → ${d?d.domain+"."+d.table:"?"}`}).join("\n");
+ const card=x=>`<div class="card ${x.type=="fact"?"span2":""}" style="border-left:4px solid ${TYPEC[x.type]}"><b>gold.${esc(x.full_name)}</b> ${pill(x.type,TYPEC[x.type])}
+  <div class="muted">${esc(x.grain)} · ${n(x.rows)} rows · ${x.columns.length} columns · key <code>${esc(x.key)}</code></div>
+  ${x.type=="fact"?`<pre>${esc(star(x))}</pre>`:""}
+  <div style="margin-top:4px">${x.model_tables.map(m=>pill("model: "+m,"var(--sem)")).join("")||'<span class="muted">not in a semantic model</span>'}${x.view?pill("SQL view: "+x.view.view,"#36c5f0"):""}</div>
+  <details><summary>columns, lineage and SQL</summary><div class="muted">reads ${x.reads.map(esc).join(", ")}</div><div style="margin:4px 0">${x.columns.map(c=>`<code>${esc(c)}</code>`).join(", ")}</div>
+  ${x.notes?`<div class="muted">notes: ${esc(x.notes)}</div>`:""}<pre style="white-space:pre-wrap">${esc(x.sql)}</pre></details></div>`;
+ $("#gold").innerHTML=`<p class="muted">Kimball star schemas, one per data product, plus conformed dimensions in <b>shared</b>. Gold names follow the engineering standard (snake_case English, <code>fact_</code>/<code>dim_</code> prefixes, <code>&lt;entity&gt;_key</code> surrogate keys as <code>ABS(XXHASH64(entity, id))</code>; -1 unknown, -2 not applicable). Business names are applied once, in the semantic layer (next tab). Facts: grain, additive amounts, dimension keys. Dims: key, natural id, attributes.</p>`+
+ ["shared","commercial","retail"].filter(d=>g[d]).map(d=>`<h2>${pill(d,col(d))} ${g[d].filter(x=>x.type=="fact").length} facts · ${g[d].filter(x=>x.type=="dim").length} dims</h2><div class="grid">${g[d].sort((a,b)=>(a.type!="fact")-(b.type!="fact")).map(card).join("")}</div>`).join("")})();
+
+// ---------- Semantic layer ----------
+(()=>{$("#semantic").innerHTML=`<p class="muted">The semantic layer is where Gold becomes business language: Direct Lake on OneLake models built by code (<code>framework/bi_factory/models.py</code> → TMDL), English business names, descriptions on every table, column and measure, keys hidden and kept with their Gold name for traceability, measures in display folders. Direct Lake reads Delta tables, not views, so this mapping is the single technical → business translation point. The same mapping is published on the lh_gold SQL endpoint as one view per table (<code>&lt;schema&gt;.vw_&lt;table&gt;</code>, generated by <code>framework/business_views.py</code>) for SQL users and agents.</p>`+
+ sem.map(s=>{const hidden=s.tables.flatMap(t=>t.columns).filter(c=>c.hidden).length,cols=s.tables.flatMap(t=>t.columns).length;
+  const left=gold.filter(g=>s.tables.some(t=>t.gold_table==g.table&&t.schema==g.domain)).flatMap(g=>g.not_in_model.map(c=>`${g.table}.${c}`));
+  return `<h2>${pill(s.model,"var(--sem)")} <span class="muted">${esc(s.folder)}</span></h2><p class="muted">${esc(s.description)}</p>
+  <div class="kpis">${kpi(s.tables.length,"tables")}${kpi(cols-hidden,"visible columns")}${kpi(hidden,"hidden (keys, raw amounts)")}${kpi(s.relationships.length,"relationships")}${kpi(s.measures.length,"measures")}</div>
+  <h3>Gold → business names</h3><div class="grid">${s.tables.map(t=>`<div class="card" style="border-left:4px solid var(--sem)"><b>${esc(t.name)}</b> <span class="muted">← gold.${esc(t.schema)}.${esc(t.gold_table)} · SQL view <code>${esc(t.schema)}.vw_${esc(t.gold_table)}</code></span>
+   <div class="muted" style="margin:4px 0">${esc(t.description)}</div>
+   <table class="map">${t.columns.map(c=>`<tr><td>${c.hidden?`<span class="muted">${esc(c.business)}</span> <span class="pill tag">hidden</span>`:`<b>${esc(c.business)}</b>`}</td><td><code>${esc(c.gold)}</code></td><td class="muted">${esc(c.type)}</td></tr>`).join("")}</table></div>`).join("")}</div>
+  <h3>Relationships</h3><table><tr><th>from (many)</th><th>to (one)</th><th>active</th></tr>${s.relationships.map(r=>`<tr><td>${esc(r.from_table)}[${esc(r.from_column)}]</td><td>${esc(r.to_table)}[${esc(r.to_column)}]</td><td>${r.active?"✔":'<span class="muted">inactive (USERELATIONSHIP)</span>'}</td></tr>`).join("")}</table>
+  <h3>Measures by display folder</h3>${Object.entries(by(s.measures,m=>m.folder)).map(([f,ms])=>`<details class="card" style="margin-bottom:6px"><summary><b>${esc(f)}</b> <span class="muted">${ms.length} measures</span></summary>
+   <table><tr><th>measure</th><th>description</th><th>DAX</th></tr>${ms.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td class="muted">${esc(m.description)}</td><td><pre style="white-space:pre-wrap;margin:0">${esc(m.dax)}</pre></td></tr>`).join("")}</table></details>`).join("")}
+  ${left.length?`<h3>Gold columns kept out of the model (${left.length})</h3><p class="muted">${left.map(c=>`<code>${esc(c)}</code>`).join(", ")}</p>`:""}`}).join("")})();
+
+// ---------- Bus matrix ----------
+(()=>{const dcols=[...new Map(sem.flatMap(s=>s.relationships.map(r=>[r.to_table,r.to_table]))).keys()];
+ const rows=sem.map(s=>({model:s.model,fact:s.tables[0],reach:new Set(s.relationships.map(r=>r.to_table)),roles:by(s.relationships,r=>r.to_table)}));
+ $("#bus").innerHTML=`<p class="muted">Kimball bus matrix · rows: business processes (one fact per data product) · columns: dimensions as named in the semantic layer · X = the process is sliceable by the dimension (role-playing keys listed). <b>Date</b> is the conformed dimension shared by both businesses (gold.shared.dim_date).</p>
+ <div class="scroll"><table><tr><th>process (model · fact)</th><th>gold fact</th>${dcols.map(d=>`<th><div class="rot">${esc(d)}</div></th>`).join("")}<th>measures</th></tr>
+ ${rows.map(r=>`<tr><td><b>${esc(r.model)}</b> · ${esc(r.fact.name)}</td><td class="muted">gold.${r.fact.schema}.${r.fact.gold_table}</td>${dcols.map(d=>r.reach.has(d)?`<td class="x" title="${esc(r.roles[d].map(x=>x.from_column).join(", "))}">X${r.roles[d].length>1?" ×"+r.roles[d].length:""}</td>`:"<td></td>").join("")}<td>${sem.find(s=>s.model==r.model).measures.length}</td></tr>`).join("")}</table></div>
+ <h2>Measures × folder</h2><table><tr><th>model</th>${[...new Set(measures.map(m=>m.folder))].sort().map(f=>`<th>${esc(f)}</th>`).join("")}</tr>${sem.map(s=>`<tr><td>${esc(s.model)}</td>${[...new Set(measures.map(m=>m.folder))].sort().map(f=>`<td>${s.measures.filter(m=>m.folder==f).length||""}</td>`).join("")}</tr>`).join("")}</table>`})();
+
+// ---------- load_control ----------
+(()=>{const cnt=l=>lc.filter(r=>r.target_layer==l).length;
+ $("#lc").innerHTML=`<p class="muted"><b>metadata.load_control</b> drives every load (seeded from <code>framework/metadata/load_control.csv</code>, synced to a Delta table in lh_framework). Active rows run by ascending <b>load_sequence</b> (bronze 1, silver 2, gold dimensions 3, facts 4; same number = parallel, heavier <b>load_weight</b> first). Run status is appended to <b>metadata.load_run_log</b>. Rows below show the last measured row count.</p>
+ <div class="kpis">${kpi(cnt("bronze"),"bronze · copy")}${kpi(cnt("silver"),"silver · spark_sql")}${kpi(cnt("gold"),"gold · spark_sql")}${kpi(lc.filter(r=>r.is_active!="1").length,"inactive")}${kpi(n(sum(lc,r=>r.rows)),"rows (last run)")}</div>
+ <div class="chips" style="margin-top:12px">${["all","bronze","silver","gold","inactive"].map((f,i)=>`<button data-f="${f}" class="${i?"":"on"}">${f}</button>`).join("")}</div>
+ <div class="scroll"><table><thead><tr><th>target</th><th>layer</th><th>domain</th><th>method</th><th>source</th><th>key</th><th>seq</th><th>weight</th><th>active</th><th>rows</th><th>query</th></tr></thead><tbody id="lcb"></tbody></table></div>`;
+ const draw=f=>{$("#lcb").innerHTML=lc.filter(r=>f=="all"||r.target_layer==f||(f=="inactive"&&r.is_active!="1")).map(r=>`<tr style="box-shadow:inset 4px 0 ${LAYC[r.target_layer]}"><td>${esc(r.target_schema)}.${esc(r.target_table)}</td>
+  <td>${layer(r.target_layer)}</td><td>${pill(r.domain,col(r.domain))}</td><td class="muted">${esc(r.load_method)}</td><td class="muted">${esc(r.source_object)}</td><td><code>${esc(r.key_columns)}</code></td>
+  <td>${r.load_sequence}</td><td class="muted">${n(r.load_weight)}</td><td>${r.is_active=="1"?"✔":`<span class="muted" title="${esc(r.notes)}">no</span>`}</td><td style="text-align:right">${n(r.rows)}</td>
+  <td><details><summary>${esc(r.source_query.slice(0,70))}…</summary><pre style="white-space:pre-wrap">${esc(r.source_query)}</pre></details></td></tr>`).join("")};
+ $("#lc .chips").onclick=e=>{const f=e.target.dataset.f;if(!f)return;document.querySelectorAll("#lc .chips button").forEach(b=>b.classList.toggle("on",b==e.target));draw(f)};draw("all")})();
+
+// ---------- Quality ----------
+(()=>{const q=D.quality,ok=v=>v?'<span class="ok">✔</span>':'<span class="bad">✘</span>';
+ const b=q.bronze,s=q.silver,g=q.gold;
+ $("#quality").innerHTML=`<p class="muted">Last runs of the versioned experiments (<code>framework/experiments/*/verify.py</code>): each layer is reconciled to the one below and to the source.</p>
+ <div class="kpis">${kpi(`${b.filter(r=>r.match).length}/${b.length}`,"bronze = source (rows + columns)")}${kpi(`${(s.row_counts||[]).filter(r=>r.match).length}/${(s.row_counts||[]).length}`,"silver = bronze rows")}
+ ${kpi(`${(s.referential_integrity||[]).filter(r=>!r.orphans).length}/${(s.referential_integrity||[]).length}`,"silver FKs without orphans")}${kpi(`${(g.reconciliation||[]).filter(r=>r.match).length}/${(g.reconciliation||[]).length}`,"gold = source totals")}
+ ${kpi(`${(g.fact_foreign_keys||[]).filter(r=>!r.orphans).length}/${(g.fact_foreign_keys||[]).length}`,"gold FKs without orphans")}${kpi(`${(g.dimensions||[]).filter(r=>r.ok).length}/${(g.dimensions||[]).length}`,"dims unique + unknown member")}</div>
+ <div class="two"><div><h2>Gold reconciliation to source</h2><table><tr><th>check</th><th>source</th><th>gold</th><th>diff</th><th></th></tr>${(g.reconciliation||[]).map(r=>`<tr><td>${esc(r.check)}</td><td style="text-align:right">${n(r.source)}</td><td style="text-align:right">${n(r.gold)}</td><td>${r.difference}</td><td>${ok(r.match)}</td></tr>`).join("")}</table>
+ <h2>Gold fact keys</h2><table><tr><th>foreign key</th><th>orphans</th><th>unknown</th><th>n/a</th></tr>${(g.fact_foreign_keys||[]).map(r=>`<tr><td>${esc(r.foreign_key)}</td><td>${r.orphans}</td><td>${(+r.unknown_pct).toFixed(2)}%</td><td>${(+r.not_applicable_pct).toFixed(2)}%</td></tr>`).join("")}</table></div>
+ <div><h2>Silver referential integrity</h2><table><tr><th>relationship</th><th>rows with key</th><th>orphans</th></tr>${(s.referential_integrity||[]).map(r=>`<tr><td>${esc(r.relationship)}</td><td style="text-align:right">${n(r.rows_with_key)}</td><td>${r.orphans}</td></tr>`).join("")}</table>
+ <h2>Bronze = source</h2><table><tr><th>table</th><th>rows</th><th>columns</th><th>seconds</th><th></th></tr>${[...b].sort((x,y)=>y.bronze_rows-x.bronze_rows).map(r=>`<tr><td>${esc(r.load_id)}</td><td style="text-align:right">${n(r.bronze_rows)}</td><td>${r.bronze_columns}</td><td class="muted">${r.seconds}</td><td>${ok(r.match)}</td></tr>`).join("")}</table></div></div>`})();
+
+// ---------- Diagrams ----------
+(()=>{const box=(x,y,w,h,t,c,s="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--panel);stroke:${c}" stroke-width="2"/><text x="${x+w/2}" y="${y+h/2-(s?4:-4)}" style="fill:var(--ink)" text-anchor="middle" font-size="13" font-weight="600">${esc(t)}</text>${s?`<text x="${x+w/2}" y="${y+h/2+13}" style="fill:var(--mute)" text-anchor="middle" font-size="11">${esc(s)}</text>`:""}`;
+ const arr=(x1,y1,x2,y2,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--acc)" stroke-width="2" marker-end="url(#a)" ${dash?'stroke-dasharray="6 5"':""}/>`;
+ const cnt=l=>lc.filter(r=>r.target_layer==l&&r.is_active=="1").length;
+ const flow=`<svg viewBox="0 0 1240 330" width="100%"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--acc)"/></marker></defs>
+ ${box(10,70,150,64,"AdventureWorks2022","#8d99b3","SQL Server 2025")}${box(10,190,150,64,"ContosoV2","#8d99b3","SQL Server 2025")}${box(190,130,120,64,"Gateway","#8d99b3","on-premises data gateway")}
+ ${box(340,130,170,64,"Copy pipeline","#5b9cff","copy_sql_server_to_lakehouse")}${box(340,20,170,64,"lh_framework","#f2c14e",`load_control · ${lc.length} rows`)}${box(340,240,170,64,"load_domains","#5b9cff","runMultiple by wave")}
+ ${box(550,20,150,56,"Bronze","var(--bronze)",`${cnt("bronze")} tables · lh_bronze`)}${box(550,137,150,56,"Silver","var(--silver)",`${cnt("silver")} entities · lh_silver`)}${box(550,254,150,56,"Gold","var(--gold)",`${cnt("gold")} tables · lh_gold`)}
+ ${box(740,137,170,64,"Semantic models","var(--sem)",`${sem.length} Direct Lake · ${measures.length} measures`)}${box(950,70,150,56,"Reports","var(--rep)","Power BI · PBIR")}${box(950,200,150,56,"Fabric app","var(--app)","Rayfin · DAX queries")}
+ ${box(1130,137,100,56,"Wireframe","#b48cff","this page")}
+ ${arr(160,102,190,150)}${arr(160,222,190,175)}${arr(310,162,340,162)}${arr(510,150,550,55)}${arr(425,84,425,130,1)}${arr(425,240,425,194,1)}${arr(510,272,550,170,1)}${arr(510,282,550,282,1)}
+ ${arr(625,76,625,137)}${arr(625,193,625,254)}${arr(700,282,740,180)}${arr(910,160,950,100)}${arr(910,178,950,228)}${arr(1100,98,1130,155,1)}</svg>`;
+ // lineage: source domain -> silver entity -> gold table
+ const sOf=t=>src.find(x=>x.bronze==t);
+ const m1=SDOMS.map(d=>silver.map(s=>s.reads.filter(r=>sOf(r)?.domain==d).length));
+ const m2=silver.map(s=>gold.map(g=>g.reads.includes("silver."+s.full_name)?1:0));
+ const hub=dims.filter(d=>d.domain=="shared"||gold.some(f=>f.type=="fact"&&f.domain!=d.domain&&f.reads.includes("gold."+d.full_name))).map(d=>`${("gold."+d.full_name).padEnd(28)} ◄── ${facts.filter(f=>f.columns.some(c=>c.endsWith("date_key"))).map(f=>f.full_name).join(", ")}`).join("\n");
+ $("#diagrams").innerHTML=`<h2>Architecture</h2><div class="card scroll">${flow}</div>
+ <h2>Conformed dimension hub</h2><pre>${esc(hub)}</pre>
+ <h2>Lineage · source domain × silver entity (source tables read)</h2><div class="scroll"><table><tr><th></th>${silver.map(s=>`<th><div class="rot">${esc(s.full_name)}</div></th>`).join("")}</tr>${SDOMS.map((d,i)=>`<tr><td>${pill(d,col(d))}</td>${m1[i].map(v=>v?`<td class="x">${v}</td>`:"<td></td>").join("")}</tr>`).join("")}</table></div>
+ <h2>Lineage · silver entity × gold table</h2><div class="scroll"><table><tr><th></th>${gold.map(g=>`<th><div class="rot">${esc(g.full_name)}</div></th>`).join("")}</tr>${silver.map((s,i)=>`<tr><td>${pill(s.domain,col(s.domain))} ${esc(s.table)}</td>${m2[i].map(v=>v?`<td class="x">✔</td>`:"<td></td>").join("")}</tr>`).join("")}</table></div>`})();
+
+// ---------- Rules ----------
+$("#rules").innerHTML=`<div class="two"><div>
+<h2>${layer("bronze")} Bronze · lh_bronze.&lt;source system&gt;.&lt;table&gt;</h2><pre>source → bronze · 1 source table = 1 bronze table · full copy, no joins
+Copy activity through the gateway · types Copy cannot carry cast to text
+(hierarchyid, geography, xml, uniqueidentifier, time)
+table names snake_case of the source name · technical tables inactive</pre>
+<h2>${layer("silver")} Silver · lh_silver.&lt;business domain&gt;.&lt;entity&gt;</h2><pre>bronze → silver · 1 entity per business object · same grain · no fan-out joins
+snake_case English · TRIM/NULLIF blanks · typed (DECIMAL, DATE, BOOLEAN)
+personal data minimised (no street lines, no credentials)
+-- key: header = uniqueness gate · dp_ audit columns added by the loader
+Spark SQL from sql/silver/&lt;domain&gt;/&lt;entity&gt;.sql · materialization: Delta table</pre>
+<h2>${layer("gold")} Gold · lh_gold.&lt;data product | shared&gt;.&lt;fact_|dim_&gt;</h2><pre>silver → gold · Kimball star per data product · conformed dims in shared
+keys ABS(XXHASH64(entity, id)) · -1 unknown · -2 not applicable (unknown-member rows)
+facts: declared grain, additive amounts, dimension keys (dates as yyyymmdd keys)
+dims: key, natural id, attributes · loads by wave: dims 3, facts 4</pre>
+<h2>${layer("semantic")} Semantic layer</h2><pre>gold → Direct Lake on OneLake (tables, not views) · English business names
+keys hidden, keep the Gold name · raw amounts hidden behind measures
+description on every table, column and measure · display folders
+deploy gate: DAX results = SQL on gold before publishing</pre></div><div>
+<h2>Naming</h2><table><tr><th>layer</th><th>audience</th><th>convention</th><th>example</th></tr>
+<tr><td>Bronze</td><td>engineering</td><td>source system schema, snake_case</td><td><code>bronze.adventureworks.sales_order_header</code></td></tr>
+<tr><td>Silver</td><td>engineering</td><td>business domain, snake_case entity</td><td><code>silver.commercial.sales_order</code></td></tr>
+<tr><td>Gold</td><td>engineering + BI</td><td>snake_case with role prefix</td><td><code>gold.commercial.fact_sales.net_amount</code></td></tr>
+<tr><td>Gold views</td><td>SQL users, agents</td><td><code>vw_</code> + table, business column names</td><td><code>commercial.vw_fact_sales.[Net Amount]</code></td></tr><tr><td>Semantic model</td><td>business users</td><td>business names, Title Case</td><td><code>Sales[Net Sales]</code>, <code>Product[Category]</code></td></tr></table>
+<h2>Testable invariants</h2><pre>active bronze rows in load_control == active source tables      ${cnt0("bronze",1)} == ${active.length}
+every silver/gold sql reads only the layer below (dims may read gold)
+silver rows == bronze rows (same grain)                           ${(D.quality.silver.row_counts||[]).filter(r=>r.match).length}/${(D.quality.silver.row_counts||[]).length}
+gold totals == source totals                                      ${(D.quality.gold.reconciliation||[]).filter(r=>r.match).length}/${(D.quality.gold.reconciliation||[]).length}
+no visible column with a technical name in a semantic model       ${sem.flatMap(s=>s.tables.flatMap(t=>t.columns)).filter(c=>!c.hidden&&/_/.test(c.business)).length} found</pre>
+<h2>Data products</h2><table><tr><th>product</th><th>gold</th><th>consumers</th></tr>${sem.map(s=>`<tr><td>${esc(s.model)}</td><td class="muted">${s.tables.map(t=>t.schema+"."+t.gold_table).join(", ")}</td><td>report${s.model=="Commercial Sales"?" + Fabric app":""}</td></tr>`).join("")}</table></div></div>`;
+function cnt0(l,a){return lc.filter(r=>r.target_layer==l&&(!a||r.is_active=="1")).length}
+try{const t=localStorage.getItem("wf-tab");if(t&&tabs[t])document.querySelector(`nav button[data-t="${t}"]`).click()}catch{}
+</script>

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Net sales by territory group, largest first",
+  "mark": { "type": "bar", "cornerRadiusEnd": 4 },
+  "encoding": {
+    "y": { "field": "TerritoryGroup", "type": "nominal", "title": null, "sort": "-x" },
+    "x": { "field": "NetSales", "type": "quantitative", "title": "Net sales", "axis": { "format": "$~s" } },
+    "tooltip": [
+      { "field": "TerritoryGroup", "type": "nominal", "title": "Territory group" },
+      { "field": "NetSales", "type": "quantitative", "title": "Net sales", "format": "$,.0f" }
+    ]
+  }
+}

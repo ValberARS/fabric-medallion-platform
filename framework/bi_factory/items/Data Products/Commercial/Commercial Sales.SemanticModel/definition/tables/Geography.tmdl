@@ -1,0 +1,51 @@
+/// Ship-to city of the order, with state, country and coordinates (average of the city's valid addresses; blank when the source only had placeholder coordinates). -1 = unknown.
+table 'Geography'
+
+	column 'geography_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column 'City'
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city_name
+
+	column 'State'
+		dataType: string
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state_province_name
+
+	column 'Country'
+		dataType: string
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country_region_name
+
+	column 'Country Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country_region_code
+
+	column 'Latitude'
+		dataType: double
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column 'Longitude'
+		dataType: double
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	partition 'Geography' = entity
+		mode: directLake
+		source
+			entityName: dim_geography
+			schemaName: commercial
+			expressionSource: 'DirectLake - lh_gold'

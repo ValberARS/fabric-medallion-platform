@@ -1,0 +1,37 @@
+/// Promotion applied to the order line ('No Discount' is a real member). -1 = unknown.
+table 'Promotion'
+
+	column 'promotion_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: promotion_key
+
+	column 'Promotion'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: promotion_name
+
+	column 'Promotion Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: promotion_type_name
+
+	column 'Promotion Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: promotion_category_name
+
+	column 'Discount %'
+		dataType: decimal
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		summarizeBy: none
+		sourceColumn: discount_pct
+
+	partition 'Promotion' = entity
+		mode: directLake
+		source
+			entityName: dim_promotion
+			schemaName: commercial
+			expressionSource: 'DirectLake - lh_gold'

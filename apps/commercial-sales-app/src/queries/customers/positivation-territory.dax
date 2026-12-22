@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Territory'[Territory],
+    /*__FILTER_ARGUMENTS__*/"Positivation", [% Positivation],
+    "Customers", [Customers],
+    "Customer Base", [Customer Base]
+)
+ORDER BY [Positivation] DESC

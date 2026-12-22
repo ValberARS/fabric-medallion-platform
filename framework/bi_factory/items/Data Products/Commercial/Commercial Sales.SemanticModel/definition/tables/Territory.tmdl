@@ -1,0 +1,31 @@
+/// Sales territory of the order, with region group and country. -1 = unknown.
+table 'Territory'
+
+	column 'territory_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: territory_key
+
+	column 'Territory'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: territory_name
+
+	column 'Territory Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: territory_group_name
+
+	column 'Country'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country_region_name
+
+	partition 'Territory' = entity
+		mode: directLake
+		source
+			entityName: dim_sales_territory
+			schemaName: commercial
+			expressionSource: 'DirectLake - lh_gold'

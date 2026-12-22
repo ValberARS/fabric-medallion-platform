@@ -1,0 +1,32 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Net sales by ship-to city on a world map (bubble size = net sales, colour = country)",
+  "projection": { "type": "equalEarth" },
+  "layer": [
+    {
+      "data": { "values": {}, "format": { "type": "topojson", "feature": "countries" } },
+      "mark": { "type": "geoshape", "clip": true, "fill": "#8a96a3", "fillOpacity": 0.35, "stroke": "#8a96a3", "strokeOpacity": 0.6, "strokeWidth": 0.5 }
+    },
+    {
+      "transform": [{ "filter": "isValid(datum.Latitude) && isValid(datum.Longitude)" }],
+      "mark": { "type": "circle", "clip": true, "opacity": 0.7, "stroke": "#ffffff", "strokeWidth": 0.5 },
+      "encoding": {
+        "longitude": { "field": "Longitude", "type": "quantitative" },
+        "latitude": { "field": "Latitude", "type": "quantitative" },
+        "size": {
+          "field": "NetSales", "type": "quantitative", "title": "Net sales",
+          "scale": { "range": [8, 900] }, "legend": { "format": "$~s" }
+        },
+        "color": { "field": "Country", "type": "nominal", "title": "Country" },
+        "order": { "field": "NetSales", "type": "quantitative", "sort": "descending" },
+        "tooltip": [
+          { "field": "City", "type": "nominal" },
+          { "field": "State", "type": "nominal" },
+          { "field": "Country", "type": "nominal" },
+          { "field": "NetSales", "type": "quantitative", "title": "Net sales", "format": "$,.0f" },
+          { "field": "Customers", "type": "quantitative", "format": "," }
+        ]
+      }
+    }
+  ]
+}

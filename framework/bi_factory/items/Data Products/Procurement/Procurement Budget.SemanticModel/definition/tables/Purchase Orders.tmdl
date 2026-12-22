@@ -1,0 +1,208 @@
+/// One row per purchase order line: the actual spend. Measures live in this table.
+table 'Purchase Orders'
+
+	/// Approved budget in USD for the cost centers and fiscal years in context.
+	measure 'Budget' = SUM ( Budget[Budget Amount] )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Budget
+
+	/// Purchase order lines (excluding rejected orders), before tax and freight, in USD: the spend already incurred.
+	measure 'Actual Spend' = SUM ( 'Purchase Orders'[Line Amount] )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Budget
+
+	/// Purchase requests pending approval or approved, not yet purchase orders, in USD.
+	measure 'Committed' = CALCULATE ( SUM ( 'Purchase Requests'[Request Amount] ), 'Purchase Requests'[Is Committed] = TRUE () )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Budget
+
+	/// Budget minus actual spend minus committed requests: what a new request can still use.
+	measure 'Available' = [Budget] - [Actual Spend] - [Committed]
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Budget
+
+	/// Actual spend plus committed as a share of the budget.
+	measure '% Consumed' = DIVIDE ( [Actual Spend] + [Committed], [Budget] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: 01 Budget
+
+	/// Actual spend of the previous fiscal year (full year).
+	measure 'Actual Spend PY' = 
+			VAR CurrentYear = MAX ( 'Fiscal Year'[Fiscal Year] )
+			RETURN
+			    CALCULATE ( [Actual Spend], REMOVEFILTERS ( 'Fiscal Year' ), 'Fiscal Year'[Fiscal Year] = CurrentYear - 1 )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Budget
+
+	/// Number of purchase orders.
+	measure 'Orders Placed' = DISTINCTCOUNT ( 'Purchase Orders'[Purchase Order] )
+		formatString: #,0
+		displayFolder: 02 Activity
+
+	/// Number of purchase requests.
+	measure 'Requests' = COUNTROWS ( 'Purchase Requests' )
+		formatString: #,0
+		displayFolder: 02 Activity
+
+	/// Amount of the purchase requests, any status.
+	measure 'Requested Amount' = SUM ( 'Purchase Requests'[Request Amount] )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 02 Activity
+
+	/// Amount of approved requests.
+	measure 'Approved Amount' = CALCULATE ( [Requested Amount], 'Purchase Requests'[Status] = "Approved" )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 02 Activity
+
+	/// Amount waiting for approval.
+	measure 'Pending Amount' = CALCULATE ( [Requested Amount], 'Purchase Requests'[Status] = "Pending approval" )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 02 Activity
+
+	/// Requests that exceeded the available budget when submitted (routed to the CFO).
+	measure 'Over Budget Requests' = CALCULATE ( [Requests], 'Purchase Requests'[Budget Check] = "Over budget" )
+		formatString: #,0
+		displayFolder: 02 Activity
+
+	/// Approved requests as a share of decided requests.
+	measure '% Approved' = DIVIDE ( CALCULATE ( [Requests], 'Purchase Requests'[Status] = "Approved" ), CALCULATE ( [Requests], 'Purchase Requests'[Status] IN { "Approved", "Rejected" } ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: 02 Activity
+
+	/// Actual spend from the start of the fiscal year to the fiscal month in context.
+	measure 'Actual Spend YTD' = 
+			VAR LastMonth = MAX ( 'Purchase Orders'[Fiscal Month] )
+			RETURN
+			    CALCULATE ( [Actual Spend], REMOVEFILTERS ( 'Purchase Orders'[Fiscal Month] ), 'Purchase Orders'[Fiscal Month] <= LastMonth )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Budget
+
+	/// Budget spread evenly over twelve months, up to the fiscal month in context: the pace that would use the whole budget by year end.
+	measure 'Budget Pro Rata' = 
+			VAR LastMonth = MAX ( 'Purchase Orders'[Fiscal Month] )
+			RETURN
+			    DIVIDE ( [Budget] * LastMonth, 12 )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Budget
+
+	/// UX: colour of % Consumed (green below 90%, amber from 90%, red above 100%).
+	measure 'UX Color Consumed' = 
+			VAR Consumed = [% Consumed]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Consumed ), "#605E5C", Consumed > 1, "#C62828", Consumed >= 0.9, "#B26A00", "#2E7D32" )
+		formatString: @
+		displayFolder: zz UX
+
+	/// UX: fiscal year in context and the last month with purchase orders.
+	measure 'UX Period' = 
+			VAR FiscalYear = MAX ( 'Fiscal Year'[Fiscal Year] )
+			VAR LastMonth = CALCULATE ( MAX ( 'Purchase Orders'[Fiscal Month] ) )
+			RETURN
+			    "FY" & FiscalYear & IF ( NOT ISBLANK ( LastMonth ), " · spend through " & FORMAT ( DATE ( 2000, LastMonth, 1 ), "MMMM" ) )
+		formatString: @
+		displayFolder: zz UX
+
+	/// UX: one-paragraph reading of the budget position for the selected fiscal year.
+	measure 'UX Message Budget' = 
+			VAR FiscalYear = MAX ( 'Fiscal Year'[Fiscal Year] )
+			VAR Tightest = TOPN ( 1, FILTER ( VALUES ( 'Cost Center'[Cost Center] ), [Budget] > 0 ), [% Consumed], DESC )
+			VAR TightestName = MAXX ( Tightest, 'Cost Center'[Cost Center] )
+			VAR TightestConsumed = MAXX ( Tightest, [% Consumed] )
+			VAR TightestAvailable = MAXX ( Tightest, [Available] )
+			RETURN
+			    IF ( ISBLANK ( [Budget] ), "No budget for the selection.",
+			        "FY" & FiscalYear & ": " & FORMAT ( [% Consumed], "0.0%" ) & " of the " & FORMAT ( [Budget], "$#,0" )
+			            & " budget is spent or committed, and " & FORMAT ( [Available], "$#,0" ) & " is still available. " & TightestName
+			            & " is the tightest cost center: " & FORMAT ( TightestConsumed, "0.0%" ) & " used, " & FORMAT ( TightestAvailable, "$#,0" ) & " left." )
+		formatString: @
+		displayFolder: zz UX
+
+	/// UX: one-paragraph reading of the purchase requests for the selected fiscal year.
+	measure 'UX Message Requests' = 
+			VAR RequestCount = [Requests]
+			VAR OverBudget = COALESCE ( [Over Budget Requests], 0 )
+			RETURN
+			    IF ( ISBLANK ( RequestCount ), "No purchase requests in the selection.",
+			        RequestCount & IF ( RequestCount = 1, " request for ", " requests for " ) & FORMAT ( [Requested Amount], "$#,0" ) & ": "
+			            & FORMAT ( COALESCE ( [Approved Amount], 0 ), "$#,0" ) & " approved and " & FORMAT ( COALESCE ( [Pending Amount], 0 ), "$#,0" ) & " pending. "
+			            & SWITCH ( OverBudget, 0, "None went over the available budget.", 1, "1 went over the available budget and was routed to the CFO.",
+			                OverBudget & " went over the available budget and were routed to the CFO." ) )
+		formatString: @
+		displayFolder: zz UX
+
+	column 'purchase_order_line_id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: purchase_order_line_id
+
+	column 'Purchase Order'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: purchase_order_id
+
+	column 'vendor_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+	column 'cost_center_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: cost_center_key
+
+	column 'fiscal_year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column 'Spend Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: spend_category
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column 'Fiscal Month'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fiscal_month
+
+	column 'Order Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status_name
+
+	column 'Order Quantity'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: order_quantity
+
+	column 'Line Amount'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: line_amount
+
+	partition 'Purchase Orders' = entity
+		mode: directLake
+		source
+			entityName: fact_purchase_order_line
+			schemaName: procurement
+			expressionSource: 'DirectLake - lh_gold'

@@ -1,0 +1,36 @@
+/// One row per cost center and fiscal year: the approved budget.
+table 'Budget'
+
+	column 'budget_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: budget_id
+
+	column 'cost_center_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: cost_center_key
+
+	column 'fiscal_year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column 'Budget Amount'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: budget_amount
+
+	partition 'Budget' = entity
+		mode: directLake
+		source
+			entityName: fact_budget
+			schemaName: procurement
+			expressionSource: 'DirectLake - lh_gold'

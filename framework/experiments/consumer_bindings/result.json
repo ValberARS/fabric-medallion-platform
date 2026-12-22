@@ -1,0 +1,520 @@
+[
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales",
+    "check": "deployed in the workspace",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000004"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales",
+    "check": "Direct Lake source = OneLake lh_gold of this workspace",
+    "ok": true,
+    "detail": "1 source expression(s)"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Customer",
+    "check": "reads commercial.dim_customer (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Customer",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Customer",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "19,821 = 19,821"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Date",
+    "check": "reads shared.dim_date (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Date",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Date",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "6,210 = 6,210"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Geography",
+    "check": "reads commercial.dim_geography (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Geography",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Geography",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "614 = 614"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Product",
+    "check": "reads commercial.dim_product (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Product",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Product",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "505 = 505"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Promotion",
+    "check": "reads commercial.dim_promotion (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Promotion",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Promotion",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "17 = 17"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Sales Person",
+    "check": "reads commercial.dim_sales_person (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Sales Person",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Sales Person",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "19 = 19"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Sales",
+    "check": "reads commercial.fact_sales (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Sales",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Sales",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "121,317 = 121,317"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Territory",
+    "check": "reads commercial.dim_sales_territory (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Territory",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Commercial Sales \u00b7 Territory",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "11 = 11"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales",
+    "check": "deployed in the workspace",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000022"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales",
+    "check": "Direct Lake source = OneLake lh_gold of this workspace",
+    "ok": true,
+    "detail": "1 source expression(s)"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Customer",
+    "check": "reads retail.dim_customer (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Customer",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Customer",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "88,064 = 88,064"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Date",
+    "check": "reads shared.dim_date (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Date",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Date",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "6,210 = 6,210"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Product",
+    "check": "reads retail.dim_product (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Product",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Product",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "2,518 = 2,518"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Sales",
+    "check": "reads retail.fact_sales (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Sales",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Sales",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "2,098,633 = 2,098,633"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Store",
+    "check": "reads retail.dim_store (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Store",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Retail Sales \u00b7 Store",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "75 = 75"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget",
+    "check": "deployed in the workspace",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000012"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget",
+    "check": "Direct Lake source = OneLake lh_gold of this workspace",
+    "ok": true,
+    "detail": "1 source expression(s)"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Budget",
+    "check": "reads procurement.fact_budget (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Budget",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Budget",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "10 = 10"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Cost Center",
+    "check": "reads procurement.dim_cost_center (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Cost Center",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Cost Center",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "6 = 6"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Fiscal Year",
+    "check": "reads procurement.dim_fiscal_year (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Fiscal Year",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Fiscal Year",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "4 = 4"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Purchase Orders",
+    "check": "reads procurement.fact_purchase_order_line (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Purchase Orders",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Purchase Orders",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "8,703 = 8,703"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Purchase Requests",
+    "check": "reads procurement.fact_purchase_request (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Purchase Requests",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Purchase Requests",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "4 = 4"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Vendor",
+    "check": "reads procurement.dim_vendor (directLake) as a Gold base table",
+    "ok": true,
+    "detail": "BASE TABLE"
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Vendor",
+    "check": "every sourceColumn exists in the Gold table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "area": "semantic model",
+    "item": "Procurement Budget \u00b7 Vendor",
+    "check": "rows in the model = rows in Gold (framed on the current Delta version)",
+    "ok": true,
+    "detail": "105 = 105"
+  },
+  {
+    "area": "report",
+    "item": "Commercial Sales - Executive Overview",
+    "check": "deployed in the workspace",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000009"
+  },
+  {
+    "area": "report",
+    "item": "Commercial Sales - Executive Overview",
+    "check": "bound to semantic model 'Commercial Sales'",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000004"
+  },
+  {
+    "area": "report",
+    "item": "Procurement - Budget vs Actual",
+    "check": "deployed in the workspace",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000018"
+  },
+  {
+    "area": "report",
+    "item": "Procurement - Budget vs Actual",
+    "check": "bound to semantic model 'Procurement Budget'",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000012"
+  },
+  {
+    "area": "report",
+    "item": "Retail Sales - Executive Overview",
+    "check": "deployed in the workspace",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000010"
+  },
+  {
+    "area": "report",
+    "item": "Retail Sales - Executive Overview",
+    "check": "bound to semantic model 'Retail Sales'",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000022"
+  },
+  {
+    "area": "fabric app",
+    "item": "commercial-sales-app \u00b7 salesmodel",
+    "check": "connector targets this workspace",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000013"
+  },
+  {
+    "area": "fabric app",
+    "item": "commercial-sales-app \u00b7 salesmodel",
+    "check": "connector targets the Commercial Sales model",
+    "ok": true,
+    "detail": "Commercial Sales"
+  },
+  {
+    "area": "fabric app",
+    "item": "commercial-sales-app",
+    "check": "app item deployed in the workspace",
+    "ok": true,
+    "detail": "00000000-0000-0000-0000-000000000006"
+  },
+  {
+    "area": "power platform",
+    "item": "purchase request flow",
+    "check": "queries the 'Procurement Budget' model of this workspace",
+    "ok": true,
+    "detail": "1 reference(s) in purchase-request-budget-check-and-approval.json"
+  },
+  {
+    "area": "power platform",
+    "item": "purchase request app",
+    "check": "queries the 'Procurement Budget' model of this workspace",
+    "ok": true,
+    "detail": "1 reference(s) in budget.ts"
+  }
+]

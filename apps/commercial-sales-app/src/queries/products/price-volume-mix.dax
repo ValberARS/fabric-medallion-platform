@@ -1,0 +1,36 @@
+// Price-volume-mix bridge from previous-year net sales to current net sales, product by product (exact: the steps add up).
+//   continuing products (sold in both periods): price  = sum Q1 x (P1 - P0)
+//                                               volume = (Q1 - Q0 of continuing) x average P0 of continuing
+//                                               mix    = sum (Q1 - Q0) x P0 - volume
+//   new products: current sales; discontinued products: minus previous sales.  P = net sales / quantity.
+// Prices are computed in DOUBLE: fixed decimal (Currency) would round each unit price to 4 places and the bridge would not close.
+// "Years" tells the app whether exactly one year is selected (a comparison to the previous year needs one year).
+DEFINE
+    VAR _p =
+        SUMMARIZECOLUMNS (
+            'Product'[Product],
+            /*__FILTER_ARGUMENTS__*/"S1", [Net Sales],
+            "Q1", [Quantity],
+            "S0", [Net Sales PY],
+            "Q0", [Quantity PY]
+        )
+    VAR _years = COUNTROWS ( SUMMARIZECOLUMNS ( 'Date'[Year], /*__FILTER_ARGUMENTS_YEARS__*/"S", [Net Sales] ) )
+    VAR _cont = FILTER ( _p, [Q1] > 0 && [Q0] > 0 )
+    VAR _S0 = SUMX ( _p, [S0] )
+    VAR _S1 = SUMX ( _p, [S1] )
+    VAR _price = SUMX ( _cont, [Q1] * ( DIVIDE ( CONVERT ( [S1], DOUBLE ), [Q1] ) - DIVIDE ( CONVERT ( [S0], DOUBLE ), [Q0] ) ) )
+    VAR _quantityEffect = SUMX ( _cont, ( [Q1] - [Q0] ) * DIVIDE ( CONVERT ( [S0], DOUBLE ), [Q0] ) )
+    VAR _volume = ( SUMX ( _cont, [Q1] ) - SUMX ( _cont, [Q0] ) ) * DIVIDE ( CONVERT ( SUMX ( _cont, [S0] ), DOUBLE ), SUMX ( _cont, [Q0] ) )
+    VAR _new = SUMX ( FILTER ( _p, [Q1] > 0 && NOT ( [Q0] > 0 ) ), [S1] )
+    VAR _lost = SUMX ( FILTER ( _p, [Q0] > 0 && NOT ( [Q1] > 0 ) ), [S0] )
+EVALUATE
+UNION (
+    ROW ( "Order", 1, "Step", "Previous year", "Kind", "total", "Value", _S0, "Years", _years ),
+    ROW ( "Order", 2, "Step", "Volume", "Kind", "change", "Value", _volume, "Years", _years ),
+    ROW ( "Order", 3, "Step", "Mix", "Kind", "change", "Value", _quantityEffect - _volume, "Years", _years ),
+    ROW ( "Order", 4, "Step", "Price", "Kind", "change", "Value", _price, "Years", _years ),
+    ROW ( "Order", 5, "Step", "New products", "Kind", "change", "Value", _new, "Years", _years ),
+    ROW ( "Order", 6, "Step", "Discontinued", "Kind", "change", "Value", - _lost, "Years", _years ),
+    ROW ( "Order", 7, "Step", "Current year", "Kind", "total", "Value", _S1, "Years", _years )
+)
+ORDER BY [Order]

@@ -1,0 +1,27 @@
+relationship c977892d-398e-578b-b675-21f573a7512f
+	fromColumn: 'Purchase Orders'.'cost_center_key'
+	toColumn: 'Cost Center'.'cost_center_key'
+
+relationship fdd14435-af8c-51f9-a94d-e747a777fd1d
+	fromColumn: 'Purchase Orders'.'vendor_key'
+	toColumn: 'Vendor'.'vendor_key'
+
+relationship 92d82143-df84-526e-9dc6-95f2f08d1b95
+	fromColumn: 'Purchase Orders'.'fiscal_year'
+	toColumn: 'Fiscal Year'.'Fiscal Year'
+
+relationship 9241912e-33d8-5a0e-9fad-d367ece8b9db
+	fromColumn: 'Budget'.'cost_center_key'
+	toColumn: 'Cost Center'.'cost_center_key'
+
+relationship c7b958e0-5030-5a16-a9e6-8333a5f79a37
+	fromColumn: 'Budget'.'fiscal_year'
+	toColumn: 'Fiscal Year'.'Fiscal Year'
+
+relationship 0087bc9f-1525-5b82-9864-000b51a2d66c
+	fromColumn: 'Purchase Requests'.'cost_center_key'
+	toColumn: 'Cost Center'.'cost_center_key'
+
+relationship 628342cf-7800-589b-94dc-396f119dbf49
+	fromColumn: 'Purchase Requests'.'fiscal_year'
+	toColumn: 'Fiscal Year'.'Fiscal Year'

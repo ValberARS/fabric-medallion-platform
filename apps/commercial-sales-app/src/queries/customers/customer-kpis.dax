@@ -1,0 +1,9 @@
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "Customers", [Customers],
+        "Customer Base", [Customer Base],
+        "Positivation", [% Positivation],
+        "New Customers", [New Customers]
+    )/*__FILTER_ARGUMENTS__*/
+)

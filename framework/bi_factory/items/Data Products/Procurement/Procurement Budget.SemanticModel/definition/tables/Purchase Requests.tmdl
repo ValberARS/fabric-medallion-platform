@@ -1,0 +1,94 @@
+/// One row per purchase request from the app. Pending and approved requests are committed spend.
+table 'Purchase Requests'
+
+	column 'purchase_request_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: purchase_request_id
+
+	column 'Request Number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: request_number
+
+	column 'Request'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: request_title
+
+	column 'cost_center_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: cost_center_key
+
+	column 'fiscal_year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column 'Requested Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: requested_date
+
+	column 'Decided On'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: decided_ts
+
+	column 'Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: request_status_name
+
+	column 'Approval Level'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: approval_level_name
+
+	column 'Budget Check'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: budget_check_name
+
+	column 'Vendor'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+	column 'Requested By'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: requested_by_name
+
+	column 'Request Amount'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: request_amount
+
+	column 'Available at Submission'
+		dataType: decimal
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: available_at_submission_amount
+
+	column 'Is Committed'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_committed
+
+	partition 'Purchase Requests' = entity
+		mode: directLake
+		source
+			entityName: fact_purchase_request
+			schemaName: procurement
+			expressionSource: 'DirectLake - lh_gold'

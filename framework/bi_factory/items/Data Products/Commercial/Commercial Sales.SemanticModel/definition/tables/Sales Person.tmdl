@@ -1,0 +1,26 @@
+/// Sales representative. -1 = unknown, -2 = online orders (no sales person).
+table 'Sales Person'
+
+	column 'sales_person_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sales_person_key
+
+	column 'Sales Person'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sales_person_name
+
+	column 'Home Territory'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: home_territory_name
+
+	partition 'Sales Person' = entity
+		mode: directLake
+		source
+			entityName: dim_sales_person
+			schemaName: commercial
+			expressionSource: 'DirectLake - lh_gold'

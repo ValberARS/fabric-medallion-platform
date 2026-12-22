@@ -1,0 +1,15 @@
+// Headline KPIs. The change to the previous year is only meaningful for one year: with several years
+// in context the previous-year window would mix periods, so the change is blank unless one year is selected.
+DEFINE
+    MEASURE Sales[Net Sales Change One Year] = IF ( HASONEVALUE ( 'Date'[Year] ), [Net Sales Δ% PY] )
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "Net Sales", [Net Sales],
+        "Net Sales Change", [Net Sales Change One Year],
+        "Orders", [Orders],
+        "Average Order Value", [Average Order Value],
+        "Margin Pct", [% Margin],
+        "Online Pct", [% Online Sales]
+    )/*__FILTER_ARGUMENTS__*/
+)

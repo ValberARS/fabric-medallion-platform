@@ -1,0 +1,27 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Positivation by sales territory, highest first",
+  "layer": [
+    {
+      "mark": { "type": "bar", "cornerRadiusEnd": 4 },
+      "encoding": {
+        "y": { "field": "Territory", "type": "nominal", "title": null, "sort": "-x" },
+        "x": { "field": "Positivation", "type": "quantitative", "title": "Positivation", "axis": { "format": ".0%" }, "scale": { "domain": [0, 1] } },
+        "tooltip": [
+          { "field": "Territory", "type": "nominal" },
+          { "field": "Positivation", "type": "quantitative", "format": ".1%" },
+          { "field": "Customers", "type": "quantitative", "title": "Active customers", "format": "," },
+          { "field": "CustomerBase", "type": "quantitative", "title": "Customer base", "format": "," }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "text", "align": "right", "dx": -6, "color": "#ffffff", "fontWeight": 600 },
+      "encoding": {
+        "y": { "field": "Territory", "type": "nominal", "sort": "-x" },
+        "x": { "field": "Positivation", "type": "quantitative" },
+        "text": { "field": "Positivation", "type": "quantitative", "format": ".0%" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "reconciliation": [
+    {
+      "check": "commercial: order lines",
+      "source": 121317.0,
+      "gold": 121317.0,
+      "difference": 0.0,
+      "match": true
+    },
+    {
+      "check": "commercial: net sales (sum LineTotal at 4 decimals)",
+      "source": 109846381.425,
+      "gold": 109846381.425,
+      "difference": 0.0,
+      "match": true
+    },
+    {
+      "check": "commercial: quantity",
+      "source": 274914.0,
+      "gold": 274914.0,
+      "difference": 0.0,
+      "match": true
+    },
+    {
+      "check": "commercial: net sales 2013",
+      "source": 43622479.0675,
+      "gold": 43622479.0675,
+      "difference": 0.0,
+      "match": true
+    },
+    {
+      "check": "retail: order lines",
+      "source": 2098633.0,
+      "gold": 2098633.0,
+      "difference": 0.0,
+      "match": true
+    },
+    {
+      "check": "retail: net sales USD (sum Quantity x NetPrice)",
+      "source": 2127928914.5655,
+      "gold": 2127928914.5655,
+      "difference": 0.0,
+      "match": true
+    },
+    {
+      "check": "retail: cost USD",
+      "source": 938996196.6653,
+      "gold": 938996196.6653,
+      "difference": 0.0,
+      "match": true
+    }
+  ],
+  "fact_foreign_keys": [
+    {
+      "foreign_key": "commercial.fact_sales.order_date_key -> shared.dim_date.date_key",
+      "rows": 121317,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "commercial.fact_sales.due_date_key -> shared.dim_date.date_key",
+      "rows": 121317,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "commercial.fact_sales.ship_date_key -> shared.dim_date.date_key",
+      "rows": 121317,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "commercial.fact_sales.customer_key -> commercial.dim_customer.customer_key",
+      "rows": 121317,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "commercial.fact_sales.product_key -> commercial.dim_product.product_key",
+      "rows": 121317,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "commercial.fact_sales.sales_person_key -> commercial.dim_sales_person.sales_person_key",
+      "rows": 121317,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 49.785
+    },
+    {
+      "foreign_key": "commercial.fact_sales.territory_key -> commercial.dim_sales_territory.territory_key",
+      "rows": 121317,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "commercial.fact_sales.promotion_key -> commercial.dim_promotion.promotion_key",
+      "rows": 121317,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "commercial.fact_sales.ship_to_geography_key -> commercial.dim_geography.geography_key",
+      "rows": 121317,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "retail.fact_sales.order_date_key -> shared.dim_date.date_key",
+      "rows": 2098633,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "retail.fact_sales.delivery_date_key -> shared.dim_date.date_key",
+      "rows": 2098633,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "retail.fact_sales.customer_key -> retail.dim_customer.customer_key",
+      "rows": 2098633,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "retail.fact_sales.product_key -> retail.dim_product.product_key",
+      "rows": 2098633,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    },
+    {
+      "foreign_key": "retail.fact_sales.store_key -> retail.dim_store.store_key",
+      "rows": 2098633,
+      "orphans": 0,
+      "null_keys": 0,
+      "unknown_pct": 0.0,
+      "not_applicable_pct": 0.0
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension": "shared.dim_date",
+      "rows": 6210,
+      "distinct_keys": 6210,
+      "members": 6210,
+      "special_members": 0,
+      "has_unknown": true,
+      "ok": true
+    },
+    {
+      "dimension": "commercial.dim_customer",
+      "rows": 19821,
+      "distinct_keys": 19821,
+      "members": 19820,
+      "special_members": 1,
+      "has_unknown": true,
+      "ok": true
+    },
+    {
+      "dimension": "commercial.dim_product",
+      "rows": 505,
+      "distinct_keys": 505,
+      "members": 504,
+      "special_members": 1,
+      "has_unknown": true,
+      "ok": true
+    },
+    {
+      "dimension": "commercial.dim_sales_person",
+      "rows": 19,
+      "distinct_keys": 19,
+      "members": 17,
+      "special_members": 2,
+      "has_unknown": true,
+      "ok": true
+    },
+    {
+      "dimension": "commercial.dim_sales_territory",
+      "rows": 11,
+      "distinct_keys": 11,
+      "members": 10,
+      "special_members": 1,
+      "has_unknown": true,
+      "ok": true
+    },
+    {
+      "dimension": "commercial.dim_promotion",
+      "rows": 17,
+      "distinct_keys": 17,
+      "members": 16,
+      "special_members": 1,
+      "has_unknown": true,
+      "ok": true
+    },
+    {
+      "dimension": "commercial.dim_geography",
+      "rows": 614,
+      "distinct_keys": 614,
+      "members": 613,
+      "special_members": 1,
+      "has_unknown": true,
+      "ok": true
+    },
+    {
+      "dimension": "retail.dim_customer",
+      "rows": 88064,
+      "distinct_keys": 88064,
+      "members": 88063,
+      "special_members": 1,
+      "has_unknown": true,
+      "ok": true
+    },
+    {
+      "dimension": "retail.dim_product",
+      "rows": 2518,
+      "distinct_keys": 2518,
+      "members": 2517,
+      "special_members": 1,
+      "has_unknown": true,
+      "ok": true
+    },
+    {
+      "dimension": "retail.dim_store",
+      "rows": 75,
+      "distinct_keys": 75,
+      "members": 74,
+      "special_members": 1,
+      "has_unknown": true,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+// Sales person ranking within the selection, this year and the previous year (dense ranks), online orders excluded.
+// Previous-year rank and change only when one year is selected.
+DEFINE
+    MEASURE Sales[Rank Current] =
+        IF ( NOT ISBLANK ( [Net Sales] ), RANKX ( ALLSELECTED ( 'Sales Person'[Sales Person] ), [Net Sales], , DESC, DENSE ) )
+    MEASURE Sales[Rank Previous] =
+        IF ( HASONEVALUE ( 'Date'[Year] ) && NOT ISBLANK ( [Net Sales PY] ), RANKX ( ALLSELECTED ( 'Sales Person'[Sales Person] ), [Net Sales PY], , DESC, DENSE ) )
+    MEASURE Sales[Delta One Year] = IF ( HASONEVALUE ( 'Date'[Year] ), [Net Sales Δ% PY] )
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Sales Person'[Sales Person],
+    FILTER ( ALL ( 'Sales Person'[Sales Person] ), 'Sales Person'[Sales Person] <> "Online (no sales person)" ),
+    /*__FILTER_ARGUMENTS__*/"Rank", [Rank Current],
+    "Rank PY", [Rank Previous],
+    "Net Sales", [Net Sales],
+    "Delta Pct", [Delta One Year],
+    "Customers", [Customers]
+)
+ORDER BY [Rank]

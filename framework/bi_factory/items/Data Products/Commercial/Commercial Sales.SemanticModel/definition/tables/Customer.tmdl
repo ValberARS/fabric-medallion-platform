@@ -1,0 +1,36 @@
+/// Customer account: an individual or a reseller store. -1 = unknown.
+table 'Customer'
+
+	column 'customer_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Customer Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_code
+
+	column 'Customer'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column 'Customer Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_type_name
+
+	column 'Store'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_name
+
+	partition 'Customer' = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: commercial
+			expressionSource: 'DirectLake - lh_gold'

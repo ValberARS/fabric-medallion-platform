@@ -1,0 +1,6 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Territory'[Territory Group],
+    /*__FILTER_ARGUMENTS__*/"Net Sales", [Net Sales]
+)
+ORDER BY 'Territory'[Territory Group]

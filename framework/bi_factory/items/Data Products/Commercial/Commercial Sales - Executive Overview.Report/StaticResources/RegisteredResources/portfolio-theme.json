@@ -1,0 +1,75 @@
+{
+  "name": "Portfolio",
+  "dataColors": [
+    "#1F4E79",
+    "#A6A6A6",
+    "#2E86AB",
+    "#9DB9D3",
+    "#605E5C",
+    "#B07A2A",
+    "#6B8E23",
+    "#8C5A99"
+  ],
+  "good": "#2E7D32",
+  "bad": "#C62828",
+  "neutral": "#605E5C",
+  "maximum": "#2E7D32",
+  "center": "#605E5C",
+  "minimum": "#C62828",
+  "foreground": "#252423",
+  "foregroundNeutralSecondary": "#605E5C",
+  "background": "#FFFFFF",
+  "tableAccent": "#1F4E79",
+  "textClasses": {
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI",
+      "color": "#252423"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#252423"
+    },
+    "label": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI",
+      "color": "#252423"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F2F4F7"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

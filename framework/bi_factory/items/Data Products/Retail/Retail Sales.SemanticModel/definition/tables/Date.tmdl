@@ -1,0 +1,100 @@
+/// Calendar day (conformed across businesses). Marked as the date table: use it for every time analysis.
+table 'Date'
+	dataCategory: Time
+
+	column 'date_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column 'Date'
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	column 'Year'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year_number
+
+	column 'Quarter'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter_name
+		sortByColumn: 'Quarter Number'
+
+	column 'Quarter Number'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+	column 'Year Quarter'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_quarter_name
+
+	column 'Month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month Number'
+
+	column 'Month Short'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_short_name
+		sortByColumn: 'Month Number'
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column 'Year Month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month_name
+		sortByColumn: 'Year Month Number'
+
+	column 'Year Month Number'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: year_month_number
+
+	column 'ISO Week'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: iso_week_number
+
+	column 'Weekday'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+		sortByColumn: 'Weekday Number'
+
+	column 'Weekday Number'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: day_of_week_number
+
+	column 'Is Business Day'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_business_day
+
+	partition 'Date' = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: shared
+			expressionSource: 'DirectLake - lh_gold'

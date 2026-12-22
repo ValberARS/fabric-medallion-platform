@@ -1,0 +1,20 @@
+relationship 30d3f332-af20-50f3-8d3e-f6d93f942d47
+	fromColumn: 'Sales'.'order_date_key'
+	toColumn: 'Date'.'date_key'
+
+relationship 9dc0ab4b-574a-5282-a150-15b9857f0a5e
+	fromColumn: 'Sales'.'delivery_date_key'
+	toColumn: 'Date'.'date_key'
+	isActive: false
+
+relationship b48c9372-2488-5e1f-8223-2918931cc80e
+	fromColumn: 'Sales'.'customer_key'
+	toColumn: 'Customer'.'customer_key'
+
+relationship 4e77903e-fb18-5a8a-b9f2-4913d125adfb
+	fromColumn: 'Sales'.'product_key'
+	toColumn: 'Product'.'product_key'
+
+relationship 7f36b298-f8f9-5c0a-b051-c77ba4da972d
+	fromColumn: 'Sales'.'store_key'
+	toColumn: 'Store'.'store_key'

@@ -1,0 +1,7 @@
+// Years that have sales: the values of the year slicer (the date table runs to the end of next year).
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Year],
+    "Net Sales", [Net Sales]
+)
+ORDER BY 'Date'[Year]

@@ -1,0 +1,32 @@
+﻿jsonFileName: workflows/SalesInsights-Getsalesbreakdown-00000000-0000-0000-0000-000000000001/workflow.json
+workflowId: 00000000-0000-0000-0000-000000000001
+name: Sales Insights - Get sales breakdown
+type: 1
+description: Ranks net sales by one dimension (Country, Territory Group, Category, Subcategory, Product, Sales Person, Customer or Month) with previous year, change %, share %, orders and margin %, for a year and optional filters; returns the top N rows.
+subprocess: false
+category: 5
+mode: 0
+scope: 4
+onDemand: false
+triggerOnCreate: false
+triggerOnDelete: false
+asyncAutodelete: false
+syncWorkflowLogOnFailure: false
+stateCode: 1
+statusCode: 2
+runAs: 1
+isTransacted: true
+introducedVersion: 1.0.0.0
+isCustomizable:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: iscustomizableanddeletable
+businessProcessType: 0
+isCustomProcessingStepAllowedForOtherPublishers:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: canbedeleted
+modernFlowType: 0
+primaryEntity: none
+connectionReferences:
+- sbi_PowerBISalesInsights

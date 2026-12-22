@@ -1,0 +1,39 @@
+mcs.metadata:
+  componentName: Get sales KPIs
+  description: Sales KPIs from the Commercial Sales Power BI model for a year and optional country, category and territory group.
+kind: TaskDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: year
+    shouldPromptUser: false
+    description: Order year, 2011 to 2014 (2014 has January to June only). Use 2013 when the user gives no year, 0 for all years.
+
+  - kind: AutomaticTaskInput
+    propertyName: country
+    shouldPromptUser: false
+    description: Ship-to country, e.g. United States, Germany, France. Empty for all countries.
+
+  - kind: AutomaticTaskInput
+    propertyName: category
+    shouldPromptUser: false
+    description: Product category (Bikes, Components, Clothing, Accessories). Empty for all.
+
+  - kind: AutomaticTaskInput
+    propertyName: territory_group
+    shouldPromptUser: false
+    description: Sales territory group (North America, Europe, Pacific). Empty for all.
+
+modelDisplayName: Get sales KPIs
+modelDescription: Returns net sales, previous year (same months), change %, orders, average order value, margin %, active customers, customer base, positivation %, new customers, online sales % and first and last sale date, exactly as in the Commercial Sales dashboard. Use for totals and KPIs.
+outputs:
+  - propertyName: rows
+    description: JSON rows returned by the Power BI model.
+
+  - propertyName: query
+    description: The DAX query that produced the rows.
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 00000000-0000-0000-0000-000000000003
+
+outputMode: All

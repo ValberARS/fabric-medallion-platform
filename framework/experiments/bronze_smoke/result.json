@@ -1,0 +1,14 @@
+{
+  "adventureworks.sales_order_header": {
+    "status": "Completed",
+    "seconds": 64,
+    "expected_rows": "31465",
+    "failure": null
+  },
+  "contoso.store": {
+    "status": "Completed",
+    "seconds": 31,
+    "expected_rows": "74",
+    "failure": null
+  }
+}

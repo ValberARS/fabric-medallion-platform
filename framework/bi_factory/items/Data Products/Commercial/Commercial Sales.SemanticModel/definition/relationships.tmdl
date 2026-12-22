@@ -1,0 +1,37 @@
+relationship be18d591-52fa-521f-a864-86746259353e
+	fromColumn: 'Sales'.'order_date_key'
+	toColumn: 'Date'.'date_key'
+
+relationship 3f449944-cd6d-5238-bb68-ab991d1b46b1
+	fromColumn: 'Sales'.'due_date_key'
+	toColumn: 'Date'.'date_key'
+	isActive: false
+
+relationship ee995270-040e-5354-a35d-46952555b740
+	fromColumn: 'Sales'.'ship_date_key'
+	toColumn: 'Date'.'date_key'
+	isActive: false
+
+relationship 900ddaac-d29b-5cdc-abed-b8791b3d0fdb
+	fromColumn: 'Sales'.'customer_key'
+	toColumn: 'Customer'.'customer_key'
+
+relationship f016d236-2776-5159-93de-7c19cdf7612e
+	fromColumn: 'Sales'.'product_key'
+	toColumn: 'Product'.'product_key'
+
+relationship 444c885b-e321-543a-ac30-d04eeda1fc40
+	fromColumn: 'Sales'.'sales_person_key'
+	toColumn: 'Sales Person'.'sales_person_key'
+
+relationship 3dd3ac8c-e497-500e-aad6-306cf7c77b4a
+	fromColumn: 'Sales'.'territory_key'
+	toColumn: 'Territory'.'territory_key'
+
+relationship aba5ca27-b35e-5d2e-bf24-920a69a6b50d
+	fromColumn: 'Sales'.'promotion_key'
+	toColumn: 'Promotion'.'promotion_key'
+
+relationship 69ec38cb-48b9-5ac1-ba0a-a30fc990704c
+	fromColumn: 'Sales'.'ship_to_geography_key'
+	toColumn: 'Geography'.'geography_key'

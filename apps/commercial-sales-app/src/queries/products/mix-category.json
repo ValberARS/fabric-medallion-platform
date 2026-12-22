@@ -1,0 +1,22 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Sales mix: share of net sales by category, this year vs the same months of the previous year",
+  "transform": [
+    { "fold": ["Share", "SharePY"], "as": ["PeriodKey", "Value"] },
+    { "calculate": "datum.PeriodKey === 'Share' ? 'This year' : 'Previous year'", "as": "Period" },
+    { "filter": "isValid(datum.Value)" }
+  ],
+  "mark": { "type": "bar", "cornerRadiusEnd": 3 },
+  "encoding": {
+    "y": { "field": "Category", "type": "nominal", "title": null, "sort": { "field": "NetSales", "op": "max", "order": "descending" } },
+    "yOffset": { "field": "Period", "type": "nominal", "sort": ["This year", "Previous year"] },
+    "x": { "field": "Value", "type": "quantitative", "title": "Share of net sales", "axis": { "format": ".0%" } },
+    "color": { "field": "Period", "type": "nominal", "title": null, "sort": ["This year", "Previous year"], "scale": { "domain": ["This year", "Previous year"], "range": ["#2f6aa0", "#9aa5b1"] } },
+    "tooltip": [
+      { "field": "Category", "type": "nominal" },
+      { "field": "Period", "type": "nominal" },
+      { "field": "Value", "type": "quantitative", "title": "Share", "format": ".1%" },
+      { "field": "MarginPct", "type": "quantitative", "title": "Margin (this year)", "format": ".1%" }
+    ]
+  }
+}

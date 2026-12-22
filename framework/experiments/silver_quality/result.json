@@ -1,0 +1,243 @@
+{
+  "row_counts": [
+    {
+      "load_id": "silver.commercial.customer",
+      "status": "succeeded",
+      "bronze_rows": 19820,
+      "silver_rows": 19820,
+      "match": true
+    },
+    {
+      "load_id": "silver.commercial.sales_order",
+      "status": "succeeded",
+      "bronze_rows": 31465,
+      "silver_rows": 31465,
+      "match": true
+    },
+    {
+      "load_id": "silver.commercial.sales_order_line",
+      "status": "succeeded",
+      "bronze_rows": 121317,
+      "silver_rows": 121317,
+      "match": true
+    },
+    {
+      "load_id": "silver.commercial.sales_person",
+      "status": "succeeded",
+      "bronze_rows": 17,
+      "silver_rows": 17,
+      "match": true
+    },
+    {
+      "load_id": "silver.commercial.sales_territory",
+      "status": "succeeded",
+      "bronze_rows": 10,
+      "silver_rows": 10,
+      "match": true
+    },
+    {
+      "load_id": "silver.commercial.special_offer",
+      "status": "succeeded",
+      "bronze_rows": 16,
+      "silver_rows": 16,
+      "match": true
+    },
+    {
+      "load_id": "silver.commercial.store",
+      "status": "succeeded",
+      "bronze_rows": 701,
+      "silver_rows": 701,
+      "match": true
+    },
+    {
+      "load_id": "silver.production.product",
+      "status": "succeeded",
+      "bronze_rows": 504,
+      "silver_rows": 504,
+      "match": true
+    },
+    {
+      "load_id": "silver.production.product_category",
+      "status": "succeeded",
+      "bronze_rows": 4,
+      "silver_rows": 4,
+      "match": true
+    },
+    {
+      "load_id": "silver.production.product_subcategory",
+      "status": "succeeded",
+      "bronze_rows": 37,
+      "silver_rows": 37,
+      "match": true
+    },
+    {
+      "load_id": "silver.retail.currency_exchange",
+      "status": "succeeded",
+      "bronze_rows": 91325,
+      "silver_rows": 91325,
+      "match": true
+    },
+    {
+      "load_id": "silver.retail.customer",
+      "status": "succeeded",
+      "bronze_rows": 88063,
+      "silver_rows": 88063,
+      "match": true
+    },
+    {
+      "load_id": "silver.retail.product",
+      "status": "succeeded",
+      "bronze_rows": 2517,
+      "silver_rows": 2517,
+      "match": true
+    },
+    {
+      "load_id": "silver.retail.sales_order_line",
+      "status": "succeeded",
+      "bronze_rows": 2098633,
+      "silver_rows": 2098633,
+      "match": true
+    },
+    {
+      "load_id": "silver.retail.store",
+      "status": "succeeded",
+      "bronze_rows": 74,
+      "silver_rows": 74,
+      "match": true
+    },
+    {
+      "load_id": "silver.shared.country_region",
+      "status": "succeeded",
+      "bronze_rows": 238,
+      "silver_rows": 238,
+      "match": true
+    },
+    {
+      "load_id": "silver.shared.currency",
+      "status": "succeeded",
+      "bronze_rows": 105,
+      "silver_rows": 105,
+      "match": true
+    },
+    {
+      "load_id": "silver.shared.person",
+      "status": "succeeded",
+      "bronze_rows": 19972,
+      "silver_rows": 19972,
+      "match": true
+    },
+    {
+      "load_id": "silver.shared.state_province",
+      "status": "succeeded",
+      "bronze_rows": 181,
+      "silver_rows": 181,
+      "match": true
+    },
+    {
+      "load_id": "silver.shared.address",
+      "status": "succeeded",
+      "bronze_rows": 19614,
+      "silver_rows": 19614,
+      "match": true
+    }
+  ],
+  "referential_integrity": [
+    {
+      "relationship": "commercial.sales_order_line.sales_order_id -> commercial.sales_order.sales_order_id",
+      "rows_with_key": 121317,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.sales_order_line.product_id -> production.product.product_id",
+      "rows_with_key": 121317,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.sales_order_line.special_offer_id -> commercial.special_offer.special_offer_id",
+      "rows_with_key": 121317,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.sales_order.customer_id -> commercial.customer.customer_id",
+      "rows_with_key": 31465,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.sales_order.sales_person_id -> commercial.sales_person.sales_person_id",
+      "rows_with_key": 3806,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.sales_order.territory_id -> commercial.sales_territory.territory_id",
+      "rows_with_key": 31465,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.customer.person_id -> shared.person.person_id",
+      "rows_with_key": 19119,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.customer.store_id -> commercial.store.store_id",
+      "rows_with_key": 1336,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.customer.territory_id -> commercial.sales_territory.territory_id",
+      "rows_with_key": 19820,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.sales_person.sales_person_id -> shared.person.person_id",
+      "rows_with_key": 17,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.sales_territory.country_region_code -> shared.country_region.country_region_code",
+      "rows_with_key": 10,
+      "orphans": 0
+    },
+    {
+      "relationship": "production.product.product_subcategory_id -> production.product_subcategory.product_subcategory_id",
+      "rows_with_key": 295,
+      "orphans": 0
+    },
+    {
+      "relationship": "production.product_subcategory.product_category_id -> production.product_category.product_category_id",
+      "rows_with_key": 37,
+      "orphans": 0
+    },
+    {
+      "relationship": "shared.state_province.country_region_code -> shared.country_region.country_region_code",
+      "rows_with_key": 181,
+      "orphans": 0
+    },
+    {
+      "relationship": "shared.address.state_province_id -> shared.state_province.state_province_id",
+      "rows_with_key": 19614,
+      "orphans": 0
+    },
+    {
+      "relationship": "commercial.sales_order.ship_to_address_id -> shared.address.address_id",
+      "rows_with_key": 31465,
+      "orphans": 0
+    },
+    {
+      "relationship": "retail.sales_order_line.customer_id -> retail.customer.customer_id",
+      "rows_with_key": 2098633,
+      "orphans": 0
+    },
+    {
+      "relationship": "retail.sales_order_line.product_id -> retail.product.product_id",
+      "rows_with_key": 2098633,
+      "orphans": 0
+    },
+    {
+      "relationship": "retail.sales_order_line.store_id -> retail.store.store_id",
+      "rows_with_key": 2098633,
+      "orphans": 0
+    }
+  ],
+  "type_violations": [],
+  "missing_dp_columns": []
+}

@@ -1,0 +1,32 @@
+﻿jsonFileName: workflows/SalesInsights-GetsalesKPIs-00000000-0000-0000-0000-000000000003/workflow.json
+workflowId: 00000000-0000-0000-0000-000000000003
+name: Sales Insights - Get sales KPIs
+type: 1
+description: 'Returns the sales KPIs of the Commercial Sales Power BI model for a year and optional country, category and territory group: net sales, previous year (same months), change %, orders, average order value, margin %, active customers, customer base, positivation %, new customers, online sales % and the first and last sale date.'
+subprocess: false
+category: 5
+mode: 0
+scope: 4
+onDemand: false
+triggerOnCreate: false
+triggerOnDelete: false
+asyncAutodelete: false
+syncWorkflowLogOnFailure: false
+stateCode: 1
+statusCode: 2
+runAs: 1
+isTransacted: true
+introducedVersion: 1.0.0.0
+isCustomizable:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: iscustomizableanddeletable
+businessProcessType: 0
+isCustomProcessingStepAllowedForOtherPublishers:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: canbedeleted
+modernFlowType: 0
+primaryEntity: none
+connectionReferences:
+- sbi_PowerBISalesInsights

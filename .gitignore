@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+
+**/.pbi/localsettings.json
+**/.pbi/cache.abf
+node_modules/
+dist/
+.env.local

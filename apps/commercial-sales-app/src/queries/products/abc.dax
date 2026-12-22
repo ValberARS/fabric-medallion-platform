@@ -1,0 +1,26 @@
+// ABC (Pareto) curve of products by net sales within the selection.
+// Class from the cumulative share before the product: A until 80% of sales, B until 95%, C the rest.
+DEFINE
+    VAR _products =
+        SUMMARIZECOLUMNS (
+            'Product'[Product],
+            'Product'[Category],
+            /*__FILTER_ARGUMENTS__*/"Net Sales", [Net Sales]
+        )
+    VAR _total = SUMX ( _products, [Net Sales] )
+    VAR _cumulative =
+        ADDCOLUMNS (
+            _products,
+            "Rank", RANKX ( _products, [Net Sales], , DESC, DENSE ),
+            "Share", DIVIDE ( [Net Sales], _total ),
+            "Cumulative Share", DIVIDE ( SUMX ( FILTER ( _products, [Net Sales] >= EARLIER ( [Net Sales] ) ), [Net Sales] ), _total )
+        )
+EVALUATE
+ADDCOLUMNS (
+    _cumulative,
+    "Class",
+        VAR ShareBeforeProduct = [Cumulative Share] - [Share]
+        RETURN
+            IF ( ShareBeforeProduct < 0.8, "A", IF ( ShareBeforeProduct < 0.95, "B", "C" ) )
+)
+ORDER BY [Rank], 'Product'[Product]

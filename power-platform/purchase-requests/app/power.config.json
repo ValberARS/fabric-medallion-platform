@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "appId": "00000000-0000-0000-0000-000000000005",
+  "appDisplayName": "Purchase Requests",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "00000000-0000-0000-0000-000000000017",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {
+    "00000000-0000-0000-0000-000000000011": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+      "displayName": "Power BI",
+      "dataSources": [
+        "powerbi"
+      ],
+      "dataSets": {}
+    }
+  },
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "purchaserequests": {
+          "entitySetName": "sbi_purchaserequests",
+          "logicalName": "sbi_purchaserequest",
+          "isHidden": false
+        },
+        "costcenters": {
+          "entitySetName": "sbi_costcenters",
+          "logicalName": "sbi_costcenter",
+          "isHidden": false
+        },
+        "budgets": {
+          "entitySetName": "sbi_budgets",
+          "logicalName": "sbi_budget",
+          "isHidden": false
+        },
+        "users": {
+          "entitySetName": "systemusers",
+          "logicalName": "systemuser",
+          "isHidden": false
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}

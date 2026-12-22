@@ -1,0 +1,7 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Product'[Category],
+    /*__FILTER_ARGUMENTS__*/"Net Sales", [Net Sales],
+    "Margin Pct", [% Margin]
+)
+ORDER BY 'Product'[Category]

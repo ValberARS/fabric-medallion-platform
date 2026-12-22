@@ -1,0 +1,48 @@
+mcs.metadata:
+  componentName: Get sales breakdown
+  description: Net sales ranked by one dimension with previous year, change %, share %, orders and margin %.
+kind: TaskDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: dimension
+    description: "What to rank by, exactly one of: Country, Territory Group, Category, Subcategory, Product, Sales Person, Customer, Month."
+
+  - kind: AutomaticTaskInput
+    propertyName: top
+    shouldPromptUser: false
+    description: How many rows to return, 1 to 50. Default 10.
+
+  - kind: AutomaticTaskInput
+    propertyName: year
+    shouldPromptUser: false
+    description: Order year, 2011 to 2014 (2014 has January to June only). Use 2013 when the user gives no year, 0 for all years.
+
+  - kind: AutomaticTaskInput
+    propertyName: country
+    shouldPromptUser: false
+    description: Ship-to country filter, e.g. United States, Germany. Empty for all countries.
+
+  - kind: AutomaticTaskInput
+    propertyName: category
+    shouldPromptUser: false
+    description: Product category filter (Bikes, Components, Clothing, Accessories). Empty for all.
+
+  - kind: AutomaticTaskInput
+    propertyName: territory_group
+    shouldPromptUser: false
+    description: Sales territory group filter (North America, Europe, Pacific). Empty for all.
+
+modelDisplayName: Get sales breakdown
+modelDescription: Ranks net sales by Country, Territory Group, Category, Subcategory, Product, Sales Person, Customer or Month, with previous year (same months), change %, share %, orders and margin %. Use for top N, rankings, splits, mix and "where did sales grow or fall" questions.
+outputs:
+  - propertyName: rows
+    description: JSON rows returned by the Power BI model, ordered by net sales.
+
+  - propertyName: query
+    description: The DAX query that produced the rows.
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 00000000-0000-0000-0000-000000000001
+
+outputMode: All

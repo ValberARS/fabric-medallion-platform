@@ -1,0 +1,872 @@
+target_layer,target_schema,target_table,domain,source_system,source_object,load_method,connection_id,source_database,source_query,key_columns,load_sequence,load_weight,is_active,notes
+bronze,adventureworks,aw_build_version,dbo,adventureworks,AdventureWorks2022.dbo.AWBuildVersion,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [SystemInformationID], [Database Version], [VersionDate], [ModifiedDate] FROM [dbo].[AWBuildVersion]",SystemInformationID,1,1,0,"technical log tables, not business data"
+bronze,adventureworks,database_log,dbo,adventureworks,AdventureWorks2022.dbo.DatabaseLog,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [DatabaseLogID], [PostTime], [DatabaseUser], [Event], [Schema], [Object], [TSQL], CAST([XmlEvent] AS nvarchar(max)) AS [XmlEvent] FROM [dbo].[DatabaseLog]",DatabaseLogID,1,1596,0,"technical log tables, not business data"
+bronze,adventureworks,error_log,dbo,adventureworks,AdventureWorks2022.dbo.ErrorLog,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ErrorLogID], [ErrorTime], [UserName], [ErrorNumber], [ErrorSeverity], [ErrorState], [ErrorProcedure], [ErrorLine], [ErrorMessage] FROM [dbo].[ErrorLog]",ErrorLogID,1,0,0,"technical log tables, not business data"
+bronze,adventureworks,department,human_resources,adventureworks,AdventureWorks2022.HumanResources.Department,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [DepartmentID], [Name], [GroupName], [ModifiedDate] FROM [HumanResources].[Department]",DepartmentID,1,16,1,
+bronze,adventureworks,employee,human_resources,adventureworks,AdventureWorks2022.HumanResources.Employee,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [NationalIDNumber], [LoginID], CAST([OrganizationNode].ToString() AS nvarchar(4000)) AS [OrganizationNode], [OrganizationLevel], [JobTitle], [BirthDate], [MaritalStatus], [Gender], [HireDate], [SalariedFlag], [VacationHours], [SickLeaveHours], [CurrentFlag], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [HumanResources].[Employee]",BusinessEntityID,1,290,1,
+bronze,adventureworks,employee_department_history,human_resources,adventureworks,AdventureWorks2022.HumanResources.EmployeeDepartmentHistory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [DepartmentID], [ShiftID], [StartDate], [EndDate], [ModifiedDate] FROM [HumanResources].[EmployeeDepartmentHistory]","BusinessEntityID,DepartmentID,ShiftID,StartDate",1,296,1,
+bronze,adventureworks,employee_pay_history,human_resources,adventureworks,AdventureWorks2022.HumanResources.EmployeePayHistory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [RateChangeDate], [Rate], [PayFrequency], [ModifiedDate] FROM [HumanResources].[EmployeePayHistory]","BusinessEntityID,RateChangeDate",1,316,1,
+bronze,adventureworks,job_candidate,human_resources,adventureworks,AdventureWorks2022.HumanResources.JobCandidate,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [JobCandidateID], [BusinessEntityID], CAST([Resume] AS nvarchar(max)) AS [Resume], [ModifiedDate] FROM [HumanResources].[JobCandidate]",JobCandidateID,1,13,1,
+bronze,adventureworks,shift,human_resources,adventureworks,AdventureWorks2022.HumanResources.Shift,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ShiftID], [Name], CAST([StartTime] AS varchar(16)) AS [StartTime], CAST([EndTime] AS varchar(16)) AS [EndTime], [ModifiedDate] FROM [HumanResources].[Shift]",ShiftID,1,3,1,
+bronze,adventureworks,address,person,adventureworks,AdventureWorks2022.Person.Address,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [AddressID], [AddressLine1], [AddressLine2], [City], [StateProvinceID], [PostalCode], CAST([SpatialLocation].ToString() AS nvarchar(4000)) AS [SpatialLocation], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Person].[Address]",AddressID,1,19614,1,
+bronze,adventureworks,address_type,person,adventureworks,AdventureWorks2022.Person.AddressType,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [AddressTypeID], [Name], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Person].[AddressType]",AddressTypeID,1,6,1,
+bronze,adventureworks,business_entity,person,adventureworks,AdventureWorks2022.Person.BusinessEntity,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Person].[BusinessEntity]",BusinessEntityID,1,20777,1,
+bronze,adventureworks,business_entity_address,person,adventureworks,AdventureWorks2022.Person.BusinessEntityAddress,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [AddressID], [AddressTypeID], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Person].[BusinessEntityAddress]","BusinessEntityID,AddressID,AddressTypeID",1,19614,1,
+bronze,adventureworks,business_entity_contact,person,adventureworks,AdventureWorks2022.Person.BusinessEntityContact,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [PersonID], [ContactTypeID], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Person].[BusinessEntityContact]","BusinessEntityID,PersonID,ContactTypeID",1,909,1,
+bronze,adventureworks,contact_type,person,adventureworks,AdventureWorks2022.Person.ContactType,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ContactTypeID], [Name], [ModifiedDate] FROM [Person].[ContactType]",ContactTypeID,1,20,1,
+bronze,adventureworks,country_region,person,adventureworks,AdventureWorks2022.Person.CountryRegion,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [CountryRegionCode], [Name], [ModifiedDate] FROM [Person].[CountryRegion]",CountryRegionCode,1,238,1,
+bronze,adventureworks,email_address,person,adventureworks,AdventureWorks2022.Person.EmailAddress,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [EmailAddressID], [EmailAddress], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Person].[EmailAddress]","BusinessEntityID,EmailAddressID",1,19972,1,
+bronze,adventureworks,password,person,adventureworks,AdventureWorks2022.Person.Password,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [PasswordHash], [PasswordSalt], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Person].[Password]",BusinessEntityID,1,19972,0,password hashes: never land credentials in the lake
+bronze,adventureworks,person,person,adventureworks,AdventureWorks2022.Person.Person,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [PersonType], [NameStyle], [Title], [FirstName], [MiddleName], [LastName], [Suffix], [EmailPromotion], CAST([AdditionalContactInfo] AS nvarchar(max)) AS [AdditionalContactInfo], CAST([Demographics] AS nvarchar(max)) AS [Demographics], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Person].[Person]",BusinessEntityID,1,19972,1,
+bronze,adventureworks,person_phone,person,adventureworks,AdventureWorks2022.Person.PersonPhone,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [PhoneNumber], [PhoneNumberTypeID], [ModifiedDate] FROM [Person].[PersonPhone]","BusinessEntityID,PhoneNumber,PhoneNumberTypeID",1,19972,1,
+bronze,adventureworks,phone_number_type,person,adventureworks,AdventureWorks2022.Person.PhoneNumberType,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [PhoneNumberTypeID], [Name], [ModifiedDate] FROM [Person].[PhoneNumberType]",PhoneNumberTypeID,1,3,1,
+bronze,adventureworks,state_province,person,adventureworks,AdventureWorks2022.Person.StateProvince,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [StateProvinceID], [StateProvinceCode], [CountryRegionCode], [IsOnlyStateProvinceFlag], [Name], [TerritoryID], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Person].[StateProvince]",StateProvinceID,1,181,1,
+bronze,adventureworks,bill_of_materials,production,adventureworks,AdventureWorks2022.Production.BillOfMaterials,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BillOfMaterialsID], [ProductAssemblyID], [ComponentID], [StartDate], [EndDate], [UnitMeasureCode], [BOMLevel], [PerAssemblyQty], [ModifiedDate] FROM [Production].[BillOfMaterials]",BillOfMaterialsID,1,2679,1,
+bronze,adventureworks,culture,production,adventureworks,AdventureWorks2022.Production.Culture,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [CultureID], [Name], [ModifiedDate] FROM [Production].[Culture]",CultureID,1,8,1,
+bronze,adventureworks,document,production,adventureworks,AdventureWorks2022.Production.Document,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT CAST([DocumentNode].ToString() AS nvarchar(4000)) AS [DocumentNode], [DocumentLevel], [Title], [Owner], [FolderFlag], [FileName], [FileExtension], [Revision], [ChangeNumber], [Status], [DocumentSummary], [Document], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Production].[Document]",DocumentNode,1,13,1,
+bronze,adventureworks,illustration,production,adventureworks,AdventureWorks2022.Production.Illustration,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [IllustrationID], CAST([Diagram] AS nvarchar(max)) AS [Diagram], [ModifiedDate] FROM [Production].[Illustration]",IllustrationID,1,5,1,
+bronze,adventureworks,location,production,adventureworks,AdventureWorks2022.Production.Location,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [LocationID], [Name], [CostRate], [Availability], [ModifiedDate] FROM [Production].[Location]",LocationID,1,14,1,
+bronze,adventureworks,product,production,adventureworks,AdventureWorks2022.Production.Product,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductID], [Name], [ProductNumber], [MakeFlag], [FinishedGoodsFlag], [Color], [SafetyStockLevel], [ReorderPoint], [StandardCost], [ListPrice], [Size], [SizeUnitMeasureCode], [WeightUnitMeasureCode], [Weight], [DaysToManufacture], [ProductLine], [Class], [Style], [ProductSubcategoryID], [ProductModelID], [SellStartDate], [SellEndDate], [DiscontinuedDate], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Production].[Product]",ProductID,1,504,1,
+bronze,adventureworks,product_category,production,adventureworks,AdventureWorks2022.Production.ProductCategory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductCategoryID], [Name], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Production].[ProductCategory]",ProductCategoryID,1,4,1,
+bronze,adventureworks,product_cost_history,production,adventureworks,AdventureWorks2022.Production.ProductCostHistory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductID], [StartDate], [EndDate], [StandardCost], [ModifiedDate] FROM [Production].[ProductCostHistory]","ProductID,StartDate",1,395,1,
+bronze,adventureworks,product_description,production,adventureworks,AdventureWorks2022.Production.ProductDescription,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductDescriptionID], [Description], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Production].[ProductDescription]",ProductDescriptionID,1,762,1,
+bronze,adventureworks,product_document,production,adventureworks,AdventureWorks2022.Production.ProductDocument,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductID], CAST([DocumentNode].ToString() AS nvarchar(4000)) AS [DocumentNode], [ModifiedDate] FROM [Production].[ProductDocument]","ProductID,DocumentNode",1,32,1,
+bronze,adventureworks,product_inventory,production,adventureworks,AdventureWorks2022.Production.ProductInventory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductID], [LocationID], [Shelf], [Bin], [Quantity], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Production].[ProductInventory]","ProductID,LocationID",1,1069,1,
+bronze,adventureworks,product_list_price_history,production,adventureworks,AdventureWorks2022.Production.ProductListPriceHistory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductID], [StartDate], [EndDate], [ListPrice], [ModifiedDate] FROM [Production].[ProductListPriceHistory]","ProductID,StartDate",1,395,1,
+bronze,adventureworks,product_model,production,adventureworks,AdventureWorks2022.Production.ProductModel,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductModelID], [Name], CAST([CatalogDescription] AS nvarchar(max)) AS [CatalogDescription], CAST([Instructions] AS nvarchar(max)) AS [Instructions], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Production].[ProductModel]",ProductModelID,1,128,1,
+bronze,adventureworks,product_model_illustration,production,adventureworks,AdventureWorks2022.Production.ProductModelIllustration,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductModelID], [IllustrationID], [ModifiedDate] FROM [Production].[ProductModelIllustration]","ProductModelID,IllustrationID",1,7,1,
+bronze,adventureworks,product_model_product_description_culture,production,adventureworks,AdventureWorks2022.Production.ProductModelProductDescriptionCulture,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductModelID], [ProductDescriptionID], [CultureID], [ModifiedDate] FROM [Production].[ProductModelProductDescriptionCulture]","ProductModelID,ProductDescriptionID,CultureID",1,762,1,
+bronze,adventureworks,product_photo,production,adventureworks,AdventureWorks2022.Production.ProductPhoto,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductPhotoID], [ThumbNailPhoto], [ThumbnailPhotoFileName], [LargePhoto], [LargePhotoFileName], [ModifiedDate] FROM [Production].[ProductPhoto]",ProductPhotoID,1,101,1,
+bronze,adventureworks,product_product_photo,production,adventureworks,AdventureWorks2022.Production.ProductProductPhoto,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductID], [ProductPhotoID], [Primary], [ModifiedDate] FROM [Production].[ProductProductPhoto]","ProductID,ProductPhotoID",1,504,1,
+bronze,adventureworks,product_review,production,adventureworks,AdventureWorks2022.Production.ProductReview,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductReviewID], [ProductID], [ReviewerName], [ReviewDate], [EmailAddress], [Rating], [Comments], [ModifiedDate] FROM [Production].[ProductReview]",ProductReviewID,1,4,1,
+bronze,adventureworks,product_subcategory,production,adventureworks,AdventureWorks2022.Production.ProductSubcategory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductSubcategoryID], [ProductCategoryID], [Name], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Production].[ProductSubcategory]",ProductSubcategoryID,1,37,1,
+bronze,adventureworks,scrap_reason,production,adventureworks,AdventureWorks2022.Production.ScrapReason,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ScrapReasonID], [Name], [ModifiedDate] FROM [Production].[ScrapReason]",ScrapReasonID,1,16,1,
+bronze,adventureworks,transaction_history,production,adventureworks,AdventureWorks2022.Production.TransactionHistory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [TransactionID], [ProductID], [ReferenceOrderID], [ReferenceOrderLineID], [TransactionDate], [TransactionType], [Quantity], [ActualCost], [ModifiedDate] FROM [Production].[TransactionHistory]",TransactionID,1,113443,1,
+bronze,adventureworks,transaction_history_archive,production,adventureworks,AdventureWorks2022.Production.TransactionHistoryArchive,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [TransactionID], [ProductID], [ReferenceOrderID], [ReferenceOrderLineID], [TransactionDate], [TransactionType], [Quantity], [ActualCost], [ModifiedDate] FROM [Production].[TransactionHistoryArchive]",TransactionID,1,89253,1,
+bronze,adventureworks,unit_measure,production,adventureworks,AdventureWorks2022.Production.UnitMeasure,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [UnitMeasureCode], [Name], [ModifiedDate] FROM [Production].[UnitMeasure]",UnitMeasureCode,1,38,1,
+bronze,adventureworks,work_order,production,adventureworks,AdventureWorks2022.Production.WorkOrder,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [WorkOrderID], [ProductID], [OrderQty], [StockedQty], [ScrappedQty], [StartDate], [EndDate], [DueDate], [ScrapReasonID], [ModifiedDate] FROM [Production].[WorkOrder]",WorkOrderID,1,72591,1,
+bronze,adventureworks,work_order_routing,production,adventureworks,AdventureWorks2022.Production.WorkOrderRouting,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [WorkOrderID], [ProductID], [OperationSequence], [LocationID], [ScheduledStartDate], [ScheduledEndDate], [ActualStartDate], [ActualEndDate], [ActualResourceHrs], [PlannedCost], [ActualCost], [ModifiedDate] FROM [Production].[WorkOrderRouting]","WorkOrderID,ProductID,OperationSequence",1,67131,1,
+bronze,adventureworks,product_vendor,purchasing,adventureworks,AdventureWorks2022.Purchasing.ProductVendor,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ProductID], [BusinessEntityID], [AverageLeadTime], [StandardPrice], [LastReceiptCost], [LastReceiptDate], [MinOrderQty], [MaxOrderQty], [OnOrderQty], [UnitMeasureCode], [ModifiedDate] FROM [Purchasing].[ProductVendor]","ProductID,BusinessEntityID",1,460,1,
+bronze,adventureworks,purchase_order_detail,purchasing,adventureworks,AdventureWorks2022.Purchasing.PurchaseOrderDetail,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [PurchaseOrderID], [PurchaseOrderDetailID], [DueDate], [OrderQty], [ProductID], [UnitPrice], [LineTotal], [ReceivedQty], [RejectedQty], [StockedQty], [ModifiedDate] FROM [Purchasing].[PurchaseOrderDetail]","PurchaseOrderID,PurchaseOrderDetailID",1,8845,1,
+bronze,adventureworks,purchase_order_header,purchasing,adventureworks,AdventureWorks2022.Purchasing.PurchaseOrderHeader,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [PurchaseOrderID], [RevisionNumber], [Status], [EmployeeID], [VendorID], [ShipMethodID], [OrderDate], [ShipDate], [SubTotal], [TaxAmt], [Freight], [TotalDue], [ModifiedDate] FROM [Purchasing].[PurchaseOrderHeader]",PurchaseOrderID,1,4012,1,
+bronze,adventureworks,ship_method,purchasing,adventureworks,AdventureWorks2022.Purchasing.ShipMethod,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ShipMethodID], [Name], [ShipBase], [ShipRate], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Purchasing].[ShipMethod]",ShipMethodID,1,5,1,
+bronze,adventureworks,vendor,purchasing,adventureworks,AdventureWorks2022.Purchasing.Vendor,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [AccountNumber], [Name], [CreditRating], [PreferredVendorStatus], [ActiveFlag], [PurchasingWebServiceURL], [ModifiedDate] FROM [Purchasing].[Vendor]",BusinessEntityID,1,104,1,
+bronze,adventureworks,country_region_currency,sales,adventureworks,AdventureWorks2022.Sales.CountryRegionCurrency,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [CountryRegionCode], [CurrencyCode], [ModifiedDate] FROM [Sales].[CountryRegionCurrency]","CountryRegionCode,CurrencyCode",1,109,1,
+bronze,adventureworks,credit_card,sales,adventureworks,AdventureWorks2022.Sales.CreditCard,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [CreditCardID], [CardType], [CardNumber], [ExpMonth], [ExpYear], [ModifiedDate] FROM [Sales].[CreditCard]",CreditCardID,1,19118,1,
+bronze,adventureworks,currency,sales,adventureworks,AdventureWorks2022.Sales.Currency,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [CurrencyCode], [Name], [ModifiedDate] FROM [Sales].[Currency]",CurrencyCode,1,105,1,
+bronze,adventureworks,currency_rate,sales,adventureworks,AdventureWorks2022.Sales.CurrencyRate,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [CurrencyRateID], [CurrencyRateDate], [FromCurrencyCode], [ToCurrencyCode], [AverageRate], [EndOfDayRate], [ModifiedDate] FROM [Sales].[CurrencyRate]",CurrencyRateID,1,13532,1,
+bronze,adventureworks,customer,sales,adventureworks,AdventureWorks2022.Sales.Customer,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [CustomerID], [PersonID], [StoreID], [TerritoryID], [AccountNumber], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[Customer]",CustomerID,1,19820,1,
+bronze,adventureworks,person_credit_card,sales,adventureworks,AdventureWorks2022.Sales.PersonCreditCard,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [CreditCardID], [ModifiedDate] FROM [Sales].[PersonCreditCard]","BusinessEntityID,CreditCardID",1,19118,1,
+bronze,adventureworks,sales_order_detail,sales,adventureworks,AdventureWorks2022.Sales.SalesOrderDetail,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [SalesOrderID], [SalesOrderDetailID], [CarrierTrackingNumber], [OrderQty], [ProductID], [SpecialOfferID], [UnitPrice], [UnitPriceDiscount], [LineTotal], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[SalesOrderDetail]","SalesOrderID,SalesOrderDetailID",1,121317,1,
+bronze,adventureworks,sales_order_header,sales,adventureworks,AdventureWorks2022.Sales.SalesOrderHeader,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [SalesOrderID], [RevisionNumber], [OrderDate], [DueDate], [ShipDate], [Status], [OnlineOrderFlag], [SalesOrderNumber], [PurchaseOrderNumber], [AccountNumber], [CustomerID], [SalesPersonID], [TerritoryID], [BillToAddressID], [ShipToAddressID], [ShipMethodID], [CreditCardID], [CreditCardApprovalCode], [CurrencyRateID], [SubTotal], [TaxAmt], [Freight], [TotalDue], [Comment], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[SalesOrderHeader]",SalesOrderID,1,31465,1,
+bronze,adventureworks,sales_order_header_sales_reason,sales,adventureworks,AdventureWorks2022.Sales.SalesOrderHeaderSalesReason,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [SalesOrderID], [SalesReasonID], [ModifiedDate] FROM [Sales].[SalesOrderHeaderSalesReason]","SalesOrderID,SalesReasonID",1,27647,1,
+bronze,adventureworks,sales_person,sales,adventureworks,AdventureWorks2022.Sales.SalesPerson,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [TerritoryID], [SalesQuota], [Bonus], [CommissionPct], [SalesYTD], [SalesLastYear], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[SalesPerson]",BusinessEntityID,1,17,1,
+bronze,adventureworks,sales_person_quota_history,sales,adventureworks,AdventureWorks2022.Sales.SalesPersonQuotaHistory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [QuotaDate], [SalesQuota], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[SalesPersonQuotaHistory]","BusinessEntityID,QuotaDate",1,163,1,
+bronze,adventureworks,sales_reason,sales,adventureworks,AdventureWorks2022.Sales.SalesReason,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [SalesReasonID], [Name], [ReasonType], [ModifiedDate] FROM [Sales].[SalesReason]",SalesReasonID,1,10,1,
+bronze,adventureworks,sales_tax_rate,sales,adventureworks,AdventureWorks2022.Sales.SalesTaxRate,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [SalesTaxRateID], [StateProvinceID], [TaxType], [TaxRate], [Name], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[SalesTaxRate]",SalesTaxRateID,1,29,1,
+bronze,adventureworks,sales_territory,sales,adventureworks,AdventureWorks2022.Sales.SalesTerritory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [TerritoryID], [Name], [CountryRegionCode], [Group], [SalesYTD], [SalesLastYear], [CostYTD], [CostLastYear], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[SalesTerritory]",TerritoryID,1,10,1,
+bronze,adventureworks,sales_territory_history,sales,adventureworks,AdventureWorks2022.Sales.SalesTerritoryHistory,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [TerritoryID], [StartDate], [EndDate], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[SalesTerritoryHistory]","BusinessEntityID,TerritoryID,StartDate",1,17,1,
+bronze,adventureworks,shopping_cart_item,sales,adventureworks,AdventureWorks2022.Sales.ShoppingCartItem,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [ShoppingCartItemID], [ShoppingCartID], [Quantity], [ProductID], [DateCreated], [ModifiedDate] FROM [Sales].[ShoppingCartItem]",ShoppingCartItemID,1,3,1,
+bronze,adventureworks,special_offer,sales,adventureworks,AdventureWorks2022.Sales.SpecialOffer,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [SpecialOfferID], [Description], [DiscountPct], [Type], [Category], [StartDate], [EndDate], [MinQty], [MaxQty], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[SpecialOffer]",SpecialOfferID,1,16,1,
+bronze,adventureworks,special_offer_product,sales,adventureworks,AdventureWorks2022.Sales.SpecialOfferProduct,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [SpecialOfferID], [ProductID], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[SpecialOfferProduct]","SpecialOfferID,ProductID",1,538,1,
+bronze,adventureworks,store,sales,adventureworks,AdventureWorks2022.Sales.Store,copy,00000000-0000-0000-0000-000000000016,AdventureWorks2022,"SELECT [BusinessEntityID], [Name], [SalesPersonID], CAST([Demographics] AS nvarchar(max)) AS [Demographics], CAST([rowguid] AS char(36)) AS [rowguid], [ModifiedDate] FROM [Sales].[Store]",BusinessEntityID,1,701,1,
+bronze,contoso,currency_exchange,contoso,contoso,ContosoV2.Data.CurrencyExchange,copy,00000000-0000-0000-0000-000000000008,ContosoV2,"SELECT [Date], [FromCurrency], [ToCurrency], [Exchange] FROM [Data].[CurrencyExchange]","Date,FromCurrency,ToCurrency",1,91325,1,
+bronze,contoso,customer,contoso,contoso,ContosoV2.Data.Customer,copy,00000000-0000-0000-0000-000000000008,ContosoV2,"SELECT [CustomerKey], [GeoAreaKey], [StartDT], [EndDT], [Continent], [Gender], [Title], [GivenName], [MiddleInitial], [Surname], [StreetAddress], [City], [State], [StateFull], [ZipCode], [Country], [CountryFull], [Birthday], [Age], [Occupation], [Company], [Vehicle], [Latitude], [Longitude] FROM [Data].[Customer]",CustomerKey,1,88063,1,
+bronze,contoso,date,contoso,contoso,ContosoV2.Data.Date,copy,00000000-0000-0000-0000-000000000008,ContosoV2,"SELECT [Date], [DateKey], [Year], [YearQuarter], [YearQuarterNumber], [Quarter], [YearMonth], [YearMonthShort], [YearMonthNumber], [Month], [MonthShort], [MonthNumber], [DayofWeek], [DayofWeekShort], [DayofWeekNumber], [WorkingDay], [WorkingDayNumber] FROM [Data].[Date]",DateKey,1,3653,1,
+bronze,contoso,order_rows,contoso,contoso,ContosoV2.Data.OrderRows,copy,00000000-0000-0000-0000-000000000008,ContosoV2,"SELECT [OrderKey], [LineNumber], [ProductKey], [Quantity], [UnitPrice], [NetPrice], [UnitCost] FROM [Data].[OrderRows]","OrderKey,LineNumber",1,2098633,1,
+bronze,contoso,orders,contoso,contoso,ContosoV2.Data.Orders,copy,00000000-0000-0000-0000-000000000008,ContosoV2,"SELECT [OrderKey], [CustomerKey], [StoreKey], [OrderDate], [DeliveryDate], [CurrencyCode] FROM [Data].[Orders]",OrderKey,1,875901,1,
+bronze,contoso,product,contoso,contoso,ContosoV2.Data.Product,copy,00000000-0000-0000-0000-000000000008,ContosoV2,"SELECT [ProductKey], [ProductCode], [ProductName], [Manufacturer], [Brand], [Color], [WeightUnit], [Weight], [Cost], [Price], [CategoryKey], [CategoryName], [SubCategoryKey], [SubCategoryName] FROM [Data].[Product]",ProductKey,1,2517,1,
+bronze,contoso,sales,contoso,contoso,ContosoV2.Data.Sales,copy,00000000-0000-0000-0000-000000000008,ContosoV2,"SELECT [OrderKey], [LineNumber], [OrderDate], [DeliveryDate], [CustomerKey], [StoreKey], [ProductKey], [Quantity], [UnitPrice], [NetPrice], [UnitCost], [CurrencyCode], [ExchangeRate] FROM [Data].[Sales]","OrderKey,LineNumber",1,2098633,1,
+bronze,contoso,store,contoso,contoso,ContosoV2.Data.Store,copy,00000000-0000-0000-0000-000000000008,ContosoV2,"SELECT [StoreKey], [StoreCode], [GeoAreaKey], [CountryCode], [CountryName], [State], [OpenDate], [CloseDate], [Description], [SquareMeters], [Status] FROM [Data].[Store]",StoreKey,1,74,1,
+silver,commercial,customer,commercial,adventureworks,lh_bronze.adventureworks.customer,spark_sql,,,"-- Silver commercial.customer: one row per customer account; an individual (person) or a reseller (store)
+-- key: customer_id
+SELECT
+    CAST(CustomerID AS BIGINT)                            AS customer_id,
+    NULLIF(TRIM(AccountNumber), '')                       AS customer_code,
+    CAST(PersonID AS BIGINT)                              AS person_id,
+    CAST(StoreID AS BIGINT)                               AS store_id,
+    CAST(TerritoryID AS BIGINT)                           AS territory_id,
+    CASE WHEN StoreID IS NOT NULL THEN 'Reseller' ELSE 'Individual' END AS customer_type_name,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.customer
+",customer_id,2,19820,1,sql/silver/commercial/customer.sql
+silver,commercial,sales_order_line,commercial,adventureworks,lh_bronze.adventureworks.sales_order_detail,spark_sql,,,"-- Silver commercial.sales_order_line: one row per sales order line (AdventureWorks Sales.SalesOrderDetail)
+-- key: sales_order_line_id
+SELECT
+    CAST(SalesOrderDetailID AS BIGINT)                    AS sales_order_line_id,
+    CAST(SalesOrderID AS BIGINT)                          AS sales_order_id,
+    CAST(ProductID AS BIGINT)                             AS product_id,
+    CAST(SpecialOfferID AS BIGINT)                        AS special_offer_id,
+    NULLIF(TRIM(CarrierTrackingNumber), '')               AS carrier_tracking_code,
+    CAST(OrderQty AS INT)                                 AS order_quantity,
+    CAST(UnitPrice AS DECIMAL(19,4))                      AS unit_price_amount,
+    CAST(UnitPriceDiscount AS DECIMAL(9,6))               AS unit_price_discount_pct,
+    CAST(LineTotal AS DECIMAL(19,4))                      AS line_amount,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.sales_order_detail
+",sales_order_line_id,2,121317,1,sql/silver/commercial/sales-order-line.sql
+silver,commercial,sales_order,commercial,adventureworks,lh_bronze.adventureworks.sales_order_header,spark_sql,,,"-- Silver commercial.sales_order: one row per sales order (AdventureWorks Sales.SalesOrderHeader)
+-- key: sales_order_id
+SELECT
+    CAST(SalesOrderID AS BIGINT)                          AS sales_order_id,
+    NULLIF(TRIM(SalesOrderNumber), '')                    AS sales_order_code,
+    CAST(RevisionNumber AS INT)                           AS revision_number,
+    CAST(OrderDate AS DATE)                               AS order_date,
+    CAST(DueDate AS DATE)                                 AS due_date,
+    CAST(ShipDate AS DATE)                                AS ship_date,
+    CAST(Status AS INT)                                   AS order_status_code,
+    CASE Status WHEN 1 THEN 'In process' WHEN 2 THEN 'Approved' WHEN 3 THEN 'Backordered'
+                WHEN 4 THEN 'Rejected' WHEN 5 THEN 'Shipped' WHEN 6 THEN 'Cancelled' END AS order_status_name,
+    CAST(OnlineOrderFlag AS BOOLEAN)                      AS is_online_order,
+    NULLIF(TRIM(PurchaseOrderNumber), '')                 AS purchase_order_code,
+    CAST(CustomerID AS BIGINT)                            AS customer_id,
+    CAST(SalesPersonID AS BIGINT)                         AS sales_person_id,
+    CAST(TerritoryID AS BIGINT)                           AS territory_id,
+    CAST(BillToAddressID AS BIGINT)                       AS bill_to_address_id,
+    CAST(ShipToAddressID AS BIGINT)                       AS ship_to_address_id,
+    CAST(ShipMethodID AS BIGINT)                          AS ship_method_id,
+    CAST(CurrencyRateID AS BIGINT)                        AS currency_rate_id,
+    CAST(SubTotal AS DECIMAL(19,4))                       AS subtotal_amount,
+    CAST(TaxAmt AS DECIMAL(19,4))                         AS tax_amount,
+    CAST(Freight AS DECIMAL(19,4))                        AS freight_amount,
+    CAST(TotalDue AS DECIMAL(19,4))                       AS total_due_amount,
+    NULLIF(TRIM(Comment), '')                             AS comment_desc,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.sales_order_header
+",sales_order_id,2,31465,1,sql/silver/commercial/sales-order.sql
+silver,commercial,sales_person,commercial,adventureworks,lh_bronze.adventureworks.sales_person,spark_sql,,,"-- Silver commercial.sales_person: one row per sales representative (name lives in shared.person, same id)
+-- key: sales_person_id
+SELECT
+    CAST(BusinessEntityID AS BIGINT)                      AS sales_person_id,
+    CAST(TerritoryID AS BIGINT)                           AS territory_id,
+    CAST(SalesQuota AS DECIMAL(19,4))                     AS sales_quota_amount,
+    CAST(Bonus AS DECIMAL(19,4))                          AS bonus_amount,
+    CAST(CommissionPct AS DECIMAL(9,6))                   AS commission_pct,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.sales_person
+",sales_person_id,2,17,1,sql/silver/commercial/sales-person.sql
+silver,commercial,sales_territory,commercial,adventureworks,lh_bronze.adventureworks.sales_territory,spark_sql,,,"-- Silver commercial.sales_territory: one row per sales territory (YTD totals left out: derived, recomputed in Gold)
+-- key: territory_id
+SELECT
+    CAST(TerritoryID AS BIGINT)                           AS territory_id,
+    NULLIF(TRIM(Name), '')                                AS territory_name,
+    NULLIF(TRIM(`Group`), '')                             AS territory_group_name,
+    NULLIF(TRIM(CountryRegionCode), '')                   AS country_region_code,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.sales_territory
+",territory_id,2,10,1,sql/silver/commercial/sales-territory.sql
+silver,commercial,special_offer,commercial,adventureworks,lh_bronze.adventureworks.special_offer,spark_sql,,,"-- Silver commercial.special_offer: one row per promotion
+-- key: special_offer_id
+SELECT
+    CAST(SpecialOfferID AS BIGINT)                        AS special_offer_id,
+    NULLIF(TRIM(Description), '')                         AS special_offer_desc,
+    CAST(DiscountPct AS DECIMAL(9,6))                     AS discount_pct,
+    NULLIF(TRIM(Type), '')                                AS offer_type_name,
+    NULLIF(TRIM(Category), '')                            AS offer_category_name,
+    CAST(StartDate AS DATE)                               AS start_date,
+    CAST(EndDate AS DATE)                                 AS end_date,
+    CAST(MinQty AS INT)                                   AS min_quantity,
+    CAST(MaxQty AS INT)                                   AS max_quantity,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.special_offer
+",special_offer_id,2,16,1,sql/silver/commercial/special-offer.sql
+silver,commercial,store,commercial,adventureworks,lh_bronze.adventureworks.store,spark_sql,,,"-- Silver commercial.store: one row per reseller store (demographics XML left in Bronze: not used downstream)
+-- key: store_id
+SELECT
+    CAST(BusinessEntityID AS BIGINT)                      AS store_id,
+    NULLIF(TRIM(Name), '')                                AS store_name,
+    CAST(SalesPersonID AS BIGINT)                         AS sales_person_id,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.store
+",store_id,2,701,1,sql/silver/commercial/store.sql
+silver,procurement,budget,procurement,,lh_bronze.dataverse.sbi_budget,spark_sql,,,"-- Silver procurement.budget: one row per cost center and fiscal year (Dataverse sbi_budget, via Link to Fabric shortcut in Bronze)
+-- key: budget_id
+SELECT
+    CAST(sbi_budgetid AS STRING)                          AS budget_id,
+    CAST(sbi_costcenter AS STRING)                        AS cost_center_id,
+    CAST(sbi_fiscalyear AS INT)                           AS fiscal_year,
+    CAST(sbi_amount AS DECIMAL(19,4))                     AS budget_amount,
+    CAST(modifiedon AS TIMESTAMP)                         AS source_modified_ts
+FROM lh_bronze.dataverse.sbi_budget
+WHERE COALESCE(IsDelete, FALSE) = FALSE AND statecode = 0
+",budget_id,2,0,1,sql/silver/procurement/budget.sql
+silver,procurement,cost_center,procurement,,lh_bronze.dataverse.sbi_costcenter,spark_sql,,,"-- Silver procurement.cost_center: one row per cost center (Dataverse sbi_costcenter, via Link to Fabric shortcut in Bronze)
+-- key: cost_center_id
+SELECT
+    CAST(sbi_costcenterid AS STRING)                      AS cost_center_id,
+    NULLIF(TRIM(sbi_code), '')                            AS cost_center_code,
+    NULLIF(TRIM(sbi_name), '')                            AS cost_center_name,
+    NULLIF(TRIM(sbi_spendcategory), '')                   AS spend_category,
+    LOWER(NULLIF(TRIM(sbi_owneremail), ''))               AS owner_email,
+    CAST(modifiedon AS TIMESTAMP)                         AS source_modified_ts
+FROM lh_bronze.dataverse.sbi_costcenter
+WHERE COALESCE(IsDelete, FALSE) = FALSE AND statecode = 0
+",cost_center_id,2,0,1,sql/silver/procurement/cost-center.sql
+silver,procurement,purchase_order_line,procurement,adventureworks,lh_bronze.adventureworks.purchase_order_detail,spark_sql,,,"-- Silver procurement.purchase_order_line: one row per purchase order line (AdventureWorks Purchasing.PurchaseOrderDetail)
+-- key: purchase_order_line_id
+SELECT
+    CAST(PurchaseOrderDetailID AS BIGINT)                 AS purchase_order_line_id,
+    CAST(PurchaseOrderID AS BIGINT)                       AS purchase_order_id,
+    CAST(ProductID AS BIGINT)                             AS product_id,
+    CAST(DueDate AS DATE)                                 AS due_date,
+    CAST(OrderQty AS INT)                                 AS order_quantity,
+    CAST(UnitPrice AS DECIMAL(19,4))                      AS unit_price_amount,
+    CAST(LineTotal AS DECIMAL(19,4))                      AS line_amount,
+    CAST(ReceivedQty AS DECIMAL(9,2))                     AS received_quantity,
+    CAST(RejectedQty AS DECIMAL(9,2))                     AS rejected_quantity,
+    CAST(StockedQty AS DECIMAL(9,2))                      AS stocked_quantity,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.purchase_order_detail
+",purchase_order_line_id,2,8845,1,sql/silver/procurement/purchase-order-line.sql
+silver,procurement,purchase_order,procurement,adventureworks,lh_bronze.adventureworks.purchase_order_header,spark_sql,,,"-- Silver procurement.purchase_order: one row per purchase order header (AdventureWorks Purchasing.PurchaseOrderHeader)
+-- key: purchase_order_id
+SELECT
+    CAST(PurchaseOrderID AS BIGINT)                       AS purchase_order_id,
+    CAST(RevisionNumber AS INT)                           AS revision_number,
+    CAST(Status AS INT)                                   AS order_status_code,
+    CASE CAST(Status AS INT) WHEN 1 THEN 'Pending' WHEN 2 THEN 'Approved' WHEN 3 THEN 'Rejected' WHEN 4 THEN 'Complete' END AS order_status_name,
+    CAST(EmployeeID AS BIGINT)                            AS employee_id,
+    CAST(VendorID AS BIGINT)                              AS vendor_id,
+    CAST(ShipMethodID AS BIGINT)                          AS ship_method_id,
+    CAST(OrderDate AS DATE)                               AS order_date,
+    CAST(ShipDate AS DATE)                                AS ship_date,
+    CAST(SubTotal AS DECIMAL(19,4))                       AS subtotal_amount,
+    CAST(TaxAmt AS DECIMAL(19,4))                         AS tax_amount,
+    CAST(Freight AS DECIMAL(19,4))                        AS freight_amount,
+    CAST(TotalDue AS DECIMAL(19,4))                       AS total_due_amount,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.purchase_order_header
+",purchase_order_id,2,4012,1,sql/silver/procurement/purchase-order.sql
+silver,procurement,purchase_request,procurement,,lh_bronze.dataverse.sbi_purchaserequest,spark_sql,,,"-- Silver procurement.purchase_request: one row per purchase request (Dataverse sbi_purchaserequest, via Link to Fabric shortcut)
+-- Choice values are decoded with the labels defined in power-platform/purchase-requests/dataverse.py (prefix 61234).
+-- key: purchase_request_id
+SELECT
+    CAST(sbi_purchaserequestid AS STRING)                 AS purchase_request_id,
+    NULLIF(TRIM(sbi_requestnumber), '')                   AS request_number,
+    NULLIF(TRIM(sbi_name), '')                            AS request_title,
+    CAST(sbi_costcenter AS STRING)                        AS cost_center_id,
+    CAST(sbi_amount AS DECIMAL(19,4))                     AS request_amount,
+    NULLIF(TRIM(sbi_vendor), '')                          AS vendor_name,
+    CAST(sbi_fiscalyear AS INT)                           AS fiscal_year,
+    CASE CAST(sbi_status AS INT) WHEN 612340001 THEN 'Draft' WHEN 612340002 THEN 'Submitted' WHEN 612340003 THEN 'Pending approval'
+         WHEN 612340004 THEN 'Approved' WHEN 612340005 THEN 'Rejected' WHEN 612340006 THEN 'Cancelled' END AS request_status_name,
+    CASE CAST(sbi_approvallevel AS INT) WHEN 612340001 THEN 'Cost center owner' WHEN 612340002 THEN 'Finance director'
+         WHEN 612340003 THEN 'CFO' END                    AS approval_level_name,
+    CASE CAST(sbi_budgetcheck AS INT) WHEN 612340001 THEN 'Within budget' WHEN 612340002 THEN 'Over budget' END AS budget_check_name,
+    CAST(sbi_availableamount AS DECIMAL(19,4))            AS available_at_submission_amount,
+    CAST(createdon AS DATE)                               AS requested_date,
+    CAST(sbi_decidedon AS TIMESTAMP)                      AS decided_ts,
+    NULLIF(TRIM(createdbyname), '')                       AS requested_by_name,
+    CAST(modifiedon AS TIMESTAMP)                         AS source_modified_ts
+FROM lh_bronze.dataverse.sbi_purchaserequest
+WHERE COALESCE(IsDelete, FALSE) = FALSE
+",purchase_request_id,2,0,1,sql/silver/procurement/purchase-request.sql
+silver,procurement,vendor,procurement,adventureworks,lh_bronze.adventureworks.vendor,spark_sql,,,"-- Silver procurement.vendor: one row per vendor (AdventureWorks Purchasing.Vendor)
+-- key: vendor_id
+SELECT
+    CAST(BusinessEntityID AS BIGINT)                      AS vendor_id,
+    NULLIF(TRIM(AccountNumber), '')                       AS vendor_code,
+    NULLIF(TRIM(Name), '')                                AS vendor_name,
+    CAST(CreditRating AS INT)                             AS credit_rating_code,
+    CASE CAST(CreditRating AS INT) WHEN 1 THEN 'Superior' WHEN 2 THEN 'Excellent' WHEN 3 THEN 'Above average'
+         WHEN 4 THEN 'Average' WHEN 5 THEN 'Below average' END AS credit_rating_name,
+    CAST(PreferredVendorStatus AS BOOLEAN)                AS is_preferred,
+    CAST(ActiveFlag AS BOOLEAN)                           AS is_active,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.vendor
+",vendor_id,2,104,1,sql/silver/procurement/vendor.sql
+silver,production,product_category,production,adventureworks,lh_bronze.adventureworks.product_category,spark_sql,,,"-- Silver production.product_category: one row per product category
+-- key: product_category_id
+SELECT
+    CAST(ProductCategoryID AS BIGINT)                     AS product_category_id,
+    NULLIF(TRIM(Name), '')                                AS product_category_name,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.product_category
+",product_category_id,2,4,1,sql/silver/production/product-category.sql
+silver,production,product_subcategory,production,adventureworks,lh_bronze.adventureworks.product_subcategory,spark_sql,,,"-- Silver production.product_subcategory: one row per product subcategory
+-- key: product_subcategory_id
+SELECT
+    CAST(ProductSubcategoryID AS BIGINT)                  AS product_subcategory_id,
+    CAST(ProductCategoryID AS BIGINT)                     AS product_category_id,
+    NULLIF(TRIM(Name), '')                                AS product_subcategory_name,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.product_subcategory
+",product_subcategory_id,2,37,1,sql/silver/production/product-subcategory.sql
+silver,production,product,production,adventureworks,lh_bronze.adventureworks.product,spark_sql,,,"-- Silver production.product: one row per product; single-letter codes (nchar, space padded) trimmed and named
+-- key: product_id
+SELECT
+    CAST(ProductID AS BIGINT)                             AS product_id,
+    NULLIF(TRIM(ProductNumber), '')                       AS product_code,
+    NULLIF(TRIM(Name), '')                                AS product_name,
+    CAST(MakeFlag AS BOOLEAN)                             AS is_manufactured,
+    CAST(FinishedGoodsFlag AS BOOLEAN)                    AS is_finished_good,
+    NULLIF(TRIM(Color), '')                               AS color_name,
+    NULLIF(TRIM(Size), '')                                AS size_code,
+    NULLIF(TRIM(SizeUnitMeasureCode), '')                 AS size_unit_code,
+    CAST(Weight AS DECIMAL(18,4))                         AS weight_quantity,
+    NULLIF(TRIM(WeightUnitMeasureCode), '')               AS weight_unit_code,
+    CAST(StandardCost AS DECIMAL(19,4))                   AS standard_cost_amount,
+    CAST(ListPrice AS DECIMAL(19,4))                      AS list_price_amount,
+    CAST(SafetyStockLevel AS INT)                         AS safety_stock_quantity,
+    CAST(ReorderPoint AS INT)                             AS reorder_point_quantity,
+    CAST(DaysToManufacture AS INT)                        AS days_to_manufacture_count,
+    NULLIF(TRIM(ProductLine), '')                         AS product_line_code,
+    CASE TRIM(ProductLine) WHEN 'R' THEN 'Road' WHEN 'M' THEN 'Mountain' WHEN 'T' THEN 'Touring' WHEN 'S' THEN 'Standard' END AS product_line_name,
+    NULLIF(TRIM(Class), '')                               AS class_code,
+    CASE TRIM(Class) WHEN 'H' THEN 'High' WHEN 'M' THEN 'Medium' WHEN 'L' THEN 'Low' END AS class_name,
+    NULLIF(TRIM(Style), '')                               AS style_code,
+    CASE TRIM(Style) WHEN 'W' THEN 'Womens' WHEN 'M' THEN 'Mens' WHEN 'U' THEN 'Universal' END AS style_name,
+    CAST(ProductSubcategoryID AS BIGINT)                  AS product_subcategory_id,
+    CAST(ProductModelID AS BIGINT)                        AS product_model_id,
+    CAST(SellStartDate AS DATE)                           AS sell_start_date,
+    CAST(SellEndDate AS DATE)                             AS sell_end_date,
+    CAST(DiscontinuedDate AS DATE)                        AS discontinued_date,
+    SellEndDate IS NULL AND DiscontinuedDate IS NULL      AS is_sellable,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.product
+",product_id,2,504,1,sql/silver/production/product.sql
+silver,retail,currency_exchange,retail,contoso,lh_bronze.contoso.currency_exchange,spark_sql,,,"-- Silver retail.currency_exchange: one daily rate per currency pair (float in the source, fixed decimal here)
+-- key: rate_date, from_currency_code, to_currency_code
+SELECT
+    CAST(Date AS DATE)                                    AS rate_date,
+    NULLIF(TRIM(FromCurrency), '')                        AS from_currency_code,
+    NULLIF(TRIM(ToCurrency), '')                          AS to_currency_code,
+    CAST(Exchange AS DECIMAL(18,8))                       AS exchange_rate
+FROM lh_bronze.contoso.currency_exchange
+","rate_date,from_currency_code,to_currency_code",2,91325,1,sql/silver/retail/currency-exchange.sql
+silver,retail,customer,retail,contoso,lh_bronze.contoso.customer,spark_sql,,,"-- Silver retail.customer: one row per Contoso retail customer
+-- key: customer_id
+SELECT
+    CAST(CustomerKey AS BIGINT)                           AS customer_id,
+    CAST(GeoAreaKey AS BIGINT)                            AS geo_area_id,
+    NULLIF(TRIM(Title), '')                               AS title_name,
+    NULLIF(TRIM(GivenName), '')                           AS first_name,
+    NULLIF(TRIM(MiddleInitial), '')                       AS middle_initial_code,
+    NULLIF(TRIM(Surname), '')                             AS last_name,
+    CONCAT_WS(' ', NULLIF(TRIM(GivenName), ''), NULLIF(TRIM(Surname), '')) AS full_name,
+    NULLIF(TRIM(Gender), '')                              AS gender_name,
+    CAST(Birthday AS DATE)                                AS birth_date,
+    NULLIF(TRIM(Occupation), '')                          AS occupation_name,
+    NULLIF(TRIM(Company), '')                             AS company_name,
+    NULLIF(TRIM(City), '')                                AS city_name,
+    NULLIF(TRIM(State), '')                               AS state_code,
+    NULLIF(TRIM(StateFull), '')                           AS state_name,
+    NULLIF(TRIM(ZipCode), '')                             AS postal_code,
+    NULLIF(TRIM(Country), '')                             AS country_code,
+    NULLIF(TRIM(CountryFull), '')                         AS country_name,
+    NULLIF(TRIM(Continent), '')                           AS continent_name,
+    CAST(Latitude AS DOUBLE)                              AS latitude,
+    CAST(Longitude AS DOUBLE)                             AS longitude,
+    CAST(StartDT AS DATE)                                 AS customer_start_date,
+    CAST(EndDT AS DATE)                                   AS customer_end_date
+FROM lh_bronze.contoso.customer
+",customer_id,2,88063,1,sql/silver/retail/customer.sql
+silver,retail,product,retail,contoso,lh_bronze.contoso.product,spark_sql,,,"-- Silver retail.product: one row per Contoso retail product (category and subcategory arrive denormalized)
+-- key: product_id
+SELECT
+    CAST(ProductKey AS BIGINT)                            AS product_id,
+    NULLIF(TRIM(ProductCode), '')                         AS product_code,
+    NULLIF(TRIM(ProductName), '')                         AS product_name,
+    NULLIF(TRIM(Manufacturer), '')                        AS manufacturer_name,
+    NULLIF(TRIM(Brand), '')                               AS brand_name,
+    NULLIF(TRIM(Color), '')                               AS color_name,
+    CAST(Weight AS DECIMAL(18,4))                         AS weight_quantity,
+    NULLIF(TRIM(WeightUnit), '')                          AS weight_unit_code,
+    CAST(Cost AS DECIMAL(19,4))                           AS unit_cost_amount,
+    CAST(Price AS DECIMAL(19,4))                          AS unit_price_amount,
+    CAST(CategoryKey AS BIGINT)                           AS product_category_id,
+    NULLIF(TRIM(CategoryName), '')                        AS product_category_name,
+    CAST(SubCategoryKey AS BIGINT)                        AS product_subcategory_id,
+    NULLIF(TRIM(SubCategoryName), '')                     AS product_subcategory_name
+FROM lh_bronze.contoso.product
+",product_id,2,2517,1,sql/silver/retail/product.sql
+silver,retail,sales_order_line,retail,contoso,lh_bronze.contoso.sales,spark_sql,,,"-- Silver retail.sales_order_line: one row per order line of the Contoso retail business (Data.Sales; Orders/OrderRows
+-- carry the same lines split in two and stay in Bronze). Composite natural key kept as parts and as ""order|line"" (data-types 2.5)
+-- key: sales_order_line_id
+SELECT
+    CONCAT(CAST(OrderKey AS STRING), '|', CAST(LineNumber AS STRING)) AS sales_order_line_id,
+    CAST(OrderKey AS BIGINT)                              AS sales_order_id,
+    CAST(LineNumber AS INT)                               AS line_number,
+    CAST(OrderDate AS DATE)                               AS order_date,
+    CAST(DeliveryDate AS DATE)                            AS delivery_date,
+    CAST(CustomerKey AS BIGINT)                           AS customer_id,
+    CAST(StoreKey AS BIGINT)                              AS store_id,
+    CAST(ProductKey AS BIGINT)                            AS product_id,
+    CAST(Quantity AS INT)                                 AS sold_quantity,
+    CAST(UnitPrice AS DECIMAL(19,4))                      AS unit_price_amount,
+    CAST(NetPrice AS DECIMAL(19,4))                       AS net_price_amount,
+    CAST(UnitCost AS DECIMAL(19,4))                       AS unit_cost_amount,
+    NULLIF(TRIM(CurrencyCode), '')                        AS currency_code,
+    CAST(ExchangeRate AS DECIMAL(18,8))                   AS exchange_rate
+FROM lh_bronze.contoso.sales
+",sales_order_line_id,2,2098633,1,sql/silver/retail/sales-order-line.sql
+silver,retail,store,retail,contoso,lh_bronze.contoso.store,spark_sql,,,"-- Silver retail.store: one row per Contoso store (status is blank for open stores in the source)
+-- key: store_id
+SELECT
+    CAST(StoreKey AS BIGINT)                              AS store_id,
+    CAST(StoreCode AS STRING)                             AS store_code,
+    NULLIF(TRIM(Description), '')                         AS store_name,
+    CAST(GeoAreaKey AS BIGINT)                            AS geo_area_id,
+    NULLIF(TRIM(CountryCode), '')                         AS country_code,
+    NULLIF(TRIM(CountryName), '')                         AS country_name,
+    NULLIF(TRIM(State), '')                               AS state_name,
+    CAST(OpenDate AS DATE)                                AS open_date,
+    CAST(CloseDate AS DATE)                               AS close_date,
+    CAST(SquareMeters AS INT)                             AS square_meters_quantity,
+    COALESCE(NULLIF(TRIM(Status), ''), 'Open')            AS store_status_name,
+    CloseDate IS NULL                                     AS is_open
+FROM lh_bronze.contoso.store
+",store_id,2,74,1,sql/silver/retail/store.sql
+silver,shared,address,shared,adventureworks,lh_bronze.adventureworks.address,spark_sql,,,"-- Silver shared.address: one row per address, city-level fields and coordinates only (street lines stay in Bronze: data minimization).
+-- SpatialLocation arrives as WKT text ""POINT (longitude latitude)""; POINT (0 0) is a placeholder in the source, not a place: NULL here.
+-- key: address_id
+SELECT
+    CAST(AddressID AS BIGINT)                             AS address_id,
+    NULLIF(TRIM(City), '')                                AS city_name,
+    NULLIF(TRIM(PostalCode), '')                          AS postal_code,
+    CAST(StateProvinceID AS BIGINT)                       AS state_province_id,
+    CASE WHEN SpatialLocation = 'POINT (0 0)' THEN NULL
+         ELSE CAST(REGEXP_EXTRACT(SpatialLocation, 'POINT \\(([-0-9.]+) ([-0-9.]+)\\)', 2) AS DOUBLE) END AS latitude,
+    CASE WHEN SpatialLocation = 'POINT (0 0)' THEN NULL
+         ELSE CAST(REGEXP_EXTRACT(SpatialLocation, 'POINT \\(([-0-9.]+) ([-0-9.]+)\\)', 1) AS DOUBLE) END AS longitude,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.address
+",address_id,2,19614,1,sql/silver/shared/address.sql
+silver,shared,country_region,shared,adventureworks,lh_bronze.adventureworks.country_region,spark_sql,,,"-- Silver shared.country_region: one row per country or region (ISO 3166 alpha-2)
+-- key: country_region_code
+SELECT
+    NULLIF(TRIM(CountryRegionCode), '')                   AS country_region_code,
+    NULLIF(TRIM(Name), '')                                AS country_region_name,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.country_region
+",country_region_code,2,238,1,sql/silver/shared/country-region.sql
+silver,shared,currency,shared,adventureworks,lh_bronze.adventureworks.currency,spark_sql,,,"-- Silver shared.currency: one row per currency (ISO 4217)
+-- key: currency_code
+SELECT
+    NULLIF(TRIM(CurrencyCode), '')                        AS currency_code,
+    NULLIF(TRIM(Name), '')                                AS currency_name,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.currency
+",currency_code,2,105,1,sql/silver/shared/currency.sql
+silver,shared,person,shared,adventureworks,lh_bronze.adventureworks.person,spark_sql,,,"-- Silver shared.person: one row per person (customer, employee, sales person, vendor or store contact)
+-- Contact/demographics XML stays in Bronze: personal data not needed downstream (data minimization)
+-- key: person_id
+SELECT
+    CAST(BusinessEntityID AS BIGINT)                      AS person_id,
+    NULLIF(TRIM(PersonType), '')                          AS person_type_code,
+    CASE TRIM(PersonType) WHEN 'IN' THEN 'Individual customer' WHEN 'SC' THEN 'Store contact' WHEN 'SP' THEN 'Sales person'
+                          WHEN 'EM' THEN 'Employee' WHEN 'VC' THEN 'Vendor contact' WHEN 'GC' THEN 'General contact' END AS person_type_name,
+    NULLIF(TRIM(Title), '')                               AS title_name,
+    NULLIF(TRIM(FirstName), '')                           AS first_name,
+    NULLIF(TRIM(MiddleName), '')                          AS middle_name,
+    NULLIF(TRIM(LastName), '')                            AS last_name,
+    NULLIF(TRIM(Suffix), '')                              AS suffix_name,
+    CONCAT_WS(' ', NULLIF(TRIM(FirstName), ''), NULLIF(TRIM(LastName), '')) AS full_name,
+    CAST(EmailPromotion AS INT)                           AS email_promotion_code,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.person
+",person_id,2,19972,1,sql/silver/shared/person.sql
+silver,shared,state_province,shared,adventureworks,lh_bronze.adventureworks.state_province,spark_sql,,,"-- Silver shared.state_province: one row per state or province
+-- key: state_province_id
+SELECT
+    CAST(StateProvinceID AS BIGINT)                       AS state_province_id,
+    NULLIF(TRIM(StateProvinceCode), '')                   AS state_province_code,
+    NULLIF(TRIM(Name), '')                                AS state_province_name,
+    NULLIF(TRIM(CountryRegionCode), '')                   AS country_region_code,
+    CAST(TerritoryID AS BIGINT)                           AS territory_id,
+    CAST(ModifiedDate AS TIMESTAMP)                       AS source_modified_ts
+FROM lh_bronze.adventureworks.state_province
+",state_province_id,2,181,1,sql/silver/shared/state-province.sql
+gold,commercial,dim_customer,commercial,adventureworks,"lh_silver.commercial.customer,lh_silver.commercial.store,lh_silver.shared.person",spark_sql,,,"-- Gold commercial.dim_customer: one row per customer account (SCD 1); name from the person, or the store for resellers
+-- key: customer_key
+SELECT
+    ABS(XXHASH64('customer', c.customer_id))              AS customer_key,
+    c.customer_id,
+    c.customer_code,
+    COALESCE(s.store_name, p.full_name, 'Unknown')        AS customer_name,
+    c.customer_type_name,
+    s.store_name,
+    p.first_name,
+    p.last_name
+FROM lh_silver.commercial.customer c
+LEFT JOIN lh_silver.shared.person p ON p.person_id = c.person_id
+LEFT JOIN lh_silver.commercial.store s ON s.store_id = c.store_id
+UNION ALL
+SELECT -1, NULL, NULL, 'Unknown', 'Unknown', NULL, NULL, NULL
+",customer_key,3,40493,1,sql/gold/commercial/dim-customer.sql
+gold,commercial,dim_geography,commercial,adventureworks,"lh_silver.shared.address,lh_silver.shared.country_region,lh_silver.shared.state_province",spark_sql,,,"-- Gold commercial.dim_geography: one row per ship-to city (SCD 1), with the average of the valid coordinates of its addresses.
+-- Natural key ""country|state|city"" (data-types 2.5). Cities whose addresses all had placeholder coordinates keep NULL lat/long
+-- and are left off the map, never placed at 0,0. -1 = unknown.
+-- key: geography_key
+WITH city AS (
+    SELECT
+        cr.country_region_code,
+        cr.country_region_name,
+        sp.state_province_name,
+        a.city_name,
+        AVG(a.latitude)  AS latitude,
+        AVG(a.longitude) AS longitude
+    FROM lh_silver.shared.address a
+    JOIN lh_silver.shared.state_province sp ON sp.state_province_id = a.state_province_id
+    JOIN lh_silver.shared.country_region cr ON cr.country_region_code = sp.country_region_code
+    GROUP BY cr.country_region_code, cr.country_region_name, sp.state_province_name, a.city_name
+)
+SELECT
+    ABS(XXHASH64('geography', CONCAT_WS('|', country_region_code, state_province_name, city_name))) AS geography_key,
+    CONCAT_WS('|', country_region_code, state_province_name, city_name) AS geography_id,
+    city_name,
+    state_province_name,
+    country_region_name,
+    country_region_code,
+    CAST(latitude AS DOUBLE)  AS latitude,
+    CAST(longitude AS DOUBLE) AS longitude
+FROM city
+UNION ALL
+SELECT -1, NULL, 'Unknown', 'Unknown', 'Unknown', NULL, NULL, NULL
+",geography_key,3,20033,1,sql/gold/commercial/dim-geography.sql
+gold,commercial,dim_product,commercial,adventureworks,"lh_silver.production.product,lh_silver.production.product_category,lh_silver.production.product_subcategory",spark_sql,,,"-- Gold commercial.dim_product: one row per product (SCD 1), category hierarchy flattened (snowflake stays in Silver)
+-- key: product_key
+SELECT
+    ABS(XXHASH64('product', p.product_id))                AS product_key,
+    p.product_id,
+    p.product_code,
+    p.product_name,
+    COALESCE(c.product_category_name, 'No category')      AS product_category_name,
+    COALESCE(s.product_subcategory_name, 'No subcategory') AS product_subcategory_name,
+    COALESCE(p.product_line_name, 'No line')              AS product_line_name,
+    p.class_name,
+    p.style_name,
+    p.color_name,
+    p.size_code,
+    p.standard_cost_amount,
+    p.list_price_amount,
+    p.is_finished_good,
+    p.is_sellable,
+    p.sell_start_date,
+    p.sell_end_date
+FROM lh_silver.production.product p
+LEFT JOIN lh_silver.production.product_subcategory s ON s.product_subcategory_id = p.product_subcategory_id
+LEFT JOIN lh_silver.production.product_category c ON c.product_category_id = s.product_category_id
+UNION ALL
+SELECT -1, NULL, NULL, 'Unknown', 'Unknown', 'Unknown', 'Unknown', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
+",product_key,3,545,1,sql/gold/commercial/dim-product.sql
+gold,commercial,dim_promotion,commercial,adventureworks,lh_silver.commercial.special_offer,spark_sql,,,"-- Gold commercial.dim_promotion: one row per promotion (special offer), ""No Discount"" included as a real member (SCD 1)
+-- key: promotion_key
+SELECT
+    ABS(XXHASH64('promotion', special_offer_id))          AS promotion_key,
+    special_offer_id,
+    special_offer_desc                                    AS promotion_name,
+    offer_type_name                                       AS promotion_type_name,
+    offer_category_name                                   AS promotion_category_name,
+    discount_pct,
+    start_date,
+    end_date
+FROM lh_silver.commercial.special_offer
+UNION ALL
+SELECT -1, NULL, 'Unknown', 'Unknown', 'Unknown', NULL, NULL, NULL
+",promotion_key,3,16,1,sql/gold/commercial/dim-promotion.sql
+gold,commercial,dim_sales_person,commercial,adventureworks,"lh_silver.commercial.sales_person,lh_silver.commercial.sales_territory,lh_silver.shared.person",spark_sql,,,"-- Gold commercial.dim_sales_person: one row per sales representative (SCD 1)
+-- -1 = unknown, -2 = not applicable (online orders have no sales person)
+-- key: sales_person_key
+SELECT
+    ABS(XXHASH64('sales_person', sp.sales_person_id))     AS sales_person_key,
+    sp.sales_person_id,
+    COALESCE(p.full_name, 'Unknown')                      AS sales_person_name,
+    COALESCE(t.territory_name, 'No territory')            AS home_territory_name,
+    sp.sales_quota_amount,
+    sp.commission_pct
+FROM lh_silver.commercial.sales_person sp
+LEFT JOIN lh_silver.shared.person p ON p.person_id = sp.sales_person_id
+LEFT JOIN lh_silver.commercial.sales_territory t ON t.territory_id = sp.territory_id
+UNION ALL SELECT -1, NULL, 'Unknown', 'Unknown', NULL, NULL
+UNION ALL SELECT -2, NULL, 'Online (no sales person)', 'Not applicable', NULL, NULL
+",sales_person_key,3,19999,1,sql/gold/commercial/dim-sales-person.sql
+gold,commercial,dim_sales_territory,commercial,adventureworks,"lh_silver.commercial.sales_territory,lh_silver.shared.country_region",spark_sql,,,"-- Gold commercial.dim_sales_territory: one row per sales territory with its group and country (SCD 1)
+-- key: territory_key
+SELECT
+    ABS(XXHASH64('sales_territory', t.territory_id))      AS territory_key,
+    t.territory_id,
+    t.territory_name,
+    t.territory_group_name,
+    t.country_region_code,
+    COALESCE(c.country_region_name, 'Unknown')            AS country_region_name
+FROM lh_silver.commercial.sales_territory t
+LEFT JOIN lh_silver.shared.country_region c ON c.country_region_code = t.country_region_code
+UNION ALL
+SELECT -1, NULL, 'Unknown', 'Unknown', NULL, 'Unknown'
+",territory_key,3,248,1,sql/gold/commercial/dim-sales-territory.sql
+gold,commercial,fact_sales,commercial,adventureworks,"lh_gold.commercial.dim_customer,lh_gold.commercial.dim_geography,lh_gold.commercial.dim_product,lh_gold.commercial.dim_promotion,lh_gold.commercial.dim_sales_person,lh_gold.commercial.dim_sales_territory,lh_silver.commercial.sales_order,lh_silver.commercial.sales_order_line,lh_silver.shared.address,lh_silver.shared.state_province",spark_sql,,,"-- Gold commercial.fact_sales: grain = one sales order line (AdventureWorks)
+-- Additive: order_quantity, gross/discount/net/cost/margin amounts. Non-additive: unit_price_amount (recompute in DAX).
+-- Header-level freight and tax are another grain and stay out of this fact. cost = current standard cost x quantity.
+-- key: sales_order_line_id
+SELECT
+    l.sales_order_line_id,
+    o.sales_order_code,
+    COALESCE(CAST(DATE_FORMAT(o.order_date, 'yyyyMMdd') AS INT), -1) AS order_date_key,
+    COALESCE(CAST(DATE_FORMAT(o.due_date, 'yyyyMMdd') AS INT), -1)   AS due_date_key,
+    COALESCE(CAST(DATE_FORMAT(o.ship_date, 'yyyyMMdd') AS INT), -1)  AS ship_date_key,
+    COALESCE(c.customer_key, -1)                          AS customer_key,
+    COALESCE(p.product_key, -1)                           AS product_key,
+    CASE WHEN o.sales_person_id IS NULL THEN -2 ELSE COALESCE(sp.sales_person_key, -1) END AS sales_person_key,
+    COALESCE(t.territory_key, -1)                         AS territory_key,
+    COALESCE(pr.promotion_key, -1)                        AS promotion_key,
+    COALESCE(g.geography_key, -1)                         AS ship_to_geography_key,
+    o.is_online_order,
+    o.order_status_name,
+    l.order_quantity,
+    l.unit_price_amount,
+    CAST(l.unit_price_amount * l.order_quantity AS DECIMAL(19,4))                            AS gross_amount,
+    CAST(l.unit_price_amount * l.order_quantity * l.unit_price_discount_pct AS DECIMAL(19,4)) AS discount_amount,
+    l.line_amount                                                                            AS net_amount,
+    CAST(p.standard_cost_amount * l.order_quantity AS DECIMAL(19,4))                         AS cost_amount,
+    CAST(l.line_amount - p.standard_cost_amount * l.order_quantity AS DECIMAL(19,4))         AS margin_amount
+FROM lh_silver.commercial.sales_order_line l
+JOIN lh_silver.commercial.sales_order o ON o.sales_order_id = l.sales_order_id
+LEFT JOIN lh_gold.commercial.dim_customer c ON c.customer_id = o.customer_id
+LEFT JOIN lh_gold.commercial.dim_product p ON p.product_id = l.product_id
+LEFT JOIN lh_gold.commercial.dim_sales_person sp ON sp.sales_person_id = o.sales_person_id
+LEFT JOIN lh_gold.commercial.dim_sales_territory t ON t.territory_id = o.territory_id
+LEFT JOIN lh_gold.commercial.dim_promotion pr ON pr.special_offer_id = l.special_offer_id
+LEFT JOIN lh_silver.shared.address a ON a.address_id = o.ship_to_address_id
+LEFT JOIN lh_silver.shared.state_province s ON s.state_province_id = a.state_province_id
+LEFT JOIN lh_gold.commercial.dim_geography g ON g.geography_id = CONCAT_WS('|', s.country_region_code, s.state_province_name, a.city_name)
+",sales_order_line_id,4,253911,1,sql/gold/commercial/fact-sales.sql
+gold,procurement,dim_cost_center,procurement,,lh_silver.procurement.cost_center,spark_sql,,,"-- Gold procurement.dim_cost_center: one row per cost center (SCD 1, mastered in Dataverse)
+-- key: cost_center_key
+SELECT
+    ABS(XXHASH64('cost_center', cost_center_code))        AS cost_center_key,
+    cost_center_id,
+    cost_center_code,
+    cost_center_name,
+    spend_category,
+    owner_email
+FROM lh_silver.procurement.cost_center
+UNION ALL
+SELECT -1, NULL, 'Unknown', 'Unknown', NULL, NULL
+",cost_center_key,3,0,1,sql/gold/procurement/dim-cost-center.sql
+gold,procurement,dim_fiscal_year,procurement,adventureworks,"lh_silver.procurement.budget,lh_silver.procurement.purchase_order,lh_silver.procurement.purchase_request",spark_sql,,,"-- Gold procurement.dim_fiscal_year: one row per fiscal year that has a budget, a purchase order or a purchase request.
+-- Purchase orders use the demo replay (order year + 12, see fact_purchase_order_line). is_current_year follows today's date.
+-- key: fiscal_year
+WITH years AS (
+    SELECT fiscal_year FROM lh_silver.procurement.budget
+    UNION SELECT YEAR(order_date) + 12 FROM lh_silver.procurement.purchase_order
+    UNION SELECT COALESCE(fiscal_year, YEAR(requested_date)) FROM lh_silver.procurement.purchase_request
+)
+SELECT
+    fiscal_year,
+    CONCAT('FY', fiscal_year)                             AS fiscal_year_label,
+    fiscal_year = YEAR(CURRENT_DATE())                    AS is_current_year
+FROM years
+WHERE fiscal_year IS NOT NULL
+",fiscal_year,3,4012,1,sql/gold/procurement/dim-fiscal-year.sql
+gold,procurement,dim_vendor,procurement,adventureworks,lh_silver.procurement.vendor,spark_sql,,,"-- Gold procurement.dim_vendor: one row per vendor (SCD 1)
+-- key: vendor_key
+SELECT
+    ABS(XXHASH64('vendor', vendor_id))                    AS vendor_key,
+    vendor_id,
+    vendor_code,
+    vendor_name,
+    credit_rating_name,
+    is_preferred,
+    is_active
+FROM lh_silver.procurement.vendor
+UNION ALL
+SELECT -1, NULL, NULL, 'Unknown', 'Unknown', NULL, NULL
+",vendor_key,3,104,1,sql/gold/procurement/dim-vendor.sql
+gold,procurement,fact_budget,procurement,,"lh_gold.procurement.dim_cost_center,lh_silver.procurement.budget",spark_sql,,,"-- Gold procurement.fact_budget: grain = one cost center and fiscal year. Additive: budget_amount (USD).
+-- key: budget_id
+SELECT
+    b.budget_id,
+    COALESCE(cc.cost_center_key, -1)                      AS cost_center_key,
+    b.fiscal_year,
+    b.budget_amount
+FROM lh_silver.procurement.budget b
+LEFT JOIN lh_gold.procurement.dim_cost_center cc ON cc.cost_center_id = b.cost_center_id
+",budget_id,4,0,1,sql/gold/procurement/fact-budget.sql
+gold,procurement,fact_purchase_order_line,procurement,adventureworks,"lh_gold.commercial.dim_product,lh_gold.procurement.dim_cost_center,lh_gold.procurement.dim_vendor,lh_silver.procurement.purchase_order,lh_silver.procurement.purchase_order_line",spark_sql,,,"-- Gold procurement.fact_purchase_order_line: grain = one purchase order line (AdventureWorks), the actual spend of the budget.
+-- Additive: order_quantity, line_amount (actual spend, USD, before tax and freight). Rejected purchase orders are excluded.
+-- spend_category: product category of the line; products without a category are raw materials. It maps the line to the cost
+-- center whose spend category matches (Dataverse sbi_costcenter.sbi_spendcategory, Gold dim_cost_center).
+-- fiscal_year: demo replay of the 2011-2014 history as fiscal years 2023-2026 (order year + 12), so the purchase request app
+-- (live in 2026) checks budgets against a realistic year to date. order_date keeps the original source date.
+-- key: purchase_order_line_id
+WITH line AS (
+    SELECT
+        l.*,
+        o.vendor_id,
+        o.order_date,
+        o.order_status_name,
+        p.product_key,
+        CASE WHEN p.product_category_name IS NULL OR p.product_category_name IN ('Unknown', 'No category') THEN 'Raw materials'
+             ELSE p.product_category_name END             AS spend_category
+    FROM lh_silver.procurement.purchase_order_line l
+    JOIN lh_silver.procurement.purchase_order o ON o.purchase_order_id = l.purchase_order_id
+    LEFT JOIN lh_gold.commercial.dim_product p ON p.product_id = l.product_id
+    WHERE o.order_status_code <> 3
+)
+SELECT
+    s.purchase_order_line_id,
+    s.purchase_order_id,
+    COALESCE(v.vendor_key, -1)                            AS vendor_key,
+    COALESCE(s.product_key, -1)                           AS product_key,
+    COALESCE(cc.cost_center_key, -1)                      AS cost_center_key,
+    s.spend_category,
+    s.order_date,
+    YEAR(s.order_date) + 12                               AS fiscal_year,
+    MONTH(s.order_date)                                   AS fiscal_month,
+    s.order_status_name,
+    s.order_quantity,
+    s.unit_price_amount,
+    s.line_amount
+FROM line s
+LEFT JOIN lh_gold.procurement.dim_vendor v ON v.vendor_id = s.vendor_id
+LEFT JOIN lh_gold.procurement.dim_cost_center cc ON cc.spend_category = s.spend_category
+",purchase_order_line_id,4,13506,1,sql/gold/procurement/fact-purchase-order-line.sql
+gold,procurement,fact_purchase_request,procurement,,"lh_gold.procurement.dim_cost_center,lh_silver.procurement.purchase_request",spark_sql,,,"-- Gold procurement.fact_purchase_request: grain = one purchase request (Power App). Additive: request_amount (USD).
+-- Committed spend = requests pending approval or approved and not yet turned into purchase orders.
+-- key: purchase_request_id
+SELECT
+    r.purchase_request_id,
+    r.request_number,
+    r.request_title,
+    COALESCE(cc.cost_center_key, -1)                      AS cost_center_key,
+    COALESCE(r.fiscal_year, YEAR(r.requested_date))       AS fiscal_year,
+    r.requested_date,
+    r.decided_ts,
+    r.request_status_name,
+    r.approval_level_name,
+    r.budget_check_name,
+    r.vendor_name,
+    r.requested_by_name,
+    r.request_amount,
+    r.available_at_submission_amount,
+    r.request_status_name IN ('Pending approval', 'Approved') AS is_committed
+FROM lh_silver.procurement.purchase_request r
+LEFT JOIN lh_gold.procurement.dim_cost_center cc ON cc.cost_center_id = r.cost_center_id
+",purchase_request_id,4,0,1,sql/gold/procurement/fact-purchase-request.sql
+gold,retail,dim_customer,retail,contoso,lh_silver.retail.customer,spark_sql,,,"-- Gold retail.dim_customer: one row per Contoso retail customer (SCD 1), with geography and an age band at load date
+-- key: customer_key
+SELECT
+    ABS(XXHASH64('retail_customer', customer_id))         AS customer_key,
+    customer_id,
+    COALESCE(full_name, 'Unknown')                        AS customer_name,
+    gender_name,
+    birth_date,
+    CASE WHEN birth_date IS NULL THEN 'Unknown'
+         WHEN FLOOR(MONTHS_BETWEEN(CURRENT_DATE(), birth_date) / 12) < 25 THEN '18-24'
+         WHEN FLOOR(MONTHS_BETWEEN(CURRENT_DATE(), birth_date) / 12) < 35 THEN '25-34'
+         WHEN FLOOR(MONTHS_BETWEEN(CURRENT_DATE(), birth_date) / 12) < 45 THEN '35-44'
+         WHEN FLOOR(MONTHS_BETWEEN(CURRENT_DATE(), birth_date) / 12) < 55 THEN '45-54'
+         WHEN FLOOR(MONTHS_BETWEEN(CURRENT_DATE(), birth_date) / 12) < 65 THEN '55-64'
+         ELSE '65+' END                                   AS age_band_name,
+    occupation_name,
+    city_name,
+    state_name,
+    country_name,
+    continent_name
+FROM lh_silver.retail.customer
+UNION ALL
+SELECT -1, NULL, 'Unknown', NULL, NULL, 'Unknown', NULL, NULL, NULL, 'Unknown', 'Unknown'
+",customer_key,3,88063,1,sql/gold/retail/dim-customer.sql
+gold,retail,dim_product,retail,contoso,lh_silver.retail.product,spark_sql,,,"-- Gold retail.dim_product: one row per Contoso retail product (SCD 1)
+-- key: product_key
+SELECT
+    ABS(XXHASH64('retail_product', product_id))           AS product_key,
+    product_id,
+    product_code,
+    product_name,
+    product_category_name,
+    product_subcategory_name,
+    brand_name,
+    manufacturer_name,
+    color_name,
+    unit_cost_amount,
+    unit_price_amount
+FROM lh_silver.retail.product
+UNION ALL
+SELECT -1, NULL, NULL, 'Unknown', 'Unknown', 'Unknown', 'Unknown', 'Unknown', NULL, NULL, NULL
+",product_key,3,2517,1,sql/gold/retail/dim-product.sql
+gold,retail,dim_store,retail,contoso,lh_silver.retail.store,spark_sql,,,"-- Gold retail.dim_store: one row per Contoso store (SCD 1)
+-- key: store_key
+SELECT
+    ABS(XXHASH64('retail_store', store_id))               AS store_key,
+    store_id,
+    store_code,
+    store_name,
+    country_name,
+    state_name,
+    store_status_name,
+    is_open,
+    open_date,
+    close_date,
+    square_meters_quantity
+FROM lh_silver.retail.store
+UNION ALL
+SELECT -1, NULL, NULL, 'Unknown', 'Unknown', 'Unknown', 'Unknown', NULL, NULL, NULL, NULL
+",store_key,3,74,1,sql/gold/retail/dim-store.sql
+gold,retail,fact_sales,retail,contoso,"lh_gold.retail.dim_customer,lh_gold.retail.dim_product,lh_gold.retail.dim_store,lh_silver.retail.sales_order_line",spark_sql,,,"-- Gold retail.fact_sales: grain = one order line of the Contoso retail business
+-- Prices are in USD (reporting currency); exchange_rate converts USD to the order currency (currency_code), kept for local amounts.
+-- Additive: sold_quantity and every *_amount. Non-additive: unit prices and exchange_rate.
+-- key: sales_order_line_id
+SELECT
+    l.sales_order_line_id,
+    l.sales_order_id,
+    l.line_number,
+    COALESCE(CAST(DATE_FORMAT(l.order_date, 'yyyyMMdd') AS INT), -1)    AS order_date_key,
+    COALESCE(CAST(DATE_FORMAT(l.delivery_date, 'yyyyMMdd') AS INT), -1) AS delivery_date_key,
+    COALESCE(c.customer_key, -1)                          AS customer_key,
+    COALESCE(p.product_key, -1)                           AS product_key,
+    COALESCE(s.store_key, -1)                             AS store_key,
+    l.currency_code,
+    l.exchange_rate,
+    l.sold_quantity,
+    l.unit_price_amount,
+    l.net_price_amount,
+    CAST(l.unit_price_amount * l.sold_quantity AS DECIMAL(19,4))                         AS gross_amount,
+    CAST((l.unit_price_amount - l.net_price_amount) * l.sold_quantity AS DECIMAL(19,4))  AS discount_amount,
+    CAST(l.net_price_amount * l.sold_quantity AS DECIMAL(19,4))                          AS net_amount,
+    CAST(l.unit_cost_amount * l.sold_quantity AS DECIMAL(19,4))                          AS cost_amount,
+    CAST((l.net_price_amount - l.unit_cost_amount) * l.sold_quantity AS DECIMAL(19,4))   AS margin_amount,
+    CAST(l.net_price_amount * l.sold_quantity * l.exchange_rate AS DECIMAL(19,4))        AS net_local_amount
+FROM lh_silver.retail.sales_order_line l
+LEFT JOIN lh_gold.retail.dim_customer c ON c.customer_id = l.customer_id
+LEFT JOIN lh_gold.retail.dim_product p ON p.product_id = l.product_id
+LEFT JOIN lh_gold.retail.dim_store s ON s.store_id = l.store_id
+",sales_order_line_id,4,2189287,1,sql/gold/retail/fact-sales.sql
+gold,shared,dim_date,shared,"adventureworks,contoso","lh_silver.commercial.sales_order,lh_silver.retail.sales_order_line",spark_sql,,,"-- Gold shared.dim_date: conformed daily calendar for both businesses, from Jan 1 of the first order year to Dec 31 of next year
+-- date_key = yyyymmdd; -1 = unknown date. Business day = Monday to Friday (no holiday calendar in the sources)
+-- The unknown member sits on the day before the first date (never NULL): the date column stays unique, non-blank and
+-- contiguous, which the semantic model needs to mark it as a date table. Facts use it only when a date is missing.
+-- key: date_key
+WITH bounds AS (
+    SELECT MAKE_DATE(YEAR(MIN(order_date)), 1, 1) AS first_date,
+           MAKE_DATE(YEAR(CURRENT_DATE()) + 1, 12, 31) AS last_date
+    FROM (SELECT order_date FROM lh_silver.commercial.sales_order
+          UNION ALL SELECT order_date FROM lh_silver.retail.sales_order_line)
+),
+days AS (
+    SELECT EXPLODE(SEQUENCE(first_date, last_date, INTERVAL 1 DAY)) AS date FROM bounds
+)
+SELECT
+    CAST(DATE_FORMAT(date, 'yyyyMMdd') AS INT)            AS date_key,
+    date,
+    YEAR(date)                                            AS year_number,
+    QUARTER(date)                                         AS quarter_number,
+    CONCAT('Q', QUARTER(date))                            AS quarter_name,
+    CONCAT(YEAR(date), '-Q', QUARTER(date))               AS year_quarter_name,
+    MONTH(date)                                           AS month_number,
+    DATE_FORMAT(date, 'MMMM')                             AS month_name,
+    DATE_FORMAT(date, 'MMM')                              AS month_short_name,
+    DATE_FORMAT(date, 'yyyy-MM')                          AS year_month_name,
+    YEAR(date) * 100 + MONTH(date)                        AS year_month_number,
+    WEEKOFYEAR(date)                                      AS iso_week_number,
+    WEEKDAY(date) + 1                                     AS day_of_week_number,
+    DATE_FORMAT(date, 'EEEE')                             AS day_of_week_name,
+    DAY(date)                                             AS day_of_month_number,
+    WEEKDAY(date) >= 5                                    AS is_weekend,
+    WEEKDAY(date) < 5                                     AS is_business_day
+FROM days
+UNION ALL
+SELECT -1, DATE_SUB(first_date, 1), NULL, NULL, 'Unknown', 'Unknown', NULL, 'Unknown', 'Unknown', 'Unknown', NULL, NULL, NULL, 'Unknown', NULL, NULL, NULL
+FROM bounds
+",date_key,3,2130098,1,sql/gold/shared/dim-date.sql

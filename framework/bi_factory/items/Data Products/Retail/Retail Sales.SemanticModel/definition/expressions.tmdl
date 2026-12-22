@@ -1,0 +1,6 @@
+/// Direct Lake on OneLake: the Gold lakehouse of the portfolio workspace
+expression 'DirectLake - lh_gold' =
+		let
+			Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/00000000-0000-0000-0000-000000000013/00000000-0000-0000-0000-000000000007", [HierarchicalNavigation = true])
+		in
+			Source

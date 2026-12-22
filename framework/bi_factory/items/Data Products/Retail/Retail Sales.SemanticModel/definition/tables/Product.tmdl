@@ -1,0 +1,57 @@
+/// Retail product with brand and category. -1 = unknown.
+table 'Product'
+
+	column 'product_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column 'Product Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column 'Product'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column 'Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+	column 'Subcategory'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_subcategory_name
+
+	column 'Brand'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand_name
+
+	column 'Manufacturer'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: manufacturer_name
+
+	column 'Color'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: color_name
+
+	column 'List Price'
+		dataType: decimal
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: unit_price_amount
+
+	partition 'Product' = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: retail
+			expressionSource: 'DirectLake - lh_gold'

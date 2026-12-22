@@ -1,0 +1,14 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Net sales by product category, largest first, with margin in the tooltip",
+  "mark": { "type": "bar", "cornerRadiusEnd": 4 },
+  "encoding": {
+    "y": { "field": "Category", "type": "nominal", "title": null, "sort": "-x" },
+    "x": { "field": "NetSales", "type": "quantitative", "title": "Net sales", "axis": { "format": "$~s" } },
+    "tooltip": [
+      { "field": "Category", "type": "nominal" },
+      { "field": "NetSales", "type": "quantitative", "title": "Net sales", "format": "$,.0f" },
+      { "field": "MarginPct", "type": "quantitative", "title": "Margin", "format": ".1%" }
+    ]
+  }
+}

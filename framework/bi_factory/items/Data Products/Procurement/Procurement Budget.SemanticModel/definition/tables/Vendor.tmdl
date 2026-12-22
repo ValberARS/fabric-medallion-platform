@@ -1,0 +1,36 @@
+/// Supplier of the purchase orders. -1 = unknown.
+table 'Vendor'
+
+	column 'vendor_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+	column 'Vendor Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_code
+
+	column 'Vendor'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+	column 'Credit Rating'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: credit_rating_name
+
+	column 'Is Preferred'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_preferred
+
+	partition 'Vendor' = entity
+		mode: directLake
+		source
+			entityName: dim_vendor
+			schemaName: procurement
+			expressionSource: 'DirectLake - lh_gold'

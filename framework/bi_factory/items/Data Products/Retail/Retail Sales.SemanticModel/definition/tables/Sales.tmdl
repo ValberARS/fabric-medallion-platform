@@ -1,0 +1,316 @@
+/// One row per retail order line. Measures live in this table, grouped by display folder.
+table 'Sales'
+
+	/// Net price times quantity, in USD (reporting currency). Default measure for sales or revenue questions.
+	measure 'Net Sales' = SUM ( Sales[Net Amount] )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Base
+
+	/// List unit price times quantity before discounts, in USD.
+	measure 'Gross Sales' = SUM ( Sales[Gross Amount] )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Base
+
+	/// Difference between list and net price times quantity, in USD.
+	measure 'Discount' = SUM ( Sales[Discount Amount] )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Base
+
+	/// Unit cost times quantity, in USD.
+	measure 'Cost' = SUM ( Sales[Cost Amount] )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Base
+
+	/// Net Sales minus Cost, in USD.
+	measure 'Margin' = SUM ( Sales[Margin Amount] )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 01 Base
+
+	/// Units sold.
+	measure 'Quantity' = SUM ( Sales[Quantity Sold] )
+		formatString: #,0
+		displayFolder: 01 Base
+
+	/// Number of distinct orders.
+	measure 'Orders' = DISTINCTCOUNT ( Sales[Order Number] )
+		formatString: #,0
+		displayFolder: 01 Base
+
+	/// Number of distinct customers who ordered in the period.
+	measure 'Customers' = DISTINCTCOUNT ( Sales[customer_key] )
+		formatString: #,0
+		displayFolder: 01 Base
+
+	/// Net Sales per order, in USD.
+	measure 'Average Order Value' = DIVIDE ( [Net Sales], [Orders] )
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		displayFolder: 01 Base
+
+	/// Net Sales in the order currency. Shown only when one currency is in context: amounts in different currencies are not added.
+	measure 'Net Sales Local Currency' = IF ( HASONEVALUE ( Sales[Currency] ), SUM ( Sales[Net Local Amount] ) )
+		formatString: #,0
+		displayFolder: 01 Base
+
+	/// Net Sales in the same period of the previous year, like for like: previous-year dates stop one year before the last sale, so a partial current year is compared with the same months only.
+	measure 'Net Sales PY' = 
+			VAR LastKey = CALCULATE ( MAX ( Sales[order_date_key] ), REMOVEFILTERS () )
+			VAR LastSale = DATE ( INT ( LastKey / 10000 ), MOD ( INT ( LastKey / 100 ), 100 ), MOD ( LastKey, 100 ) )
+			RETURN
+			    CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Date] <= EDATE ( LastSale, -12 ) )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 02 Time
+
+	/// Net Sales accumulated from January 1 to the last date in context.
+	measure 'Net Sales YTD' = CALCULATE ( [Net Sales], DATESYTD ( 'Date'[Date] ) )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 02 Time
+
+	/// Absolute change of Net Sales against the previous year. Blank when either year has no value.
+	measure 'Net Sales Δ PY' = 
+			VAR CurrentValue = [Net Sales]
+			VAR PreviousValue = [Net Sales PY]
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ), CurrentValue - PreviousValue )
+		formatString: "$"#,0;-"$"#,0;"$"0
+		displayFolder: 02 Time
+
+	/// Percent change of Net Sales against the previous year. Blank when the previous year has no value.
+	measure 'Net Sales Δ% PY' = DIVIDE ( [Net Sales Δ PY], [Net Sales PY] )
+		formatString: +#,0.0%;-#,0.0%;#,0.0%
+		displayFolder: 02 Time
+
+	/// Orders in the same period of the previous year, like for like: previous-year dates stop one year before the last sale, so a partial current year is compared with the same months only.
+	measure 'Orders PY' = 
+			VAR LastKey = CALCULATE ( MAX ( Sales[order_date_key] ), REMOVEFILTERS () )
+			VAR LastSale = DATE ( INT ( LastKey / 10000 ), MOD ( INT ( LastKey / 100 ), 100 ), MOD ( LastKey, 100 ) )
+			RETURN
+			    CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Date] <= EDATE ( LastSale, -12 ) )
+		formatString: #,0
+		displayFolder: 02 Time
+
+	/// Orders accumulated from January 1 to the last date in context.
+	measure 'Orders YTD' = CALCULATE ( [Orders], DATESYTD ( 'Date'[Date] ) )
+		formatString: #,0
+		displayFolder: 02 Time
+
+	/// Absolute change of Orders against the previous year. Blank when either year has no value.
+	measure 'Orders Δ PY' = 
+			VAR CurrentValue = [Orders]
+			VAR PreviousValue = [Orders PY]
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ), CurrentValue - PreviousValue )
+		formatString: #,0
+		displayFolder: 02 Time
+
+	/// Percent change of Orders against the previous year. Blank when the previous year has no value.
+	measure 'Orders Δ% PY' = DIVIDE ( [Orders Δ PY], [Orders PY] )
+		formatString: +#,0.0%;-#,0.0%;#,0.0%
+		displayFolder: 02 Time
+
+	/// Margin as a share of Net Sales.
+	measure '% Margin' = DIVIDE ( [Margin], [Net Sales] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: 04 Percentages
+
+	/// Discount as a share of Gross Sales.
+	measure '% Discount' = DIVIDE ( [Discount], [Gross Sales] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: 04 Percentages
+
+	/// UX: colour of the Net Sales variance to PY (green growth, red decline, grey without PY). Used in labels, bars and cards.
+	measure 'UX Color Net Sales Δ PY' = 
+			VAR Delta = [Net Sales Δ PY]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Delta ), "#605E5C", Delta >= 0, "#2E7D32", "#C62828" )
+		formatString: @
+		displayFolder: zz UX
+
+	/// UX: colour of the Orders variance to PY (green growth, red decline, grey without PY). Used in labels, bars and cards.
+	measure 'UX Color Orders Δ PY' = 
+			VAR Delta = [Orders Δ PY]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Delta ), "#605E5C", Delta >= 0, "#2E7D32", "#C62828" )
+		formatString: @
+		displayFolder: zz UX
+
+	/// UX: Net Sales percent change to PY with an arrow (▲ 4.2% / ▼ 2.1%); blank without PY. Used in the KPI card and chart labels.
+	measure 'UX Label Net Sales Δ% PY' = 
+			VAR Delta = [Net Sales Δ% PY]
+			RETURN
+			    IF ( NOT ISBLANK ( Delta ), IF ( Delta >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Delta ), "0.0%", "en-US" ) )
+		formatString: @
+		displayFolder: zz UX
+
+	/// UX: Orders percent change to PY with an arrow (▲ 4.2% / ▼ 2.1%); blank without PY. Used in the KPI card and chart labels.
+	measure 'UX Label Orders Δ% PY' = 
+			VAR Delta = [Orders Δ% PY]
+			RETURN
+			    IF ( NOT ISBLANK ( Delta ), IF ( Delta >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Delta ), "0.0%", "en-US" ) )
+		formatString: @
+		displayFolder: zz UX
+
+	/// UX: first and last month with sales in the selection (e.g. Jan 2013 – Dec 2013). Used on the cover and in page titles.
+	measure 'UX Period' = 
+			VAR FirstSale = CALCULATE ( MIN ( 'Date'[Date] ), Sales )
+			VAR LastSale = CALCULATE ( MAX ( 'Date'[Date] ), Sales )
+			RETURN
+			    IF ( ISBLANK ( FirstSale ), "No sales in the selection", FORMAT ( FirstSale, "mmm yyyy", "en-US" ) & " – " & FORMAT ( LastSale, "mmm yyyy", "en-US" ) )
+		formatString: @
+		displayFolder: zz UX
+
+	/// UX: dynamic headline of the Overview page (sales, change to PY, where sales come from).
+	measure 'UX Message Overview' = 
+			VAR TopContinent = MAXX ( TOPN ( 1, VALUES ( Customer[Continent] ), [Net Sales] ), Customer[Continent] )
+			VAR TopCategory = MAXX ( TOPN ( 1, VALUES ( Product[Category] ), [Net Sales] ), Product[Category] )
+			RETURN
+			    "Net sales " & FORMAT ( [Net Sales] / 1e6, "$#,0.0", "en-US" ) & "M" & IF ( NOT ISBLANK ( [Net Sales Δ% PY] ), ", " & [UX Label Net Sales Δ% PY] & " vs the same months last year" )
+			        & ". " & TopContinent & " brings " & FORMAT ( DIVIDE ( CALCULATE ( [Net Sales], Customer[Continent] = TopContinent ), [Net Sales] ), "0%", "en-US" ) & "; "
+			        & TopCategory & " lead with " & FORMAT ( DIVIDE ( CALCULATE ( [Net Sales], Product[Category] = TopCategory ), [Net Sales] ), "0%", "en-US" ) & " at a "
+			        & FORMAT ( [% Margin], "0.0%", "en-US" ) & " margin."
+		formatString: @
+		displayFolder: zz UX
+
+	/// UX: dynamic headline of the Stores page.
+	measure 'UX Message Stores' = 
+			VAR TopStore = MAXX ( TOPN ( 1, VALUES ( Store[Store] ), [Net Sales] ), Store[Store] )
+			VAR TopAge = MAXX ( TOPN ( 1, VALUES ( Customer[Age Band] ), [Net Sales] ), Customer[Age Band] )
+			VAR TopBrand = MAXX ( TOPN ( 1, VALUES ( Product[Brand] ), [Net Sales] ), Product[Brand] )
+			RETURN
+			    TopStore & " is the top store with " & FORMAT ( DIVIDE ( CALCULATE ( [Net Sales], Store[Store] = TopStore ), [Net Sales] ), "0%", "en-US" ) & " of net sales. Customers aged " & TopAge
+			        & " buy the most and " & TopBrand & " is the leading brand (" & FORMAT ( DIVIDE ( CALCULATE ( [Net Sales], Product[Brand] = TopBrand ), [Net Sales] ), "0%", "en-US" ) & ")."
+		formatString: @
+		displayFolder: zz UX
+
+	column 'sales_order_line_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: sales_order_line_id
+
+	column 'Order Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sales_order_id
+
+	column 'Line Number'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: line_number
+
+	column 'order_date_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column 'delivery_date_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: delivery_date_key
+
+	column 'customer_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'product_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column 'store_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: store_key
+
+	column 'Currency'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currency_code
+
+	column 'Exchange Rate'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: exchange_rate
+
+	column 'Quantity Sold'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: sold_quantity
+
+	column 'Unit Price'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: unit_price_amount
+
+	column 'Net Price'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: net_price_amount
+
+	column 'Gross Amount'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: gross_amount
+
+	column 'Discount Amount'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+	column 'Net Amount'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: net_amount
+
+	column 'Cost Amount'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: cost_amount
+
+	column 'Margin Amount'
+		dataType: decimal
+		isHidden
+		formatString: "$"#,0.00;-"$"#,0.00;"$"0.00
+		summarizeBy: none
+		sourceColumn: margin_amount
+
+	column 'Net Local Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: net_local_amount
+
+	partition 'Sales' = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: retail
+			expressionSource: 'DirectLake - lh_gold'

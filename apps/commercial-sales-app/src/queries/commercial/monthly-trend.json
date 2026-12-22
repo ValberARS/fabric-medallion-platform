@@ -1,0 +1,31 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Net sales by month, actual vs previous year (same months, like for like)",
+  "transform": [
+    { "fold": ["NetSales", "NetSalesPY"], "as": ["SeriesKey", "Value"] },
+    { "calculate": "datum.SeriesKey === 'NetSales' ? 'Actual' : 'Previous year'", "as": "Series" }
+  ],
+  "mark": { "type": "line", "point": true, "strokeWidth": 2.5 },
+  "encoding": {
+    "x": {
+      "field": "YearMonth",
+      "type": "ordinal",
+      "sort": { "field": "YearMonthNumber", "op": "min", "order": "ascending" },
+      "title": null,
+      "axis": { "labelAngle": -45 }
+    },
+    "y": { "field": "Value", "type": "quantitative", "title": "Net sales", "axis": { "format": "$~s" } },
+    "color": { "field": "Series", "type": "nominal", "title": null, "sort": ["Actual", "Previous year"] },
+    "strokeDash": {
+      "field": "Series",
+      "type": "nominal",
+      "legend": null,
+      "scale": { "domain": ["Actual", "Previous year"], "range": [[1, 0], [6, 4]] }
+    },
+    "tooltip": [
+      { "field": "YearMonth", "type": "ordinal", "title": "Month" },
+      { "field": "Series", "type": "nominal" },
+      { "field": "Value", "type": "quantitative", "title": "Net sales", "format": "$,.0f" }
+    ]
+  }
+}

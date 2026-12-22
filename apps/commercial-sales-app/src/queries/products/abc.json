@@ -1,0 +1,43 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "ABC / Pareto curve: products ranked by net sales (bars coloured by class) and cumulative share of net sales (line)",
+  "encoding": {
+    "x": {
+      "field": "Rank", "type": "quantitative", "title": "Products ranked by net sales",
+      "scale": { "zero": false, "nice": false, "domainMin": 0.5 },
+      "axis": { "tickMinStep": 1 }
+    }
+  },
+  "layer": [
+    {
+      "transform": [{ "filter": "isValid(datum.NetSales)" }],
+      "mark": { "type": "bar" },
+      "encoding": {
+        "y": { "field": "NetSales", "type": "quantitative", "axis": { "format": "$~s", "title": "Net sales" } },
+        "color": {
+          "field": "Class", "type": "nominal", "title": "Class",
+          "scale": { "domain": ["A", "B", "C"], "range": ["#1f4e79", "#6f9ccb", "#c4d3e3"] }
+        },
+        "tooltip": [
+          { "field": "Rank", "type": "quantitative" },
+          { "field": "Product", "type": "nominal" },
+          { "field": "Category", "type": "nominal" },
+          { "field": "NetSales", "type": "quantitative", "title": "Net sales", "format": "$,.0f" },
+          { "field": "Share", "type": "quantitative", "format": ".2%" },
+          { "field": "CumulativeShare", "type": "quantitative", "title": "Cumulative share", "format": ".1%" },
+          { "field": "Class", "type": "nominal" }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "line", "strokeWidth": 2.5, "color": "#c06c00" },
+      "encoding": {
+        "y": {
+          "field": "CumulativeShare", "type": "quantitative",
+          "scale": { "domain": [0, 1] }, "axis": { "format": ".0%", "orient": "right", "title": "Cumulative share" }
+        }
+      }
+    }
+  ],
+  "resolve": { "scale": { "y": "independent" } }
+}

@@ -1,0 +1,13 @@
+// Sales mix: each category's share of net sales within the selection, this year and in the same months of the previous year.
+DEFINE
+    MEASURE Sales[Share Current] = DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], ALLSELECTED ( 'Product' ) ) )
+    MEASURE Sales[Share Previous] = IF ( HASONEVALUE ( 'Date'[Year] ), DIVIDE ( [Net Sales PY], CALCULATE ( [Net Sales PY], ALLSELECTED ( 'Product' ) ) ) )
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Product'[Category],
+    /*__FILTER_ARGUMENTS__*/"Share", [Share Current],
+    "Share PY", [Share Previous],
+    "Net Sales", [Net Sales],
+    "Margin Pct", [% Margin]
+)
+ORDER BY [Net Sales] DESC

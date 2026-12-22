@@ -1,0 +1,21 @@
+mcs.metadata:
+  componentName: Email sales summary
+kind: TaskDialog
+confirmation:
+  activity: I'm about to send this sales summary from your mailbox. Send it?
+  mode: Strict
+
+modelDisplayName: Email sales summary
+modelDescription: Emails a sales summary from the user's own mailbox. Use only when the user explicitly asks to send numbers by email, to the address the user gives. The body contains only figures already returned by Get sales KPIs or Get sales breakdown in this conversation, with the period and filters used.
+outputs:
+  - propertyName: Response
+
+action:
+  kind: InvokeConnectorTaskAction
+  connectionReference: sbi_salesInsights.shared_office365.1f980ad6f53f43d9b72bf9d834082887
+  connectionProperties:
+    mode: Invoker
+
+  operationId: SendEmailV2
+
+outputMode: All

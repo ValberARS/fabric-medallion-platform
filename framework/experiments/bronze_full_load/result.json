@@ -1,0 +1,752 @@
+[
+  {
+    "load_id": "bronze.contoso.order_rows",
+    "status": "succeeded",
+    "source_rows": 2098633,
+    "bronze_rows": 2098633,
+    "source_columns": 7,
+    "bronze_columns": 7,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.contoso.sales",
+    "status": "succeeded",
+    "source_rows": 2098633,
+    "bronze_rows": 2098633,
+    "source_columns": 13,
+    "bronze_columns": 13,
+    "match": true,
+    "seconds": 47
+  },
+  {
+    "load_id": "bronze.contoso.orders",
+    "status": "succeeded",
+    "source_rows": 875901,
+    "bronze_rows": 875901,
+    "source_columns": 6,
+    "bronze_columns": 6,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.sales_order_detail",
+    "status": "succeeded",
+    "source_rows": 121317,
+    "bronze_rows": 121317,
+    "source_columns": 11,
+    "bronze_columns": 11,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.transaction_history",
+    "status": "succeeded",
+    "source_rows": 113443,
+    "bronze_rows": 113443,
+    "source_columns": 9,
+    "bronze_columns": 9,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.contoso.currency_exchange",
+    "status": "succeeded",
+    "source_rows": 91325,
+    "bronze_rows": 91325,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.transaction_history_archive",
+    "status": "succeeded",
+    "source_rows": 89253,
+    "bronze_rows": 89253,
+    "source_columns": 9,
+    "bronze_columns": 9,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.contoso.customer",
+    "status": "succeeded",
+    "source_rows": 88063,
+    "bronze_rows": 88063,
+    "source_columns": 24,
+    "bronze_columns": 24,
+    "match": true,
+    "seconds": 57
+  },
+  {
+    "load_id": "bronze.adventureworks.work_order",
+    "status": "succeeded",
+    "source_rows": 72591,
+    "bronze_rows": 72591,
+    "source_columns": 10,
+    "bronze_columns": 10,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.work_order_routing",
+    "status": "succeeded",
+    "source_rows": 67131,
+    "bronze_rows": 67131,
+    "source_columns": 12,
+    "bronze_columns": 12,
+    "match": true,
+    "seconds": 47
+  },
+  {
+    "load_id": "bronze.adventureworks.sales_order_header",
+    "status": "succeeded",
+    "source_rows": 31465,
+    "bronze_rows": 31465,
+    "source_columns": 26,
+    "bronze_columns": 26,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.sales_order_header_sales_reason",
+    "status": "succeeded",
+    "source_rows": 27647,
+    "bronze_rows": 27647,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.business_entity",
+    "status": "succeeded",
+    "source_rows": 20777,
+    "bronze_rows": 20777,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.email_address",
+    "status": "succeeded",
+    "source_rows": 19972,
+    "bronze_rows": 19972,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.person",
+    "status": "succeeded",
+    "source_rows": 19972,
+    "bronze_rows": 19972,
+    "source_columns": 13,
+    "bronze_columns": 13,
+    "match": true,
+    "seconds": 49
+  },
+  {
+    "load_id": "bronze.adventureworks.person_phone",
+    "status": "succeeded",
+    "source_rows": 19972,
+    "bronze_rows": 19972,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.customer",
+    "status": "succeeded",
+    "source_rows": 19820,
+    "bronze_rows": 19820,
+    "source_columns": 7,
+    "bronze_columns": 7,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.address",
+    "status": "succeeded",
+    "source_rows": 19614,
+    "bronze_rows": 19614,
+    "source_columns": 9,
+    "bronze_columns": 9,
+    "match": true,
+    "seconds": 34
+  },
+  {
+    "load_id": "bronze.adventureworks.business_entity_address",
+    "status": "succeeded",
+    "source_rows": 19614,
+    "bronze_rows": 19614,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.credit_card",
+    "status": "succeeded",
+    "source_rows": 19118,
+    "bronze_rows": 19118,
+    "source_columns": 6,
+    "bronze_columns": 6,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.person_credit_card",
+    "status": "succeeded",
+    "source_rows": 19118,
+    "bronze_rows": 19118,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.currency_rate",
+    "status": "succeeded",
+    "source_rows": 13532,
+    "bronze_rows": 13532,
+    "source_columns": 7,
+    "bronze_columns": 7,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.purchase_order_detail",
+    "status": "succeeded",
+    "source_rows": 8845,
+    "bronze_rows": 8845,
+    "source_columns": 11,
+    "bronze_columns": 11,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.purchase_order_header",
+    "status": "succeeded",
+    "source_rows": 4012,
+    "bronze_rows": 4012,
+    "source_columns": 13,
+    "bronze_columns": 13,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.contoso.date",
+    "status": "succeeded",
+    "source_rows": 3653,
+    "bronze_rows": 3653,
+    "source_columns": 17,
+    "bronze_columns": 17,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.bill_of_materials",
+    "status": "succeeded",
+    "source_rows": 2679,
+    "bronze_rows": 2679,
+    "source_columns": 9,
+    "bronze_columns": 9,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.contoso.product",
+    "status": "succeeded",
+    "source_rows": 2517,
+    "bronze_rows": 2517,
+    "source_columns": 14,
+    "bronze_columns": 14,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.product_inventory",
+    "status": "succeeded",
+    "source_rows": 1069,
+    "bronze_rows": 1069,
+    "source_columns": 7,
+    "bronze_columns": 7,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.business_entity_contact",
+    "status": "succeeded",
+    "source_rows": 909,
+    "bronze_rows": 909,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.product_description",
+    "status": "succeeded",
+    "source_rows": 762,
+    "bronze_rows": 762,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.product_model_product_description_culture",
+    "status": "succeeded",
+    "source_rows": 762,
+    "bronze_rows": 762,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.store",
+    "status": "succeeded",
+    "source_rows": 701,
+    "bronze_rows": 701,
+    "source_columns": 6,
+    "bronze_columns": 6,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.special_offer_product",
+    "status": "succeeded",
+    "source_rows": 538,
+    "bronze_rows": 538,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.product",
+    "status": "succeeded",
+    "source_rows": 504,
+    "bronze_rows": 504,
+    "source_columns": 25,
+    "bronze_columns": 25,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.product_product_photo",
+    "status": "succeeded",
+    "source_rows": 504,
+    "bronze_rows": 504,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.product_vendor",
+    "status": "succeeded",
+    "source_rows": 460,
+    "bronze_rows": 460,
+    "source_columns": 11,
+    "bronze_columns": 11,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.product_cost_history",
+    "status": "succeeded",
+    "source_rows": 395,
+    "bronze_rows": 395,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.product_list_price_history",
+    "status": "succeeded",
+    "source_rows": 395,
+    "bronze_rows": 395,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.employee_pay_history",
+    "status": "succeeded",
+    "source_rows": 316,
+    "bronze_rows": 316,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.employee_department_history",
+    "status": "succeeded",
+    "source_rows": 296,
+    "bronze_rows": 296,
+    "source_columns": 6,
+    "bronze_columns": 6,
+    "match": true,
+    "seconds": 51
+  },
+  {
+    "load_id": "bronze.adventureworks.employee",
+    "status": "succeeded",
+    "source_rows": 290,
+    "bronze_rows": 290,
+    "source_columns": 16,
+    "bronze_columns": 16,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.country_region",
+    "status": "succeeded",
+    "source_rows": 238,
+    "bronze_rows": 238,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.state_province",
+    "status": "succeeded",
+    "source_rows": 181,
+    "bronze_rows": 181,
+    "source_columns": 8,
+    "bronze_columns": 8,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.sales_person_quota_history",
+    "status": "succeeded",
+    "source_rows": 163,
+    "bronze_rows": 163,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.product_model",
+    "status": "succeeded",
+    "source_rows": 128,
+    "bronze_rows": 128,
+    "source_columns": 6,
+    "bronze_columns": 6,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.country_region_currency",
+    "status": "succeeded",
+    "source_rows": 109,
+    "bronze_rows": 109,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.currency",
+    "status": "succeeded",
+    "source_rows": 105,
+    "bronze_rows": 105,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.vendor",
+    "status": "succeeded",
+    "source_rows": 104,
+    "bronze_rows": 104,
+    "source_columns": 8,
+    "bronze_columns": 8,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.product_photo",
+    "status": "succeeded",
+    "source_rows": 101,
+    "bronze_rows": 101,
+    "source_columns": 6,
+    "bronze_columns": 6,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.contoso.store",
+    "status": "succeeded",
+    "source_rows": 74,
+    "bronze_rows": 74,
+    "source_columns": 11,
+    "bronze_columns": 11,
+    "match": true,
+    "seconds": 50
+  },
+  {
+    "load_id": "bronze.adventureworks.unit_measure",
+    "status": "succeeded",
+    "source_rows": 38,
+    "bronze_rows": 38,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.product_subcategory",
+    "status": "succeeded",
+    "source_rows": 37,
+    "bronze_rows": 37,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.product_document",
+    "status": "succeeded",
+    "source_rows": 32,
+    "bronze_rows": 32,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.sales_tax_rate",
+    "status": "succeeded",
+    "source_rows": 29,
+    "bronze_rows": 29,
+    "source_columns": 7,
+    "bronze_columns": 7,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.contact_type",
+    "status": "succeeded",
+    "source_rows": 20,
+    "bronze_rows": 20,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 47
+  },
+  {
+    "load_id": "bronze.adventureworks.sales_person",
+    "status": "succeeded",
+    "source_rows": 17,
+    "bronze_rows": 17,
+    "source_columns": 9,
+    "bronze_columns": 9,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.sales_territory_history",
+    "status": "succeeded",
+    "source_rows": 17,
+    "bronze_rows": 17,
+    "source_columns": 6,
+    "bronze_columns": 6,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.department",
+    "status": "succeeded",
+    "source_rows": 16,
+    "bronze_rows": 16,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.scrap_reason",
+    "status": "succeeded",
+    "source_rows": 16,
+    "bronze_rows": 16,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.special_offer",
+    "status": "succeeded",
+    "source_rows": 16,
+    "bronze_rows": 16,
+    "source_columns": 11,
+    "bronze_columns": 11,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.location",
+    "status": "succeeded",
+    "source_rows": 14,
+    "bronze_rows": 14,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.document",
+    "status": "succeeded",
+    "source_rows": 13,
+    "bronze_rows": 13,
+    "source_columns": 14,
+    "bronze_columns": 14,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.job_candidate",
+    "status": "succeeded",
+    "source_rows": 13,
+    "bronze_rows": 13,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.sales_reason",
+    "status": "succeeded",
+    "source_rows": 10,
+    "bronze_rows": 10,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.sales_territory",
+    "status": "succeeded",
+    "source_rows": 10,
+    "bronze_rows": 10,
+    "source_columns": 10,
+    "bronze_columns": 10,
+    "match": true,
+    "seconds": 34
+  },
+  {
+    "load_id": "bronze.adventureworks.culture",
+    "status": "succeeded",
+    "source_rows": 8,
+    "bronze_rows": 8,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 49
+  },
+  {
+    "load_id": "bronze.adventureworks.product_model_illustration",
+    "status": "succeeded",
+    "source_rows": 7,
+    "bronze_rows": 7,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.address_type",
+    "status": "succeeded",
+    "source_rows": 6,
+    "bronze_rows": 6,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 46
+  },
+  {
+    "load_id": "bronze.adventureworks.illustration",
+    "status": "succeeded",
+    "source_rows": 5,
+    "bronze_rows": 5,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.ship_method",
+    "status": "succeeded",
+    "source_rows": 5,
+    "bronze_rows": 5,
+    "source_columns": 6,
+    "bronze_columns": 6,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.product_category",
+    "status": "succeeded",
+    "source_rows": 4,
+    "bronze_rows": 4,
+    "source_columns": 4,
+    "bronze_columns": 4,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.product_review",
+    "status": "succeeded",
+    "source_rows": 4,
+    "bronze_rows": 4,
+    "source_columns": 8,
+    "bronze_columns": 8,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.phone_number_type",
+    "status": "succeeded",
+    "source_rows": 3,
+    "bronze_rows": 3,
+    "source_columns": 3,
+    "bronze_columns": 3,
+    "match": true,
+    "seconds": 32
+  },
+  {
+    "load_id": "bronze.adventureworks.shift",
+    "status": "succeeded",
+    "source_rows": 3,
+    "bronze_rows": 3,
+    "source_columns": 5,
+    "bronze_columns": 5,
+    "match": true,
+    "seconds": 31
+  },
+  {
+    "load_id": "bronze.adventureworks.shopping_cart_item",
+    "status": "succeeded",
+    "source_rows": 3,
+    "bronze_rows": 3,
+    "source_columns": 6,
+    "bronze_columns": 6,
+    "match": true,
+    "seconds": 32
+  }
+]

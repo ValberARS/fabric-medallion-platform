@@ -1,0 +1,47 @@
+/// Store (physical or online) with country and status. -1 = unknown.
+table 'Store'
+
+	column 'store_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: store_key
+
+	column 'Store Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_code
+
+	column 'Store'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_name
+
+	column 'Country'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country_name
+
+	column 'State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_name
+
+	column 'Store Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_status_name
+
+	column 'Square Meters'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: square_meters_quantity
+
+	partition 'Store' = entity
+		mode: directLake
+		source
+			entityName: dim_store
+			schemaName: retail
+			expressionSource: 'DirectLake - lh_gold'

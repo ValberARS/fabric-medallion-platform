@@ -1,0 +1,10 @@
+// Monthly positivation: customers who ordered in the month over the customer base at the end of the month.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Year Month Number],
+    'Date'[Year Month],
+    /*__FILTER_ARGUMENTS__*/"Positivation", [% Positivation],
+    "Customers", [Customers],
+    "New Customers", [New Customers]
+)
+ORDER BY 'Date'[Year Month Number]

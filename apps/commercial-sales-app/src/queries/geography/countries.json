@@ -1,0 +1,16 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Net sales by ship-to country, largest first",
+  "mark": { "type": "bar", "cornerRadiusEnd": 4 },
+  "encoding": {
+    "y": { "field": "Country", "type": "nominal", "title": null, "sort": "-x" },
+    "x": { "field": "NetSales", "type": "quantitative", "title": "Net sales", "axis": { "format": "$~s" } },
+    "tooltip": [
+      { "field": "Country", "type": "nominal" },
+      { "field": "NetSales", "type": "quantitative", "title": "Net sales", "format": "$,.0f" },
+      { "field": "DeltaPct", "type": "quantitative", "title": "vs previous year", "format": "+.1%" },
+      { "field": "Customers", "type": "quantitative", "format": "," },
+      { "field": "Positivation", "type": "quantitative", "format": ".1%" }
+    ]
+  }
+}

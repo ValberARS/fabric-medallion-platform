@@ -1,0 +1,11 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Geography'[City],
+    'Geography'[State],
+    'Geography'[Country],
+    'Geography'[Latitude],
+    'Geography'[Longitude],
+    /*__FILTER_ARGUMENTS__*/"Net Sales", [Net Sales],
+    "Customers", [Customers]
+)
+ORDER BY [Net Sales] DESC

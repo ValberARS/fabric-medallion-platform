@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Year Month Number],
+    'Date'[Year Month],
+    /*__FILTER_ARGUMENTS__*/"Net Sales", [Net Sales],
+    "Net Sales PY", [Net Sales PY]
+)
+ORDER BY 'Date'[Year Month Number]

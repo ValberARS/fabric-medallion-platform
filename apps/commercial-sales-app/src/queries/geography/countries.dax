@@ -1,0 +1,12 @@
+// Ship-to countries: net sales, change to the previous year (one year selected only), customers and positivation.
+DEFINE
+    MEASURE Sales[Delta One Year] = IF ( HASONEVALUE ( 'Date'[Year] ), [Net Sales Δ% PY] )
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Geography'[Country],
+    /*__FILTER_ARGUMENTS__*/"Net Sales", [Net Sales],
+    "Delta Pct", [Delta One Year],
+    "Customers", [Customers],
+    "Positivation", [% Positivation]
+)
+ORDER BY [Net Sales] DESC

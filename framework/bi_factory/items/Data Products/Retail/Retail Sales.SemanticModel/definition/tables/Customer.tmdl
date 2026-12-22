@@ -1,0 +1,56 @@
+/// Retail customer with geography and age band. -1 = unknown.
+table 'Customer'
+
+	column 'customer_key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column 'Customer'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column 'Gender'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gender_name
+
+	column 'Age Band'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_band_name
+
+	column 'Occupation'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: occupation_name
+
+	column 'City'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city_name
+
+	column 'State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_name
+
+	column 'Country'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country_name
+
+	column 'Continent'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: continent_name
+
+	partition 'Customer' = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: retail
+			expressionSource: 'DirectLake - lh_gold'

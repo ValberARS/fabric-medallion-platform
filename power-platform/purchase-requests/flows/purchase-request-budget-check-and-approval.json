@@ -1,0 +1,499 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    },
+    "$authentication": {
+      "defaultValue": {},
+      "type": "SecureObject"
+    },
+    "sbi_ApprovalLimitOwner (sbi_ApprovalLimitOwner)": {
+      "defaultValue": 0,
+      "type": "Float",
+      "metadata": {
+        "schemaName": "sbi_ApprovalLimitOwner"
+      }
+    },
+    "sbi_ApprovalLimitDirector (sbi_ApprovalLimitDirector)": {
+      "defaultValue": 0,
+      "type": "Float",
+      "metadata": {
+        "schemaName": "sbi_ApprovalLimitDirector"
+      }
+    },
+    "sbi_FinanceDirectorEmail (sbi_FinanceDirectorEmail)": {
+      "defaultValue": "",
+      "type": "String",
+      "metadata": {
+        "schemaName": "sbi_FinanceDirectorEmail"
+      }
+    },
+    "sbi_CfoEmail (sbi_CfoEmail)": {
+      "defaultValue": "",
+      "type": "String",
+      "metadata": {
+        "schemaName": "sbi_CfoEmail"
+      }
+    }
+  },
+  "triggers": {
+    "When_a_request_is_submitted": {
+      "type": "OpenApiConnectionWebhook",
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "operationId": "SubscribeWebhookTrigger",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        },
+        "parameters": {
+          "subscriptionRequest/message": 4,
+          "subscriptionRequest/entityname": "sbi_purchaserequest",
+          "subscriptionRequest/scope": 4,
+          "subscriptionRequest/filteringattributes": "sbi_status",
+          "subscriptionRequest/filterexpression": "sbi_status eq 612340002"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    }
+  },
+  "actions": {
+    "Fiscal_year": {
+      "type": "Compose",
+      "runAfter": {},
+      "inputs": "@int(formatDateTime(utcNow(), 'yyyy'))"
+    },
+    "Get_cost_center": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Fiscal_year": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "operationId": "GetItem",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        },
+        "parameters": {
+          "entityName": "sbi_costcenters",
+          "recordId": "@triggerOutputs()?['body/_sbi_costcenter_value']",
+          "$select": "sbi_name,sbi_code,sbi_owneremail"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    },
+    "Get_requester": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Fiscal_year": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "operationId": "GetItem",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        },
+        "parameters": {
+          "entityName": "systemusers",
+          "recordId": "@triggerOutputs()?['body/_createdby_value']",
+          "$select": "fullname,internalemailaddress"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    },
+    "List_budget": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Get_cost_center": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "operationId": "ListRecords",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        },
+        "parameters": {
+          "entityName": "sbi_budgets",
+          "$select": "sbi_amount",
+          "$filter": "_sbi_costcenter_value eq @{triggerOutputs()?['body/_sbi_costcenter_value']} and sbi_fiscalyear eq @{outputs('Fiscal_year')}"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    },
+    "List_committed": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Get_cost_center": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "operationId": "ListRecords",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        },
+        "parameters": {
+          "entityName": "sbi_purchaserequests",
+          "$select": "sbi_amount",
+          "$filter": "_sbi_costcenter_value eq @{triggerOutputs()?['body/_sbi_costcenter_value']} and sbi_fiscalyear eq @{outputs('Fiscal_year')} and (sbi_status eq 612340003 or sbi_status eq 612340004) and sbi_purchaserequestid ne @{triggerOutputs()?['body/sbi_purchaserequestid']}"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    },
+    "Committed": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "List_committed": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "Committed",
+            "type": "float",
+            "value": 0
+          }
+        ]
+      }
+    },
+    "Sum_committed": {
+      "type": "Foreach",
+      "foreach": "@body('List_committed')?['value']",
+      "runAfter": {
+        "Committed": [
+          "Succeeded"
+        ]
+      },
+      "actions": {
+        "Add_amount": {
+          "type": "IncrementVariable",
+          "runAfter": {},
+          "inputs": {
+            "name": "Committed",
+            "value": "@float(coalesce(items('Sum_committed')?['sbi_amount'], 0))"
+          }
+        }
+      },
+      "runtimeConfiguration": {
+        "concurrency": {
+          "repetitions": 1
+        }
+      }
+    },
+    "Actual_query": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Get_cost_center": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_powerbi",
+          "operationId": "ExecuteDatasetQuery",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi"
+        },
+        "parameters": {
+          "groupid": "00000000-0000-0000-0000-000000000013",
+          "datasetid": "00000000-0000-0000-0000-000000000012",
+          "specification": {
+            "query": "EVALUATE ROW ( \"Actual\", CALCULATE ( [Actual Spend], 'Cost Center'[Cost Center Code] = \"@{replace(body('Get_cost_center')?['sbi_code'], '\"', '\"\"')}\", 'Fiscal Year'[Fiscal Year] = @{outputs('Fiscal_year')} ) )"
+          }
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    },
+    "Budget": {
+      "type": "Compose",
+      "runAfter": {
+        "List_budget": [
+          "Succeeded"
+        ]
+      },
+      "inputs": "@float(coalesce(first(body('List_budget')?['value'])?['sbi_amount'], 0))"
+    },
+    "Actual": {
+      "type": "Compose",
+      "runAfter": {
+        "Actual_query": [
+          "Succeeded"
+        ]
+      },
+      "inputs": "@float(coalesce(first(body('Actual_query')?['firstTableRows'])?['[Actual]'], 0))"
+    },
+    "Available": {
+      "type": "Compose",
+      "runAfter": {
+        "Budget": [
+          "Succeeded"
+        ],
+        "Actual": [
+          "Succeeded"
+        ],
+        "Sum_committed": [
+          "Succeeded"
+        ]
+      },
+      "inputs": "@sub(sub(outputs('Budget'), outputs('Actual')), variables('Committed'))"
+    },
+    "Within_budget": {
+      "type": "Compose",
+      "runAfter": {
+        "Available": [
+          "Succeeded"
+        ]
+      },
+      "inputs": "@lessOrEquals(float(triggerOutputs()?['body/sbi_amount']), outputs('Available'))"
+    },
+    "Approval_level": {
+      "type": "Compose",
+      "runAfter": {
+        "Within_budget": [
+          "Succeeded"
+        ]
+      },
+      "inputs": "@if(not(outputs('Within_budget')), 3, if(lessOrEquals(float(triggerOutputs()?['body/sbi_amount']), float(parameters('sbi_ApprovalLimitOwner (sbi_ApprovalLimitOwner)'))), 1, if(lessOrEquals(float(triggerOutputs()?['body/sbi_amount']), float(parameters('sbi_ApprovalLimitDirector (sbi_ApprovalLimitDirector)'))), 2, 3)))"
+    },
+    "Approvers": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Approval_level": [
+          "Succeeded"
+        ],
+        "Get_requester": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "Approvers",
+            "type": "array",
+            "value": "@take(createArray(json(concat('{\"step\":1,\"role\":\"Cost center owner\",\"email\":\"', body('Get_cost_center')?['sbi_owneremail'], '\"}')), json(concat('{\"step\":2,\"role\":\"Finance director\",\"email\":\"', parameters('sbi_FinanceDirectorEmail (sbi_FinanceDirectorEmail)'), '\"}')), json(concat('{\"step\":3,\"role\":\"CFO\",\"email\":\"', parameters('sbi_CfoEmail (sbi_CfoEmail)'), '\"}'))), outputs('Approval_level'))"
+          }
+        ]
+      }
+    },
+    "Decision": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Approvers": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "Decision",
+            "type": "string",
+            "value": "Approve"
+          }
+        ]
+      }
+    },
+    "Decision_comment": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Decision": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "Decision comment",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "Decided_by": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Decision_comment": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "Decided by",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "Snapshot_check": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Decided_by": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "operationId": "UpdateRecord",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        },
+        "parameters": {
+          "entityName": "sbi_purchaserequests",
+          "recordId": "@triggerOutputs()?['body/sbi_purchaserequestid']",
+          "item/sbi_status": 612340003,
+          "item/sbi_fiscalyear": "@outputs('Fiscal_year')",
+          "item/sbi_budgetamount": "@outputs('Budget')",
+          "item/sbi_actualamount": "@outputs('Actual')",
+          "item/sbi_committedamount": "@variables('Committed')",
+          "item/sbi_availableamount": "@outputs('Available')",
+          "item/sbi_budgetcheck": "@if(outputs('Within_budget'), 612340001, 612340002)",
+          "item/sbi_approvallevel": "@add(612340000, outputs('Approval_level'))"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    },
+    "Approval_chain": {
+      "type": "Foreach",
+      "foreach": "@variables('Approvers')",
+      "runAfter": {
+        "Snapshot_check": [
+          "Succeeded"
+        ]
+      },
+      "runtimeConfiguration": {
+        "concurrency": {
+          "repetitions": 1
+        }
+      },
+      "actions": {
+        "Still_approved": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "equals": [
+              "@variables('Decision')",
+              "Approve"
+            ]
+          },
+          "actions": {
+            "Ask_approver": {
+              "type": "OpenApiConnectionWebhook",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_teams",
+                  "operationId": "PostCardAndWaitForResponse",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                },
+                "parameters": {
+                  "poster": "Flow bot",
+                  "location": "Chat with Flow bot",
+                  "body/body/messageBody": "{\"type\": \"AdaptiveCard\", \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\", \"version\": \"1.4\", \"body\": [{\"type\": \"TextBlock\", \"text\": \"Purchase request @{triggerOutputs()?['body/sbi_requestnumber']} \\u00b7 @{formatNumber(triggerOutputs()?['body/sbi_amount'], 'C0', 'en-US')}\", \"weight\": \"Bolder\", \"size\": \"Large\", \"wrap\": true}, {\"type\": \"TextBlock\", \"text\": \"@{triggerOutputs()?['body/sbi_name']}\", \"wrap\": true, \"spacing\": \"None\"}, {\"type\": \"TextBlock\", \"text\": \"Approval @{items('Approval_chain')?['step']} of @{length(variables('Approvers'))}: @{items('Approval_chain')?['role']}\", \"isSubtle\": true, \"spacing\": \"Small\", \"wrap\": true}, {\"type\": \"FactSet\", \"facts\": [{\"title\": \"Requested by\", \"value\": \"@{body('Get_requester')?['fullname']}\"}, {\"title\": \"Cost center\", \"value\": \"@{body('Get_cost_center')?['sbi_name']}\"}, {\"title\": \"Vendor\", \"value\": \"@{coalesce(triggerOutputs()?['body/sbi_vendor'], '-')}\"}, {\"title\": \"Needed by\", \"value\": \"@{coalesce(triggerOutputs()?['body/sbi_neededby'], '-')}\"}]}, {\"type\": \"TextBlock\", \"text\": \"@{coalesce(triggerOutputs()?['body/sbi_justification'], '')}\", \"wrap\": true, \"isSubtle\": true}, {\"type\": \"TextBlock\", \"text\": \"Budget check FY@{outputs('Fiscal_year')} (live)\", \"weight\": \"Bolder\", \"spacing\": \"Medium\"}, {\"type\": \"FactSet\", \"facts\": [{\"title\": \"Budget\", \"value\": \"@{formatNumber(outputs('Budget'), 'C0', 'en-US')}\"}, {\"title\": \"Actual spend (Fabric)\", \"value\": \"@{formatNumber(outputs('Actual'), 'C0', 'en-US')}\"}, {\"title\": \"Committed (other requests)\", \"value\": \"@{formatNumber(variables('Committed'), 'C0', 'en-US')}\"}, {\"title\": \"Available before\", \"value\": \"@{formatNumber(outputs('Available'), 'C0', 'en-US')}\"}, {\"title\": \"Available after\", \"value\": \"@{formatNumber(sub(outputs('Available'), triggerOutputs()?['body/sbi_amount']), 'C0', 'en-US')}\"}]}, {\"type\": \"TextBlock\", \"text\": \"@{if(outputs('Within_budget'), 'Within budget', 'OVER BUDGET: needs CFO approval')}\", \"color\": \"@{if(outputs('Within_budget'), 'Good', 'Attention')}\", \"weight\": \"Bolder\", \"wrap\": true}, {\"type\": \"Input.Text\", \"id\": \"comment\", \"placeholder\": \"Comment (required to reject)\", \"isMultiline\": true}], \"actions\": [{\"type\": \"Action.Submit\", \"title\": \"Approve\", \"style\": \"positive\", \"data\": {\"decision\": \"Approve\"}}, {\"type\": \"Action.Submit\", \"title\": \"Reject\", \"style\": \"destructive\", \"data\": {\"decision\": \"Reject\"}}]}",
+                  "body/body/updateMessage": "Thanks, your decision on @{triggerOutputs()?['body/sbi_requestnumber']} was recorded.",
+                  "body/body/recipient/to": "@{items('Approval_chain')?['email']}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Record_decision": {
+              "type": "SetVariable",
+              "runAfter": {
+                "Ask_approver": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "name": "Decision",
+                "value": "@{coalesce(body('Ask_approver')?['data']?['decision'], 'Reject')}"
+              }
+            },
+            "Record_comment": {
+              "type": "AppendToStringVariable",
+              "runAfter": {
+                "Record_decision": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "name": "Decision comment",
+                "value": "@{concat(items('Approval_chain')?['role'], ': ', body('Ask_approver')?['data']?['decision'], if(empty(body('Ask_approver')?['data']?['comment']), '', concat(' - ', body('Ask_approver')?['data']?['comment'])), '. ')}"
+              }
+            },
+            "Record_approver": {
+              "type": "SetVariable",
+              "runAfter": {
+                "Record_comment": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "name": "Decided by",
+                "value": "@{coalesce(body('Ask_approver')?['responder']?['userPrincipalName'], items('Approval_chain')?['email'])}"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "Final_status": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Approval_chain": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "operationId": "UpdateRecord",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        },
+        "parameters": {
+          "entityName": "sbi_purchaserequests",
+          "recordId": "@triggerOutputs()?['body/sbi_purchaserequestid']",
+          "item/sbi_status": "@if(equals(variables('Decision'), 'Approve'), 612340004, 612340005)",
+          "item/sbi_decisioncomment": "@variables('Decision comment')",
+          "item/sbi_decidedby": "@variables('Decided by')",
+          "item/sbi_decidedon": "@utcNow()"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    },
+    "Notify_requester": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Final_status": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connectionName": "shared_teams",
+          "operationId": "PostMessageToConversation",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+        },
+        "parameters": {
+          "poster": "Flow bot",
+          "location": "Chat with Flow bot",
+          "body/recipient": "@{body('Get_requester')?['internalemailaddress']}",
+          "body/messageBody": "<p>Your purchase request <b>@{triggerOutputs()?['body/sbi_requestnumber']}</b> (@{triggerOutputs()?['body/sbi_name']}, @{formatNumber(triggerOutputs()?['body/sbi_amount'], 'C0', 'en-US')}) was <b>@{if(equals(variables('Decision'), 'Approve'), 'approved', 'rejected')}</b>.</p><p>@{variables('Decision comment')}</p>"
+        },
+        "authentication": "@parameters('$authentication')"
+      }
+    }
+  }
+}

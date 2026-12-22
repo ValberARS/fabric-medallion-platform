@@ -1,0 +1,25 @@
+/// Fiscal year shared by budgets, purchase orders and requests.
+table 'Fiscal Year'
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column 'Fiscal Year Label'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fiscal_year_label
+
+	column 'Is Current Year'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_current_year
+
+	partition 'Fiscal Year' = entity
+		mode: directLake
+		source
+			entityName: dim_fiscal_year
+			schemaName: procurement
+			expressionSource: 'DirectLake - lh_gold'

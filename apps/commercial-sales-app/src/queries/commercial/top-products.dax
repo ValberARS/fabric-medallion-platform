@@ -1,0 +1,13 @@
+EVALUATE
+TOPN (
+    20,
+    SUMMARIZECOLUMNS (
+        'Product'[Product],
+        'Product'[Category],
+        /*__FILTER_ARGUMENTS__*/"Net Sales", [Net Sales],
+        "Quantity", [Quantity],
+        "Margin Pct", [% Margin]
+    ),
+    [Net Sales], DESC
+)
+ORDER BY [Net Sales] DESC

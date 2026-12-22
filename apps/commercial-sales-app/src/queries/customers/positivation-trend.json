@@ -1,0 +1,42 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Monthly positivation (line, right axis) and active customers split into new and returning (columns, left axis)",
+  "encoding": {
+    "x": {
+      "field": "YearMonth", "type": "ordinal", "title": null,
+      "sort": { "field": "YearMonthNumber", "op": "min", "order": "ascending" },
+      "axis": { "labelAngle": -45 }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        { "calculate": "datum.Customers - datum.NewCustomers", "as": "Returning" },
+        { "fold": ["NewCustomers", "Returning"], "as": ["CustomerTypeKey", "Count"] },
+        { "calculate": "datum.CustomerTypeKey === 'NewCustomers' ? 'New' : 'Returning'", "as": "Customer type" }
+      ],
+      "mark": { "type": "bar", "opacity": 0.85 },
+      "encoding": {
+        "y": { "field": "Count", "type": "quantitative", "stack": "zero", "title": "Active customers" },
+        "color": { "field": "Customer type", "type": "nominal", "sort": ["Returning", "New"] },
+        "tooltip": [
+          { "field": "YearMonth", "type": "ordinal", "title": "Month" },
+          { "field": "Customer type", "type": "nominal" },
+          { "field": "Count", "type": "quantitative", "format": "," }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "line", "point": true, "strokeWidth": 2.5, "color": "#c06c00" },
+      "encoding": {
+        "y": { "field": "Positivation", "type": "quantitative", "title": "Positivation", "axis": { "format": ".0%", "orient": "right" } },
+        "tooltip": [
+          { "field": "YearMonth", "type": "ordinal", "title": "Month" },
+          { "field": "Positivation", "type": "quantitative", "format": ".1%" },
+          { "field": "Customers", "type": "quantitative", "title": "Active customers", "format": "," }
+        ]
+      }
+    }
+  ],
+  "resolve": { "scale": { "y": "independent" } }
+}

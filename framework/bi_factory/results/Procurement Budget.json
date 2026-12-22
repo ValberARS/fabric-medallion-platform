@@ -1,0 +1,21 @@
+{
+  "Budget": 68690000.0,
+  "Actual Spend": 62490168.9175,
+  "Committed": 22900.0,
+  "Available": 6176931.0825,
+  "% Consumed": 0.9100752499272092,
+  "Actual Spend PY": 19584859.447,
+  "Orders Placed": 3926,
+  "Requests": 4,
+  "Requested Amount": 142900.0,
+  "Approved Amount": 22900.0,
+  "Pending Amount": null,
+  "Over Budget Requests": 1,
+  "% Approved": 0.75,
+  "Actual Spend YTD": 62490168.9175,
+  "Budget Pro Rata": 68690000.0,
+  "UX Color Consumed": "#B26A00",
+  "UX Period": "FY2026 \u00b7 spend through December",
+  "UX Message Budget": "FY2026: 91.0% of the $68,690,000 budget is spent or committed, and $6,176,931 is still available. CC-130 Accessories is the tightest cost center: 103.9% used, -$470,134 left.",
+  "UX Message Requests": "4 requests for $142,900: $22,900 approved and $0 pending. 1 went over the available budget and was routed to the CFO."
+}

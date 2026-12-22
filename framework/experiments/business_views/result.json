@@ -1,0 +1,122 @@
+[
+  {
+    "view": "commercial.vw_dim_customer",
+    "table": "commercial.dim_customer",
+    "columns": 5,
+    "file": "sql/gold-views/commercial/vw-dim-customer.sql",
+    "table_rows": 19821,
+    "view_rows": 19821,
+    "view_columns": 5,
+    "ok": true
+  },
+  {
+    "view": "commercial.vw_dim_geography",
+    "table": "commercial.dim_geography",
+    "columns": 7,
+    "file": "sql/gold-views/commercial/vw-dim-geography.sql",
+    "table_rows": 614,
+    "view_rows": 614,
+    "view_columns": 7,
+    "ok": true
+  },
+  {
+    "view": "commercial.vw_dim_product",
+    "table": "commercial.dim_product",
+    "columns": 12,
+    "file": "sql/gold-views/commercial/vw-dim-product.sql",
+    "table_rows": 505,
+    "view_rows": 505,
+    "view_columns": 12,
+    "ok": true
+  },
+  {
+    "view": "commercial.vw_dim_promotion",
+    "table": "commercial.dim_promotion",
+    "columns": 5,
+    "file": "sql/gold-views/commercial/vw-dim-promotion.sql",
+    "table_rows": 17,
+    "view_rows": 17,
+    "view_columns": 5,
+    "ok": true
+  },
+  {
+    "view": "commercial.vw_dim_sales_person",
+    "table": "commercial.dim_sales_person",
+    "columns": 3,
+    "file": "sql/gold-views/commercial/vw-dim-sales-person.sql",
+    "table_rows": 19,
+    "view_rows": 19,
+    "view_columns": 3,
+    "ok": true
+  },
+  {
+    "view": "commercial.vw_dim_sales_territory",
+    "table": "commercial.dim_sales_territory",
+    "columns": 4,
+    "file": "sql/gold-views/commercial/vw-dim-sales-territory.sql",
+    "table_rows": 11,
+    "view_rows": 11,
+    "view_columns": 4,
+    "ok": true
+  },
+  {
+    "view": "commercial.vw_fact_sales",
+    "table": "commercial.fact_sales",
+    "columns": 20,
+    "file": "sql/gold-views/commercial/vw-fact-sales.sql",
+    "table_rows": 121317,
+    "view_rows": 121317,
+    "view_columns": 20,
+    "ok": true
+  },
+  {
+    "view": "retail.vw_dim_customer",
+    "table": "retail.dim_customer",
+    "columns": 9,
+    "file": "sql/gold-views/retail/vw-dim-customer.sql",
+    "table_rows": 88064,
+    "view_rows": 88064,
+    "view_columns": 9,
+    "ok": true
+  },
+  {
+    "view": "retail.vw_dim_product",
+    "table": "retail.dim_product",
+    "columns": 9,
+    "file": "sql/gold-views/retail/vw-dim-product.sql",
+    "table_rows": 2518,
+    "view_rows": 2518,
+    "view_columns": 9,
+    "ok": true
+  },
+  {
+    "view": "retail.vw_dim_store",
+    "table": "retail.dim_store",
+    "columns": 7,
+    "file": "sql/gold-views/retail/vw-dim-store.sql",
+    "table_rows": 75,
+    "view_rows": 75,
+    "view_columns": 7,
+    "ok": true
+  },
+  {
+    "view": "retail.vw_fact_sales",
+    "table": "retail.fact_sales",
+    "columns": 19,
+    "file": "sql/gold-views/retail/vw-fact-sales.sql",
+    "table_rows": 2098633,
+    "view_rows": 2098633,
+    "view_columns": 19,
+    "ok": true
+  },
+  {
+    "view": "shared.vw_dim_date",
+    "table": "shared.dim_date",
+    "columns": 15,
+    "file": "sql/gold-views/shared/vw-dim-date.sql",
+    "table_rows": 6210,
+    "view_rows": 6210,
+    "view_columns": 15,
+    "ok": true
+  }
+]

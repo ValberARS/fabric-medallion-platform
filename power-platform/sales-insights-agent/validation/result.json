@@ -1,0 +1,67 @@
+[
+  {
+    "check": "KPIs {'year': 2013}",
+    "ok": true,
+    "detail": "all equal"
+  },
+  {
+    "check": "KPIs {'year': 2013, 'country': 'Germany'}",
+    "ok": true,
+    "detail": "all equal"
+  },
+  {
+    "check": "KPIs {'year': 2013, 'category': 'Bikes', 'territory_group': 'Europe'}",
+    "ok": true,
+    "detail": "all equal"
+  },
+  {
+    "check": "KPIs {'year': 2012, 'country': 'United States', 'category': 'Components'}",
+    "ok": true,
+    "detail": "all equal"
+  },
+  {
+    "check": "breakdown Country {'year': 2013}",
+    "ok": true,
+    "detail": "6 rows, top United States 23,157,147.42"
+  },
+  {
+    "check": "breakdown Country shares",
+    "ok": true,
+    "detail": "6 rows, sum 1.000000"
+  },
+  {
+    "check": "breakdown Category {'year': 2013, 'country': 'France'}",
+    "ok": true,
+    "detail": "4 rows, top Bikes 3,134,976.91"
+  },
+  {
+    "check": "breakdown Category shares",
+    "ok": true,
+    "detail": "4 rows, sum 1.000000"
+  },
+  {
+    "check": "breakdown Territory Group {'year': 2012}",
+    "ok": true,
+    "detail": "3 rows, top North America 27,710,438.73"
+  },
+  {
+    "check": "breakdown Territory Group shares",
+    "ok": true,
+    "detail": "3 rows, sum 1.000000"
+  },
+  {
+    "check": "breakdown Product {'year': 2013, 'category': 'Bikes', 'top': 5}",
+    "ok": true,
+    "detail": "5 rows, top Mountain-200 Black, 38 2,212,974.78"
+  },
+  {
+    "check": "breakdown Product shares",
+    "ok": true,
+    "detail": "50 rows, sum 0.914025"
+  },
+  {
+    "check": "quote in a filter value is escaped (no injection)",
+    "ok": true,
+    "detail": null
+  }
+]
